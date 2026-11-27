@@ -3722,66 +3722,56 @@
       "file": "library-rename-detail-ko.png",
       "guidePath": "assets/current/library-rename-detail-ko.png",
       "pixels": [
-        680,
-        228
+        960,
+        388
       ],
-      "sha256": "72266bc4029ac2f029866982b597d0357e5443d2f3e6caaf738e57535c976578",
+      "sha256": "a3579c1f3e7d2d003910a6a402385758317497fc5ab81e33c31796891f43fb2c",
       "bounds": {
-        "x": 490,
-        "y": 243,
-        "width": 340,
-        "height": 114
+        "x": 400,
+        "y": 223,
+        "width": 480,
+        "height": 194
       },
       "scale": 2,
       "state": "synthetic local example: library-rename-detail-ko",
-      "stateFile": "capture.cpp",
-      "stateSha256": "9b9e67fa6f1f1ae0bb71067efff5854d721814fa4079235ebefb6ed7312ccbff",
+      "stateFile": ".cache/library-category-borderless-native-20261126/order.cpp",
+      "stateSha256": "8c64b6c01d85ba9924edc5f5ea59f1228c07a89db063d36831196c8ed4572924",
       "sourceHashes": {
-        "moti_gui/src/gui/setup/operator_workflow.cpp": "98ab3afec4a5615fb90cf6629bf3e290fc3b3b0ee2b95fd1affdc40db3fbfd86",
-        "moti_gui/include/gui/setup/operator_workflow.hpp": "df8ab6300f9c6ace9d63acbf5ff6905d41368c4ee5d4a06d114a2f805a9cd50e",
-        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "af9a97bb27ef04a256146896d0c78d9f38a693a3260eb3c9f4878854a7409ac7",
-        "moti_gui/src/gui/raw/raw_session_library.cpp": "2741e1dc1253ce14e37068caa3bac5156b0e31ce873b9c0785ad54a2e3edb624",
-        "moti_gui/src/gui/timeline/timeline_workflow_actions.cpp": "efd722467a1a587d0a70b0bb1d4313d3fc50d7dad0621ea668beaf269bc279ce",
-        "moti_gui/src/gui/timeline/timeline_backend.cpp": "5539b3d5d37b512c36a4dc6edb96137167704ed9692e84c48c010a064d1f4158",
-        "moti_gui/filament_smoke/moti_gui_filament_product.cpp": "1c4abec693c31fe95ce1ce7bf17910dc9140395d4f97d3c8a725c9d6b93e26fc",
-        "moti_udp/include/hand_packet.hpp": "3a0073e859619cd3bdbc5002d0cea83f25b4f4424d2dbb017225f171da308d9c",
-        "moti_udp/src/udp_sender.cpp": "aaea46244694a7a6d2ddef5b5bac09285b3704e5ec5596e6f54e64a45261404b",
-        "moti_ret/src/motiret_output.cpp": "30bde4ed5a41f48e9e74f5daeb78a9ee67ee927cd9b7e4fe400becbc5885b836",
-        "moti_gui/src/gui/teleoperation/teleoperation_output_controller.cpp": "00b84f8ba29236349a25eebe35a215065461e71bdae93a1c864bf0fa730ee5b2",
-        "integrations/isaac_sim/exts/moti.teleoperation/moti/teleoperation/protocol.py": "0e3040d8ab6eadcf3d30fd4fac2a2efd35bdcf288c802433d452467e2ea2eaf4",
-        "unit_tests/LegacyImguiControlRolesTest.cpp": "cbc192009ff31bcf32a5b45f27f60ac68a0406aa840da06c9ae61144408ea38c",
-        "build/moti_gui/filament_smoke/Release/moti_recording_library_view.lib": "e8f9615a999913f41e12c1ff72fb76a9e249c262b8b9c4c1e1582fafaf2fc6f8"
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "459609327f4709fccba7b56e81a5ce20175d6cf7a763b56b89fd777baa945dbe",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "9a8362bfc8c8be5a6ed2c0198ce72a5354cec9352cf54ffa8ca47c3bd258d608",
+        "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "aa17da8ecd65716be48830ae2b6be3e5b010911027bbd4fba4d4a63689db9a2d"
       },
       "annotations": [
         {
-          "x": 2.9,
-          "y": 34.5,
-          "width": 94.3,
-          "height": 27.6,
+          "x": 5.0,
+          "y": 34.02,
+          "width": 89.79,
+          "height": 18.56,
           "label": "새 녹화 이름",
           "description": "저장된 TAKE의 새 이름을 입력합니다."
         },
         {
-          "x": 2.9,
-          "y": 65,
-          "width": 20.2,
-          "height": 27,
+          "x": 70.0,
+          "y": 64.95,
+          "width": 25.0,
+          "height": 22.68,
           "label": "이름 변경",
           "description": "입력한 이름으로 변경을 요청합니다. 닫힌 뒤 목록에서 결과를 확인합니다."
         },
         {
-          "x": 25.5,
-          "y": 65,
-          "width": 12.5,
-          "height": 27,
+          "x": 42.5,
+          "y": 64.95,
+          "width": 25.0,
+          "height": 22.68,
           "label": "취소",
           "description": "이름을 바꾸지 않고 닫습니다."
         }
       ],
-      "method": "native ImGui draw data rasterized directly at 2x into the logical region; PNG is lossless PPM encoding only; no bitmap scaling/cropping/overlays",
+      "method": "Windows native ImGui fixture using the product Noto Sans KR fonts. The modal draw data was rasterized at 2× and encoded as PNG.",
       "runtimeActionsExecuted": 0,
-      "capture_method_id": "guide-full-20261023-data",
-      "captured_date": "2026-10-23",
+      "captured_date": "2026-11-26",
       "synthetic_state": true,
       "personal_account_data": false,
       "real_hardware_measurement": false,
@@ -5625,63 +5615,56 @@
       "file": "guide-category-delete-ko.png",
       "guidePath": "assets/current/guide-category-delete-ko.png",
       "pixels": [
-        656,
-        240
+        960,
+        404
       ],
-      "sha256": "8952295939a71ad3dd3473a11e57a0823b07ed2e4ad13b29ffb0841ff3f6cbb8",
+      "sha256": "d98214cb83939189ac213d481fb5567d3b3c97ca3ad85d3497ede558ef7fbe6a",
       "bounds": {
-        "x": 496,
-        "y": 250,
-        "width": 328,
-        "height": 120
+        "x": 400,
+        "y": 219,
+        "width": 480,
+        "height": 202
       },
       "scale": 2,
       "state": "native UI with local example state: guide-category-delete-ko",
-      "stateFile": "capture.cpp",
-      "stateSha256": "f4f87839de2d49eebce3b0bcc84fc5e6b4dfd5f6e5c89944df879a2a56d494e6",
+      "stateFile": ".cache/library-category-borderless-native-20261126/order.cpp",
+      "stateSha256": "8c64b6c01d85ba9924edc5f5ea59f1228c07a89db063d36831196c8ed4572924",
       "sourceHashes": {
-        "moti_gui/src/gui/raw/raw_session_library.cpp": "2741e1dc1253ce14e37068caa3bac5156b0e31ce873b9c0785ad54a2e3edb624",
-        "moti_gui/include/gui/raw/raw_session_library.hpp": "2809ba62154ce23da48247a9f3b6131f14557227c804154a0a84de21a9a3a834",
-        "moti_gui/src/gui/setup/operator_workflow.cpp": "98ab3afec4a5615fb90cf6629bf3e290fc3b3b0ee2b95fd1affdc40db3fbfd86",
-        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "af9a97bb27ef04a256146896d0c78d9f38a693a3260eb3c9f4878854a7409ac7",
-        "moti_gui/src/gui/timeline/timeline_backend.cpp": "5539b3d5d37b512c36a4dc6edb96137167704ed9692e84c48c010a064d1f4158",
-        "moti_gui/src/gui/timeline/compact_take_codec.ipp": "a728c2d9197d9ad44f7e14c6075745621adcf1fbb6fdb79fa7e927c8a9aa4fa8",
-        "moti_gui/src/gui/code/hand_take.cpp": "4db007cfd4af598775ea4f6a845e96ada98f70ea249dd9979b2d72c7c50282b5",
-        "moti_gui/src/gui/code/ui_style.cpp": "ea199d78bb6ef9e1c6e2d1e3f945957cfa21ae3099f5557bfcc1dbf6ef18fba7",
-        "moti_gui/include/gui/code/ui_style.hpp": "2d9f92b40b04b9e53839cb462f9284d0b1dc2a81644e4c1b423cd4ebe77916b7",
-        "unit_tests/LegacyImguiControlRolesTest.cpp": "cbc192009ff31bcf32a5b45f27f60ac68a0406aa840da06c9ae61144408ea38c",
-        "build/moti_gui/filament_smoke/Release/moti_recording_library_view.lib": "e8f9615a999913f41e12c1ff72fb76a9e249c262b8b9c4c1e1582fafaf2fc6f8"
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "459609327f4709fccba7b56e81a5ce20175d6cf7a763b56b89fd777baa945dbe",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "9a8362bfc8c8be5a6ed2c0198ce72a5354cec9352cf54ffa8ca47c3bd258d608",
+        "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "aa17da8ecd65716be48830ae2b6be3e5b010911027bbd4fba4d4a63689db9a2d"
       },
       "annotations": [
         {
-          "x": 2.5,
-          "y": 33,
-          "width": 95,
-          "height": 30,
+          "x": 5.0,
+          "y": 32.67,
+          "width": 90.0,
+          "height": 21.78,
           "label": "카테고리 삭제 범위",
           "description": "선택한 분류를 없애며 녹화는 미분류에 남습니다. 원본 파일 삭제와 다릅니다."
         },
         {
-          "x": 2.8,
-          "y": 66,
-          "width": 29,
-          "height": 27,
+          "x": 70.0,
+          "y": 66.34,
+          "width": 25.0,
+          "height": 21.78,
           "label": "카테고리 삭제",
           "description": "대상을 확인하고 분류만 없앨 때 누릅니다."
         },
         {
-          "x": 33.5,
-          "y": 66,
-          "width": 13,
-          "height": 27,
+          "x": 42.5,
+          "y": 66.34,
+          "width": 25.0,
+          "height": 21.78,
           "label": "취소",
           "description": "분류를 바꾸지 않고 확인창을 닫습니다."
         }
       ],
-      "method": "actual native ImGui draw data rasterized directly at 2x into the logical region; lossless PPM-to-PNG encoding only, no bitmap crop/resize/overlay",
+      "method": "Windows native ImGui fixture using the product Noto Sans KR fonts. The modal draw data was rasterized at 2× and encoded as PNG.",
       "runtimeActionsExecuted": 0,
-      "capture_method_id": "guide-supplement-20261026-data",
-      "captured_date": "2026-10-26",
+      "captured_date": "2026-11-26",
       "synthetic_state": true,
       "personal_account_data": false,
       "real_hardware_measurement": false,
@@ -6029,63 +6012,123 @@
       "file": "guide-take-delete-ko.png",
       "guidePath": "assets/current/guide-take-delete-ko.png",
       "pixels": [
-        718,
-        240
+        960,
+        404
       ],
-      "sha256": "1ad356852bf35a1df6cd61bd924396eada96a96615ff4bdb14427061ea0f6290",
+      "sha256": "a7fc9124bced3285a0303a73de47778458125e53935b4f90e740e1ea864058a2",
       "bounds": {
-        "x": 480,
-        "y": 202,
-        "width": 359,
-        "height": 120
+        "x": 400,
+        "y": 219,
+        "width": 480,
+        "height": 202
       },
       "scale": 2,
       "state": "native UI with local example state: guide-take-delete-ko",
-      "stateFile": "capture.cpp",
-      "stateSha256": "f4f87839de2d49eebce3b0bcc84fc5e6b4dfd5f6e5c89944df879a2a56d494e6",
+      "stateFile": ".cache/library-category-borderless-native-20261126/order.cpp",
+      "stateSha256": "8c64b6c01d85ba9924edc5f5ea59f1228c07a89db063d36831196c8ed4572924",
       "sourceHashes": {
-        "moti_gui/src/gui/raw/raw_session_library.cpp": "2741e1dc1253ce14e37068caa3bac5156b0e31ce873b9c0785ad54a2e3edb624",
-        "moti_gui/include/gui/raw/raw_session_library.hpp": "2809ba62154ce23da48247a9f3b6131f14557227c804154a0a84de21a9a3a834",
-        "moti_gui/src/gui/setup/operator_workflow.cpp": "98ab3afec4a5615fb90cf6629bf3e290fc3b3b0ee2b95fd1affdc40db3fbfd86",
-        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "af9a97bb27ef04a256146896d0c78d9f38a693a3260eb3c9f4878854a7409ac7",
-        "moti_gui/src/gui/timeline/timeline_backend.cpp": "5539b3d5d37b512c36a4dc6edb96137167704ed9692e84c48c010a064d1f4158",
-        "moti_gui/src/gui/timeline/compact_take_codec.ipp": "a728c2d9197d9ad44f7e14c6075745621adcf1fbb6fdb79fa7e927c8a9aa4fa8",
-        "moti_gui/src/gui/code/hand_take.cpp": "4db007cfd4af598775ea4f6a845e96ada98f70ea249dd9979b2d72c7c50282b5",
-        "moti_gui/src/gui/code/ui_style.cpp": "ea199d78bb6ef9e1c6e2d1e3f945957cfa21ae3099f5557bfcc1dbf6ef18fba7",
-        "moti_gui/include/gui/code/ui_style.hpp": "2d9f92b40b04b9e53839cb462f9284d0b1dc2a81644e4c1b423cd4ebe77916b7",
-        "unit_tests/LegacyImguiControlRolesTest.cpp": "cbc192009ff31bcf32a5b45f27f60ac68a0406aa840da06c9ae61144408ea38c",
-        "build/moti_gui/filament_smoke/Release/moti_recording_library_view.lib": "e8f9615a999913f41e12c1ff72fb76a9e249c262b8b9c4c1e1582fafaf2fc6f8"
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "459609327f4709fccba7b56e81a5ce20175d6cf7a763b56b89fd777baa945dbe",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "9a8362bfc8c8be5a6ed2c0198ce72a5354cec9352cf54ffa8ca47c3bd258d608",
+        "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "aa17da8ecd65716be48830ae2b6be3e5b010911027bbd4fba4d4a63689db9a2d"
       },
       "annotations": [
         {
-          "x": 2.5,
-          "y": 33,
-          "width": 95,
-          "height": 30,
+          "x": 5.0,
+          "y": 32.67,
+          "width": 90.0,
+          "height": 21.78,
           "label": "TAKE와 연결 카메라 파일",
           "description": "이 삭제는 녹화와 연결된 카메라 파일에 영향을 줍니다. 대상 이름을 먼저 확인합니다."
         },
         {
-          "x": 2.8,
-          "y": 66,
-          "width": 19.5,
-          "height": 27,
+          "x": 70.0,
+          "y": 66.34,
+          "width": 25.0,
+          "height": 21.78,
           "label": "파일 삭제",
           "description": "대상과 범위를 확인한 경우에만 실행합니다."
         },
         {
-          "x": 24,
-          "y": 66,
-          "width": 12,
-          "height": 27,
+          "x": 42.5,
+          "y": 66.34,
+          "width": 25.0,
+          "height": 21.78,
           "label": "취소",
           "description": "파일을 지우지 않고 확인창을 닫습니다."
         }
       ],
-      "method": "actual native ImGui draw data rasterized directly at 2x into the logical region; lossless PPM-to-PNG encoding only, no bitmap crop/resize/overlay",
+      "method": "Windows native ImGui fixture using the product Noto Sans KR fonts. The modal draw data was rasterized at 2× and encoded as PNG.",
       "runtimeActionsExecuted": 0,
-      "capture_method_id": "guide-supplement-20261026-data",
-      "captured_date": "2026-10-26",
+      "captured_date": "2026-11-26",
+      "synthetic_state": true,
+      "personal_account_data": false,
+      "real_hardware_measurement": false,
+      "real_network_or_payment_operation": false
+    },
+    {
+      "file": "guide-takes-delete-ko.png",
+      "guidePath": "assets/current/guide-takes-delete-ko.png",
+      "pixels": [
+        960,
+        524
+      ],
+      "sha256": "88a88e2a1d9d992fd8494afd5857a28b8b61b198c885af17d5ef740fabdfe18c",
+      "bounds": {
+        "x": 400,
+        "y": 189,
+        "width": 480,
+        "height": 262
+      },
+      "scale": 2,
+      "state": "Windows native library with two checked example recordings, opened from the selection context menu",
+      "stateFile": ".cache/recording-bulk-delete-native-20261126/capture.cpp",
+      "stateSha256": "b7d243df8420cc9ea4d407672c8510a858d8002a26680e4e3ead7412e38a7da2",
+      "sourceHashes": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "76ec6a250f527ea983d7248d1e8e9f4e27bcca4a62873729576ef0b343692652",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "71ee912221ee6b3632f3ed7da4c40008755a53c2679c9617650cc3a9719cce28",
+        "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "fee1568bd0e27f54207634b02404577803a997dc56b4114cb4be9e69ff20f86a"
+      },
+      "annotations": [
+        {
+          "x": 5.0,
+          "y": 35.11,
+          "width": 90.0,
+          "height": 19.85,
+          "label": "삭제할 녹화 이름",
+          "description": "선택한 녹화의 이름을 확인합니다. 목록이 길면 스크롤합니다."
+        },
+        {
+          "x": 5.0,
+          "y": 57.25,
+          "width": 90.0,
+          "height": 8.78,
+          "label": "연결된 카메라 파일",
+          "description": "표시된 녹화와 함께 삭제되는 범위를 확인합니다."
+        },
+        {
+          "x": 42.5,
+          "y": 74.05,
+          "width": 25.0,
+          "height": 16.79,
+          "label": "취소",
+          "description": "파일을 지우지 않고 보관함으로 돌아갑니다."
+        },
+        {
+          "x": 70.0,
+          "y": 74.05,
+          "width": 25.0,
+          "height": 16.79,
+          "label": "녹화 2개 삭제",
+          "description": "이름과 개수를 확인한 뒤 선택한 녹화와 연결된 카메라 파일을 삭제합니다."
+        }
+      ],
+      "method": "Windows native ImGui fixture using the product Noto Sans KR fonts. The modal draw data was rasterized at 2× and encoded as PNG.",
+      "runtimeActionsExecuted": 0,
+      "captured_date": "2026-11-26",
       "synthetic_state": true,
       "personal_account_data": false,
       "real_hardware_measurement": false,
@@ -7516,7 +7559,7 @@
     {
       "file": "recording-library-footer-20261126-ko.png",
       "src": "assets/current/recording-library-footer-20261126-ko.png",
-      "sha256": "5de9154ba4352a250c022bd3ed634bed874122e851b60946c4e9678ff9e34322",
+      "sha256": "acbaba54c45d0e5ade9b5276fabb0bc02ba124fbb84d050abfaed2c63ca1c653",
       "pixels": {
         "width": 2560,
         "height": 1220
@@ -7536,10 +7579,12 @@
       "synthetic_state": true,
       "visually_reviewed": true,
       "source_sha256": {
-        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "b31770716a038075d5a62796d31bad6fc973dd754a3dadce6790d5874be2d14b",
-        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "9a8362bfc8c8be5a6ed2c0198ce72a5354cec9352cf54ffa8ca47c3bd258d608",
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "0f77c586532f5c5991b70a7885710a6913eb58d5b9f7779540725224758b8536",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "71ee912221ee6b3632f3ed7da4c40008755a53c2679c9617650cc3a9719cce28",
         "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
-        ".cache/recording-library-footer-tests-20261126/capture.cpp": "9d7599f8f0d01fae7866ff8e156092abdc87be513c8074479789582959a51370"
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "3b6764ae6f63e16f21ccca593ea5c3b515f9a10805b101a296906d9711894063",
+        ".cache/recording-menu-only-native-20261126/capture.cpp": "bea8eff10aa854b4da2450b6a439fd752e46d50f79ac772eb687aeded262f201"
       },
       "annotations": [
         {
@@ -7575,7 +7620,7 @@
           "description": "예시에서는 컵 집기_001이 이미 타임라인에 불러와 있습니다."
         },
         {
-          "x": 77.5,
+          "x": 88.28,
           "y": 84.75,
           "width": 10.16,
           "height": 5.9,
@@ -7603,7 +7648,7 @@
     {
       "file": "recording-library-memo-20261126-ko.png",
       "src": "assets/current/recording-library-memo-20261126-ko.png",
-      "sha256": "062a964bc14196cdd2c01122971ba7ff3d50448a7d5b29fab5064c1de0b73ff9",
+      "sha256": "8a07487d84050f12267289fd3036188567667433ebb7023f586d6e4f71d16bea",
       "pixels": {
         "width": 694,
         "height": 870
@@ -7623,12 +7668,22 @@
       "synthetic_state": true,
       "visually_reviewed": true,
       "source_sha256": {
-        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "71670b82450724d8fd75f914a9693ad5125259cbc2a9d810a531901eed365e3b",
-        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "9a8362bfc8c8be5a6ed2c0198ce72a5354cec9352cf54ffa8ca47c3bd258d608",
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "0f77c586532f5c5991b70a7885710a6913eb58d5b9f7779540725224758b8536",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "71ee912221ee6b3632f3ed7da4c40008755a53c2679c9617650cc3a9719cce28",
         "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
-        ".cache/recording-library-footer-tests-20261126/capture.cpp": "9d7599f8f0d01fae7866ff8e156092abdc87be513c8074479789582959a51370"
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "3b6764ae6f63e16f21ccca593ea5c3b515f9a10805b101a296906d9711894063",
+        ".cache/recording-menu-only-native-20261126/capture.cpp": "bea8eff10aa854b4da2450b6a439fd752e46d50f79ac772eb687aeded262f201"
       },
       "annotations": [
+        {
+          "x": 83.86,
+          "y": 4.6,
+          "width": 10.37,
+          "height": 8.28,
+          "label": "녹화 작업 더 보기 (…)",
+          "description": "선택한 녹화의 이름 변경과 파일 삭제 메뉴를 엽니다."
+        },
         {
           "x": 14.7,
           "y": 22.07,
@@ -7660,6 +7715,55 @@
           "height": 8.28,
           "label": "녹화 세부 정보",
           "description": "프레임 수와 카메라 등 세부 정보를 펼칩니다."
+        }
+      ]
+    },
+    {
+      "file": "guide-takes-detail-delete-ko.png",
+      "src": "assets/current/guide-takes-detail-delete-ko.png",
+      "sha256": "b8f6f5785db916752e808314b3a3d5f3c14ba65199729760e66dee4df44b2f6b",
+      "pixels": {
+        "width": 680,
+        "height": 324
+      },
+      "language": "ko",
+      "captured_date": "2026-11-26",
+      "render_entrypoint": "moti::gui::recording::RenderRecordingLibrary",
+      "render_bounds": {
+        "x": 37,
+        "y": 106,
+        "width": 340,
+        "height": 162
+      },
+      "output_scale": 2,
+      "capture_method": "Windows headless native ImGui fixture, product font, rasterized draw data",
+      "state_ko": "컵 집기 녹화 2개를 선택하고 좁은 창에서 정보·메모의 녹화 작업 더 보기 메뉴를 연 상태",
+      "synthetic_state": true,
+      "visually_reviewed": true,
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "0f77c586532f5c5991b70a7885710a6913eb58d5b9f7779540725224758b8536",
+        "moti_gui/include/gui/recording/legacy_imgui_recording_library_view.hpp": "71ee912221ee6b3632f3ed7da4c40008755a53c2679c9617650cc3a9719cce28",
+        "moti_gui/src/gui/code/ime_text_input.cpp": "faef90c71980d6f35a31c11c5cd28ebfbc0b5f78da4735ff27f67f78aa3b25ca",
+        "moti_gui/src/gui/code/ui_style.cpp": "c3638bcf0cc69d3083e2260042f16962b16213717265e4c5ca7e9cbb9be5d911",
+        "unit_tests/LegacyImguiRecordingLibraryTest.cpp": "3b6764ae6f63e16f21ccca593ea5c3b515f9a10805b101a296906d9711894063",
+        ".cache/recording-menu-only-native-20261126/capture.cpp": "bea8eff10aa854b4da2450b6a439fd752e46d50f79ac772eb687aeded262f201"
+      },
+      "annotations": [
+        {
+          "x": 83.53,
+          "y": 12.35,
+          "width": 10.59,
+          "height": 22.22,
+          "label": "녹화 작업 더 보기 (…)",
+          "description": "선택한 녹화의 작업 메뉴를 엽니다."
+        },
+        {
+          "x": 43.82,
+          "y": 44.44,
+          "width": 46.76,
+          "height": 16.05,
+          "label": "선택한 녹화 파일 삭제...",
+          "description": "체크한 녹화의 이름과 개수를 확인하는 창을 엽니다."
         }
       ]
     }

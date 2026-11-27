@@ -285,7 +285,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 .step-group + .step-group { margin-top: 32px; }
 .step-group > h3 { margin: 0 0 16px; color: var(--gray-800); font-size: 16px; }
 .step-card { position: relative; min-height: 92px; padding: 19px 20px 19px 62px; border: 1px solid var(--gray-200); border-radius: var(--radius-md); background: var(--white); counter-increment: guide-step; }
-.step-card::before { content: counter(guide-step); position: absolute; left: 18px; top: 19px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--blue-700); background: var(--blue-50); font-family: "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 800; }
+.step-card::before { content: counter(guide-step); position: absolute; left: 18px; top: 17px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--blue-700); background: var(--blue-50); font-family: "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 800; }
 .step-card strong { display: block; margin-bottom: 3px; color: var(--gray-800); font-size: 14px; }
 .step-card span { color: var(--gray-500); font-size: 13px; }
 .step-details { margin: 16px 0 0; }
@@ -322,7 +322,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 
 .callout { display: flex; gap: 12px; padding: 16px 17px; border: 1px solid var(--blue-100); border-radius: var(--radius-md); background: var(--blue-50); }
 .callout.warning { border-color: #fedf89; background: var(--amber-50); }
-.callout-icon { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; color: var(--blue-700); background: var(--white); }
+.callout-icon { width: 30px; height: 30px; margin-block-start: calc((1lh - 30px) / 2); font-size: 12px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; color: var(--blue-700); background: var(--white); }
 .callout.warning .callout-icon { color: var(--amber-600); }
 .callout-icon svg { width: 16px; }
 .callout strong { display: block; margin-bottom: 2px; color: var(--gray-800); font-size: 12px; }
@@ -394,7 +394,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
   .document-main h1 { font-size: 32px; }
   .document-lead { font-size: 15px; }
   .step-card { padding: 18px 16px; }
-  .step-card::before { left: 16px; top: 18px; }
+  .step-card::before { left: 16px; top: 16px; }
   .step-card > strong { min-height: 28px; padding-left: 40px; }
   .step-card > span { display: block; margin-top: 10px; }
   .license-notice summary { align-items: flex-start; flex-direction: column; gap: 4px; }
