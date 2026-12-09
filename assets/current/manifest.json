@@ -7766,6 +7766,786 @@
           "description": "체크한 녹화의 이름과 개수를 확인하는 창을 엽니다."
         }
       ]
+    },
+    {
+      "file": "guide-163-calibration-flat-ko.png",
+      "src": "assets/current/guide-163-calibration-flat-ko.png",
+      "sha256": "c9fedda84f4fa789ec4d210fa920bae4f64cea4a435f0060448c3408bbb4994d",
+      "pixels": {
+        "width": 900,
+        "height": 720
+      },
+      "language": "ko",
+      "captured_date": "2026-12-08",
+      "guide_version": "1.6.3",
+      "source": ".cache/calibration-manual-advance-20261208/popup/900x720-ko-flat.png",
+      "source_image_sha256": "c9fedda84f4fa789ec4d210fa920bae4f64cea4a435f0060448c3408bbb4994d",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 마지막 평평한 자세와 수집 종료 후 계산 버튼"
+    },
+    {
+      "file": "guide-163-calibration-glove1-ko.png",
+      "src": "assets/current/guide-163-calibration-glove1-ko.png",
+      "sha256": "d6b14098e9197cf4caab49746b4222fa3944dfe691e27f94af457aff4b348015",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "language": "ko",
+      "captured_date": "2026-12-07",
+      "guide_version": "1.6.3",
+      "source": ".cache/tesollo-glove1-ring-20261207/glove1-progress-36.png",
+      "source_image_sha256": "d6b14098e9197cf4caab49746b4222fa3944dfe691e27f94af457aff4b348015",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove1 왼손의 주먹 측정 단계와 원형 진행 표시"
+    },
+    {
+      "file": "guide-163-calibration-movement-ko.png",
+      "src": "assets/current/guide-163-calibration-movement-ko.png",
+      "sha256": "dcc46ff5e2575ff1ba85aba15f28abcdc6ce0ca661ffda2168d0b6a345e15019",
+      "pixels": {
+        "width": 900,
+        "height": 720
+      },
+      "language": "ko",
+      "captured_date": "2026-12-08",
+      "guide_version": "1.6.3",
+      "source": ".cache/calibration-motion-feedback-20261208/popup/900x720-ko-return.ppm",
+      "source_image_sha256": "4ab13bb0c6f9efdbd6934def0c0f0e941786424f64c2013070ad002d1d6ff7a8",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 손가락 벌렸다 모으기 단계의 동작 예시와 수집 종료 버튼"
+    },
+    {
+      "file": "guide-163-calibration-panel-ko.png",
+      "src": "assets/current/guide-163-calibration-panel-ko.png",
+      "sha256": "9128f6859aa7406a2488a37bb7ee46e024c8b00c81230cd9318e7d5ead754533",
+      "pixels": {
+        "width": 364,
+        "height": 199
+      },
+      "language": "ko",
+      "captured_date": "2026-11-11",
+      "guide_version": "1.6.3",
+      "source": "docs/design/evidence/work-panels-20261111/native-calibration-panel-ko-380.png",
+      "source_image_sha256": "bfd2df924e32f8bade21fe8917a2721739d218cd67a490070fcd7f08f5e86d46",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "glove-calibration",
+        "tracking",
+        "hand-metrics",
+        "troubleshooting"
+      ],
+      "state_ko": "보정 패널의 장갑 준비와 프로필 관리 버튼",
+      "source_crop_xyxy": [
+        8,
+        124,
+        372,
+        323
+      ]
+    },
+    {
+      "file": "guide-163-calibration-prepare-ko.png",
+      "src": "assets/current/guide-163-calibration-prepare-ko.png",
+      "sha256": "5078bff7b160a2ac45b292a909438e59982c8abf457f26a47e0b91f7b113adbd",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-calibration/scene0.ppm",
+      "source_image_sha256": "7ebb550f21e99072dcf46833614da3f5bfc8229eaaf472b38fc4f156146c3e5f",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove1 왼손과 Glove2 오른손에서 각각 기존 프로필을 선택한 장갑 준비 창"
+    },
+    {
+      "file": "guide-163-calibration-profile-ko.png",
+      "src": "assets/current/guide-163-calibration-profile-ko.png",
+      "sha256": "8e9537cf9bff35740e8c39e4f1539e536d8cccd579f691132a4e285faecef304",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "language": "ko",
+      "captured_date": "2026-12-01",
+      "guide_version": "1.6.3",
+      "source": "output/shared-glove-calibration/04-glove1-profile-delete-ko.png",
+      "source_image_sha256": "8e9537cf9bff35740e8c39e4f1539e536d8cccd579f691132a4e285faecef304",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove1 왼손의 저장된 프로필을 선택하고 삭제를 확인하는 화면"
+    },
+    {
+      "file": "guide-163-calibration-register-ko.png",
+      "src": "assets/current/guide-163-calibration-register-ko.png",
+      "sha256": "0c06b40fe3d909fc599b4dc59c7d0952e6973ece093a777162f2b205dbaffbc3",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-calibration/scene1.ppm",
+      "source_image_sha256": "2ca9630b591183cbc7cb0e926d7983f547285899699fc7b92001eaa5cc9d6b81",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "왼손은 새 프로필을 등록하고 오른손은 기존 프로필을 선택한 화면"
+    },
+    {
+      "file": "guide-163-calibration-thumb-ko.png",
+      "src": "assets/current/guide-163-calibration-thumb-ko.png",
+      "sha256": "cd1f2b90301113f920dd7cad829b96a87f0a8bf980a1869d64f537ca6c8f48ea",
+      "pixels": {
+        "width": 900,
+        "height": 720
+      },
+      "language": "ko",
+      "captured_date": "2026-12-08",
+      "guide_version": "1.6.3",
+      "source": ".cache/calibration-motion-feedback-20261208/popup/900x720-ko-circle.ppm",
+      "source_image_sha256": "9d9d3102db2417ae85556d4c912a76567d5a06d2bb8310d10d46c4cdf96972e2",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 엄지 돌리기 단계의 안내와 엄지 표본 수"
+    },
+    {
+      "file": "guide-163-camera-row-ko.png",
+      "src": "assets/current/guide-163-camera-row-ko.png",
+      "sha256": "54ac2e028943a32a01eb5f945bef2214dec88f46edb1e22c4e75e73efa5ce1e8",
+      "pixels": {
+        "width": 380,
+        "height": 350
+      },
+      "language": "ko",
+      "captured_date": "2026-11-26",
+      "guide_version": "1.6.3",
+      "source": ".cache/device-panel-native-20261126/after/camera.png",
+      "source_image_sha256": "54ac2e028943a32a01eb5f945bef2214dec88f46edb1e22c4e75e73efa5ce1e8",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "camera"
+      ],
+      "state_ko": "장치 패널의 연결된 카메라와 눈 모양 표시 버튼"
+    },
+    {
+      "file": "guide-163-dongle-update-ko.png",
+      "src": "assets/current/guide-163-dongle-update-ko.png",
+      "sha256": "61af68c9ce20bf384ff70f0f223c3be22072bfa186b5025704807fd89c4caec7",
+      "pixels": {
+        "width": 600,
+        "height": 322
+      },
+      "language": "ko",
+      "captured_date": "2026-11-25",
+      "guide_version": "1.6.3",
+      "source": "docs/design/evidence/dongle-firmware-update-20261125/native-offer-ko-1280.png",
+      "source_image_sha256": "ef0859eb09e77b5be1e750b2baeebe4afc6b0d130121eaddb839b6c7f48746b3",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "state-restore"
+      ],
+      "state_ko": "USB 동글 버전과 설치를 지원하지 않는 경우의 안내",
+      "source_crop_xyxy": [
+        340,
+        219,
+        940,
+        541
+      ]
+    },
+    {
+      "file": "guide-163-equipment-setup-ko.png",
+      "src": "assets/current/guide-163-equipment-setup-ko.png",
+      "sha256": "288aa44a860112bf2cb15c7569fc91a6e6273dca11048710996984d38b988040",
+      "pixels": {
+        "width": 728,
+        "height": 184
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "output/work-panel-ui-comparison/devices-after.png",
+      "source_image_sha256": "4b1ade91be4021a266a4f4ecd19911490d18787977cb647eb499909c673275bb",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "binding",
+        "glove-attachment"
+      ],
+      "state_ko": "장치 패널의 바인딩 설정 버튼",
+      "source_crop_xyxy": [
+        16,
+        1840,
+        744,
+        2024
+      ]
+    },
+    {
+      "file": "guide-163-hand-metrics-panes-ko.png",
+      "src": "assets/current/guide-163-hand-metrics-panes-ko.png",
+      "sha256": "9f1e0366413fc138f26d26efbb31b95abc3949f246b3a975c7716884eea1b361",
+      "pixels": {
+        "width": 1561,
+        "height": 895
+      },
+      "language": "ko",
+      "captured_date": "2026-10-27",
+      "guide_version": "1.6.3",
+      "source": "MOTI_Guide/assets/current/guide-idle-hand-metrics-upright-ko.jpg",
+      "source_image_sha256": "6ec47016aa94632544d16e572e81710ddc80375a018167cf00d5f133cddcd815",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "glove-calibration",
+        "tracking",
+        "hand-metrics"
+      ],
+      "state_ko": "손 메트릭의 왼손과 오른손 표시 예시"
+    },
+    {
+      "file": "guide-163-library-sort-ko.png",
+      "src": "assets/current/guide-163-library-sort-ko.png",
+      "sha256": "f7ac529880e12d7a932dcf0473b15edea41eede0c0b75d830e26dd00c17f363c",
+      "pixels": {
+        "width": 262,
+        "height": 398
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-workspace/sort.ppm",
+      "source_image_sha256": "8a5919fd0f7a0341b4ea2c6b4c2bc608af42a5cbabc989cf0b68d92014e1e7c6",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "정렬 메뉴에 표시되는 다섯 가지 순서"
+    },
+    {
+      "file": "guide-163-live-scene-ko.png",
+      "src": "assets/current/guide-163-live-scene-ko.png",
+      "sha256": "cd7f4a40ffb3966f5011df2b5879d9d19065ab0281409a30590a6c754f56dad9",
+      "pixels": {
+        "width": 1436,
+        "height": 770
+      },
+      "language": "ko",
+      "captured_date": "2026-10-26",
+      "guide_version": "1.6.3",
+      "source": "MOTI_Guide/assets/current/guide-clean-live-view-ko.jpg",
+      "source_image_sha256": "c7b2b9b944820131512fe2e218ea1ce72bc9a8eb7b71cb5734c2a5d655ec412c",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "live-view"
+      ],
+      "state_ko": "헤드셋과 트래커가 놓인 라이브 뷰의 3D 장면"
+    },
+    {
+      "file": "guide-163-panel-manager-ko.png",
+      "src": "assets/current/guide-163-panel-manager-ko.png",
+      "sha256": "704c48c93b6360dbdca4a7fd0ff4ff4837901c2a91ea8acec2b04babe3fa3fcf",
+      "pixels": {
+        "width": 2032,
+        "height": 1480
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-workspace/manager.ppm",
+      "source_image_sha256": "bebdab7e8f1f0be94db6ba72ff82e3d49e7dcfbff57706b2af580f2b636cec32",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "interface-modes"
+      ],
+      "state_ko": "작업 도구 창의 검색, MOVIN 추가, 순서 화살표, 완료 버튼"
+    },
+    {
+      "file": "guide-163-raw-destination-ko.png",
+      "src": "assets/current/guide-163-raw-destination-ko.png",
+      "sha256": "30efc2066c1cd78b7acc2e422fd9e5ffb1100e02a343df09b6deb9a08263ca5f",
+      "pixels": {
+        "width": 420,
+        "height": 410
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-raw-settings-detail.png",
+      "source_image_sha256": "30efc2066c1cd78b7acc2e422fd9e5ffb1100e02a343df09b6deb9a08263ca5f",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "udp-streaming"
+      ],
+      "state_ko": "RAW 데이터의 공통 수신 주소와 녹화 연동 설정"
+    },
+    {
+      "file": "guide-163-recovery-code-ko.png",
+      "src": "assets/current/guide-163-recovery-code-ko.png",
+      "sha256": "f21f7140caa275045537b63b86ba5fdb299f937a9f61d2d090164e7a64d8418e",
+      "pixels": {
+        "width": 960,
+        "height": 1376
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-root/current/recovery-code.png",
+      "source_image_sha256": "f21f7140caa275045537b63b86ba5fdb299f937a9f61d2d090164e7a64d8418e",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "account-recovery"
+      ],
+      "state_ko": "가입 이메일로 받은 인증번호 입력과 확인·재발급 버튼"
+    },
+    {
+      "file": "guide-163-request-id-ko.png",
+      "src": "assets/current/guide-163-request-id-ko.png",
+      "sha256": "03b2414f6bed34910b7dfa9af74475ea03542354ee7bda8f24d071f5ce5b97b6",
+      "pixels": {
+        "width": 960,
+        "height": 1184
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-root/current/request-id.png",
+      "source_image_sha256": "03b2414f6bed34910b7dfa9af74475ea03542354ee7bda8f24d071f5ce5b97b6",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "account-recovery"
+      ],
+      "state_ko": "이메일 입력란과 인증번호 받기 버튼"
+    },
+    {
+      "file": "guide-163-request-password-ko.png",
+      "src": "assets/current/guide-163-request-password-ko.png",
+      "sha256": "da24088456e67d115796526a2667a16a4d59d5362e58fc716d7c49d824cc4518",
+      "pixels": {
+        "width": 960,
+        "height": 1184
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-root/current/request-password.png",
+      "source_image_sha256": "da24088456e67d115796526a2667a16a4d59d5362e58fc716d7c49d824cc4518",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "account-recovery"
+      ],
+      "state_ko": "로그인 아이디 입력란과 인증번호 받기 버튼"
+    },
+    {
+      "file": "guide-163-selected-tracker-ko.png",
+      "src": "assets/current/guide-163-selected-tracker-ko.png",
+      "sha256": "e284c81dc57b58cb99c5047bab728095487de0d8b04dd36963cbe4fcd741ec3b",
+      "pixels": {
+        "width": 662,
+        "height": 668
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/work-panel-compare-20261127-device/after/selected.png",
+      "source_image_sha256": "158e97708fa1849c79173824d910d9aebe16be257269a43944dec600406f2060",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "live-view"
+      ],
+      "state_ko": "선택한 트래커 행과 같은 카드에 펼쳐진 개체 속성"
+    },
+    {
+      "file": "guide-163-signup-documents-ko.png",
+      "src": "assets/current/guide-163-signup-documents-ko.png",
+      "sha256": "6837d4d3db2c130cd7503af72816bd1ba120807f0c432b3af6e8f75ab1fdb878",
+      "pixels": {
+        "width": 1280,
+        "height": 1556
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-163-root/current/signup-documents.png",
+      "source_image_sha256": "6837d4d3db2c130cd7503af72816bd1ba120807f0c432b3af6e8f75ab1fdb878",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "registration"
+      ],
+      "state_ko": "가입 화면 아래의 이용약관·개인정보 처리방침과 선택 동의"
+    },
+    {
+      "file": "guide-163-teleop-gallery-buy-ko.png",
+      "src": "assets/current/guide-163-teleop-gallery-buy-ko.png",
+      "sha256": "daf2b793f43b403cef991b4e1ef9c51ac6f747674730be18ba3405d6802d2e84",
+      "pixels": {
+        "width": 1177,
+        "height": 721
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-teleop-20261209/captures/buy.ppm",
+      "source_image_sha256": "34e4ae5ce574d590cf8e3a2c5cc3834b2880433f62f15d62f6ea17ed8962460f",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "리타게팅 모델 갤러리의 검색란, 선택한 모델 카드, 버전 선택과 구매하기 버튼",
+      "source_crop_xyxy": [
+        51,
+        49,
+        1228,
+        770
+      ]
+    },
+    {
+      "file": "guide-163-teleop-gallery-payment-ko.png",
+      "src": "assets/current/guide-163-teleop-gallery-payment-ko.png",
+      "sha256": "0f543aed60850921b33cdb6f16c50d3077cedf09c63207f1ccb3072d56749b2c",
+      "pixels": {
+        "width": 1177,
+        "height": 160
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-teleop-20261209/captures/pending.ppm",
+      "source_image_sha256": "e1ed8505d6a6619c69f3d8eaca808fc4c94a81cab27e76f07105e92d32359f0d",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "account-management"
+      ],
+      "state_ko": "결제 중 모델의 하단에 표시된 상태 확인 버튼",
+      "source_crop_xyxy": [
+        51,
+        610,
+        1228,
+        770
+      ]
+    },
+    {
+      "file": "guide-163-teleop-gallery-transfer-ko.png",
+      "src": "assets/current/guide-163-teleop-gallery-transfer-ko.png",
+      "sha256": "620ee29ea0da98f8784da775f29c3dbbba895684ab2d1d261f838f477eb4fda5",
+      "pixels": {
+        "width": 1177,
+        "height": 202
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-teleop-20261209/captures/progress.ppm",
+      "source_image_sha256": "9b27bcf496843661b20c5c33bf6ced4b9c9218496d854bb3bf42e2454d9a8700",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "갤러리 하단의 다운로드 중 표시, 받은 용량과 진행 막대",
+      "source_crop_xyxy": [
+        51,
+        568,
+        1228,
+        770
+      ]
+    },
+    {
+      "file": "guide-163-teleop-gallery-use-ko.png",
+      "src": "assets/current/guide-163-teleop-gallery-use-ko.png",
+      "sha256": "22b9e2a00052f0a7889c8795c37176097041e4fc40ebb66c6bfb16b89bcd4adc",
+      "pixels": {
+        "width": 1177,
+        "height": 160
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-teleop-20261209/captures/owned.ppm",
+      "source_image_sha256": "fbd00149dd6b54fc2357bd4d9d0caee001ea87d2213e56abb84504d42d960d3b",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "보유 모델의 버전, 다운로드와 이 모델 사용 버튼",
+      "source_crop_xyxy": [
+        51,
+        610,
+        1228,
+        770
+      ]
+    },
+    {
+      "file": "guide-163-teleop-isaac-settings-ko.png",
+      "src": "assets/current/guide-163-teleop-isaac-settings-ko.png",
+      "sha256": "d9cb10bcc127c474d218b4d228ff29cfe88f3d357cfadc93ae077372403dc41c",
+      "pixels": {
+        "width": 420,
+        "height": 410
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-isaac-settings-detail.png",
+      "source_image_sha256": "d9cb10bcc127c474d218b4d228ff29cfe88f3d357cfadc93ae077372403dc41c",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "Isaac Sim 리타게팅 결과 설정의 MQP2, OmniHand 왼손, 수신 주소"
+    },
+    {
+      "file": "guide-163-teleop-model-panel-ko.png",
+      "src": "assets/current/guide-163-teleop-model-panel-ko.png",
+      "sha256": "07ce236c5a7820fa9f62a14031fd921e4218b2e1dff3337985f28ec201274f39",
+      "pixels": {
+        "width": 460,
+        "height": 470
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-teleop-20261209/captures/panel.ppm",
+      "source_image_sha256": "10c86e5023ccbaaffe10f75a1ba4e06b2de60d151d7eeba32ca997422c3a1a6a",
+      "capture_method": "네이티브 UI 렌더",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "선택한 모델이 없는 텔레오퍼레이션 패널과 갤러리 열기 버튼",
+      "source_crop_xyxy": [
+        0,
+        0,
+        460,
+        470
+      ]
+    },
+    {
+      "file": "guide-163-teleop-order-ko.png",
+      "src": "assets/current/guide-163-teleop-order-ko.png",
+      "sha256": "faca8362d72294f1fe904e7e8c3e69a1d0f4c456e2d930af3b6f1875ed73a240",
+      "pixels": {
+        "width": 912,
+        "height": 434
+      },
+      "language": "ko",
+      "captured_date": "2026-12-04",
+      "guide_version": "1.6.3",
+      "source": ".cache/model-checkout-design-20261204/product-label-views/ko-wave-OPEN-1040-version.png",
+      "source_image_sha256": "bf9c97847891e0d9fa8a0df940a10f6ad98c4590cffe8e77bc7258d90a646dd1",
+      "capture_method": "제품 주문 확인 화면, 테스트 주문",
+      "guide_pages": [
+        "account-management"
+      ],
+      "state_ko": "모델명과 버전, 사용권 범위, 총액을 보여주는 원화 주문 확인 화면",
+      "source_crop_xyxy": [
+        64,
+        47,
+        976,
+        481
+      ]
+    },
+    {
+      "file": "guide-163-teleop-retarget-settings-ko.png",
+      "src": "assets/current/guide-163-teleop-retarget-settings-ko.png",
+      "sha256": "20a94340678ea4682895ef7439f0f08161cb21087171a9a27683245eaa3f5942",
+      "pixels": {
+        "width": 420,
+        "height": 384
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-retargeting-settings-detail.png",
+      "source_image_sha256": "20a94340678ea4682895ef7439f0f08161cb21087171a9a27683245eaa3f5942",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "직접 연결의 리타게팅 결과 송신 설정 창"
+    },
+    {
+      "file": "guide-163-teleop-retarget-switch-ko.png",
+      "src": "assets/current/guide-163-teleop-retarget-switch-ko.png",
+      "sha256": "e3e03653272972bf4b92d976a78695560067b43b085c21819278aedde7137e73",
+      "pixels": {
+        "width": 683,
+        "height": 316
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-panel-with-glove-demo-2x.png",
+      "source_image_sha256": "b0429a20f0887836e84400c861b9d3a2d48c3d39c58b0aaec85d289ca284e9d5",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "teleoperation"
+      ],
+      "state_ko": "직접 연결 리타게팅 결과 행의 스위치와 준비 상태",
+      "source_crop_xyxy": [
+        39,
+        1140,
+        722,
+        1456
+      ]
+    },
+    {
+      "file": "guide-163-tracking-destination-ko.png",
+      "src": "assets/current/guide-163-tracking-destination-ko.png",
+      "sha256": "a861a843d7f7f009adb35a8234327cf29d67dc2fa0dbac47ab467ed93b659382",
+      "pixels": {
+        "width": 420,
+        "height": 444
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-tracking-settings-detail.png",
+      "source_image_sha256": "a861a843d7f7f009adb35a8234327cf29d67dc2fa0dbac47ab467ed93b659382",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "udp-streaming"
+      ],
+      "state_ko": "직접 연결의 트래킹 결과 송신 설정"
+    },
+    {
+      "file": "guide-163-transmission-ko.png",
+      "src": "assets/current/guide-163-transmission-ko.png",
+      "sha256": "b0429a20f0887836e84400c861b9d3a2d48c3d39c58b0aaec85d289ca284e9d5",
+      "pixels": {
+        "width": 760,
+        "height": 2044
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": ".cache/data-transmission-native-20261127/captures/native-panel-with-glove-demo-2x.png",
+      "source_image_sha256": "b0429a20f0887836e84400c861b9d3a2d48c3d39c58b0aaec85d289ca284e9d5",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "udp-streaming"
+      ],
+      "state_ko": "장갑이 연결된 데이터 송신 패널의 직접 연결과 송신 상태"
+    },
+    {
+      "file": "guide-163-updates-ko.png",
+      "src": "assets/current/guide-163-updates-ko.png",
+      "sha256": "7be6f711c3e580491e75608c8ef5b89f2dce87b87de3e31237a5350a31d29bad",
+      "pixels": {
+        "width": 600,
+        "height": 332
+      },
+      "language": "ko",
+      "captured_date": "2026-11-25",
+      "guide_version": "1.6.3",
+      "source": "docs/design/evidence/dongle-firmware-update-20261125/native-overview-ko-1280.png",
+      "source_image_sha256": "7a978c25ac7a20d1f83739321c32c8319f4f6b599c6f6fd7945a718e2980ce3a",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "state-restore"
+      ],
+      "state_ko": "업데이트 목록의 MOTI Studio와 USB 동글",
+      "source_crop_xyxy": [
+        340,
+        214,
+        940,
+        546
+      ]
+    },
+    {
+      "file": "guide-163-view-controls-ko.png",
+      "src": "assets/current/guide-163-view-controls-ko.png",
+      "sha256": "061aedfbed00216388d28c2b8cf5473e99154551eccfb7fc32570619379b4a36",
+      "pixels": {
+        "width": 1120,
+        "height": 1134
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "output/work-panel-ui-comparison/view-after.png",
+      "source_image_sha256": "83d52c892b8f1518294a1f4d540fa61ba4dab72fe4ef61f4182cab8e12c2ddfe",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "live-view"
+      ],
+      "state_ko": "뷰 패널에서 장비 종류별로 표시를 바꾸는 체크박스"
+    },
+    {
+      "file": "guide-163-view-performance-ko.png",
+      "src": "assets/current/guide-163-view-performance-ko.png",
+      "sha256": "39bef597179ab8d503384ab120997310b9b6e2c296a1303039da3c4c85ebd333",
+      "pixels": {
+        "width": 1120,
+        "height": 360
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "output/work-panel-ui-comparison/view-after.png",
+      "source_image_sha256": "83d52c892b8f1518294a1f4d540fa61ba4dab72fe4ef61f4182cab8e12c2ddfe",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "settings"
+      ],
+      "state_ko": "뷰 패널 성능 영역의 수직 동기화와 최대 FPS"
+    },
+    {
+      "file": "guide-163-workspace-devices-ko.png",
+      "src": "assets/current/guide-163-workspace-devices-ko.png",
+      "sha256": "4b1ade91be4021a266a4f4ecd19911490d18787977cb647eb499909c673275bb",
+      "pixels": {
+        "width": 760,
+        "height": 2160
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "output/work-panel-ui-comparison/devices-after.png",
+      "source_image_sha256": "4b1ade91be4021a266a4f4ecd19911490d18787977cb647eb499909c673275bb",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "interface-modes",
+        "device-discovery",
+        "tracking",
+        "troubleshooting"
+      ],
+      "state_ko": "장치 패널의 탭과 숨겨진 탭 목록, 관리 버튼"
+    },
+    {
+      "file": "guide-163-workspace-ko.jpg",
+      "src": "assets/current/guide-163-workspace-ko.jpg",
+      "sha256": "3331ee1bd1777aa57e4f28a4f6037006bb56017a65ff0a3b7a146d264f3d601c",
+      "pixels": {
+        "width": 1922,
+        "height": 1112
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "output/data-send-product-captures-20261127/01-workspace.jpg",
+      "source_image_sha256": "3331ee1bd1777aa57e4f28a4f6037006bb56017a65ff0a3b7a146d264f3d601c",
+      "capture_method": "기존 제품 UI 캡처",
+      "guide_pages": [
+        "interface-modes",
+        "hand-metrics",
+        "live-view"
+      ],
+      "state_ko": "손 메트릭과 오른쪽 작업 패널, 하단 타임라인이 함께 보이는 실제 작업공간"
     }
   ],
   "capture_method": "Mixed capture set. Each asset declares capture_method_id. Original native CPU UI fixtures, additional native CPU data panels, and unedited actual Windows app-window captures have separate provenance and limits below.",
@@ -8199,7 +8979,7 @@
       "Product source, original fixtures and current manifest were not edited. Old assets were retained."
     ]
   },
-  "last_updated_date": "2026-11-26",
+  "last_updated_date": "2026-12-09",
   "pc_session_capture_provenance": {
     "baseline_revision": "1b1b09457468754cad693c7aaa0947c40a494f96",
     "working_tree": "Includes current uncommitted PC-management implementation and visual polish",
