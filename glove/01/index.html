@@ -41,13 +41,16 @@
         <section class="chapter" id="specs" aria-labelledby="specs-title">
           <h2 id="specs-title"><span class="secno">1</span>제품 사양</h2>
           <table class="spec-table">
-            <caption>표 1. MOTI 글러브 및 USB 동글의 주요 사양</caption>
+            <caption>표 1. MOTI 글러브 주요 사양 (한 손 기준)</caption>
             <thead><tr><th scope="col">항목</th><th scope="col">사양</th></tr></thead>
             <tbody>
-              <tr><th scope="row">추적 대상</th><td>손과 손가락의 움직임</td></tr>
-              <tr><th scope="row">글러브와 동글 간 통신</th><td>Bluetooth Low Energy (BLE)</td></tr>
-              <tr><th scope="row">동글의 PC 연결</th><td>USB</td></tr>
-              <tr><th scope="row">글러브 충전 단자</th><td>USB-C</td></tr>
+              <tr><th scope="row">위치 추적</th><td>손가락 끝 5곳 (자기장 방식)</td></tr>
+              <tr><th scope="row">자세 추적</th><td>관성 센서 16개 (손등 1개, 손가락마다 3개)</td></tr>
+              <tr><th scope="row">무선 연결</th><td>Bluetooth Low Energy (BLE 5), PC용 USB 동글 사용</td></tr>
+              <tr><th scope="row">유선 연결·충전</th><td>USB-C 단자 (USB 2.0 Full-Speed 데이터 전송 및 충전)</td></tr>
+              <tr><th scope="row">배터리</th><td>리튬 이온 폴리머 배터리, 3.7 V, 1,200 mAh</td></tr>
+              <tr><th scope="row">사용 시간</th><td>완충 후 약 3시간 30분 (사용 환경에 따라 다름)</td></tr>
+              <tr><th scope="row">손등 유닛 크기</th><td>약 70 × 64 × 33 mm</td></tr>
             </tbody>
           </table>
         </section>
@@ -55,9 +58,10 @@
         <section class="chapter" id="safety" aria-labelledby="safety-title">
           <h2 id="safety-title"><span class="secno">2</span>사용 전 안전 점검</h2>
           <ul>
-            <li>본체, 원단, 손목 고정부와 충전 케이블에 손상된 곳이 있는지 확인하십시오.</li>
-            <li>글러브의 충전 단자와 케이블에 물기나 이물질이 있는지 확인하십시오. 젖었거나 손상된 제품은 사용하거나 충전하지 마십시오.</li>
+            <li>본체, 원단, 손목 고정부와 충전 케이블을 확인하십시오. 손상된 제품은 사용하거나 충전하지 마십시오.</li>
+            <li>글러브는 방수 기능이 없습니다. 단자에 이물질이 없는지 확인하고, 젖은 경우 전원을 끄고 완전히 말린 뒤 사용하거나 충전하십시오.</li>
             <li>주변의 물건과 케이블을 정리하여 손과 팔을 자유롭게 움직일 공간을 확보하십시오.</li>
+            <li>이 글러브는 자기장을 사용합니다. 심장박동기 등 의료기기를 사용 중이면 착용 전에 의사와 상담하십시오.</li>
           </ul>
         </section>
 
@@ -124,7 +128,7 @@
               <dt>4. 전원 스위치</dt>
               <dd>옆면의 스위치를 밀어 글러브 전원을 켜거나 끕니다.</dd>
               <dt>5. USB-C 충전 단자</dt>
-              <dd>케이블의 USB-C 플러그를 여기에 꽂습니다.</dd>
+              <dd>충전하거나 PC와 유선으로 연결할 때 케이블의 USB-C 플러그를 꽂습니다.</dd>
             </dl>
           </div>
         </section>
@@ -146,7 +150,8 @@
 
         <section class="chapter" id="connect" aria-labelledby="connect-title">
           <h2 id="connect-title"><span class="secno">5</span>PC 연결</h2>
-          <p>USB 동글은 글러브에서 무선으로 보낸 신호를 PC에 전달하는 수신기입니다.</p>
+          <p>왼손과 오른손 글러브는 따로 사용할 수 있습니다.</p>
+          <h3>USB 동글로 무선 연결할 때</h3>
           <div class="connection">
             <ol>
               <li>그림 3과 같이 동글 단자의 방향을 PC의 USB 포트에 맞추십시오.</li>
@@ -158,6 +163,8 @@
               <figcaption>그림 3. USB 동글의 연결 방향</figcaption>
             </figure>
           </div>
+          <h3>USB 케이블로 유선 연결할 때</h3>
+          <p>데이터 전송을 지원하는 케이블로 글러브의 <a href="#housing-controls">그림 2의 ⑤ USB-C 단자</a>와 PC의 USB 포트를 연결하십시오.</p>
           <p class="handoff"><a href="https://quester-inc.github.io/MOTI_Guide/index.html?page=device-discovery">MOTI Guide에서 장갑 연결 상태 확인하기</a></p>
         </section>
 
@@ -168,11 +175,11 @@
           <ol>
             <li>제품 라벨의 충전 정격에 맞는 충전기를 준비하십시오.</li>
             <li>충전기 단자가 USB-C이면 C to C 케이블을, USB-A이면 A to C 케이블을 사용하십시오.</li>
-            <li>건조하고 통풍이 잘되는 곳에서 USB-C 플러그를 <a href="#housing-controls">그림 2의 ⑤ 충전 단자</a>에 꽂고, 반대쪽을 충전기에 연결하십시오.</li>
+            <li>실온(약 10~35 °C)의 건조하고 통풍이 잘되는 곳에서 USB-C 플러그를 <a href="#housing-controls">그림 2의 ⑤ 충전 단자</a>에 꽂고, 반대쪽을 충전기에 연결하십시오.</li>
             <li>충전이 끝나면 케이블을 분리하십시오.</li>
           </ol>
           <h3 id="care">보관할 때</h3>
-          <p>직사광선과 고온·다습한 곳을 피해 어린이나 반려동물의 손이 닿지 않는 곳에 보관하십시오. 장기간 보관할 때는 배터리가 완전히 방전되지 않도록 주기적으로 상태를 확인하십시오.</p>
+          <p>직사광선을 피해 어린이나 반려동물의 손이 닿지 않는 서늘하고 건조한 곳에 보관하십시오. 오래 보관할 때는 전원을 끄고 배터리를 절반 정도 충전해 두십시오. 보관 중에는 3개월마다 충전하십시오.</p>
           <p><a href="https://quester-inc.github.io/MOTI_Guide/index.html?page=safety-guidelines">MOTI 제품 안전 지침 전체 보기</a></p>
         </section>
 
@@ -183,7 +190,8 @@
             <thead><tr><th scope="col">증상</th><th scope="col">조치</th></tr></thead>
             <tbody>
               <tr><th scope="row">한쪽 글러브만 연결되지 않음</th><td>해당 글러브의 전원이 켜져 있는지 확인하십시오.</td></tr>
-              <tr><th scope="row">양쪽 모두 연결되지 않음</th><td>동글이 PC의 USB 포트에 끝까지 꽂혀 있는지 확인한 뒤 양쪽 글러브의 전원을 확인하십시오.</td></tr>
+              <tr><th scope="row">무선으로 양쪽 모두 연결되지 않음</th><td>동글이 PC의 USB 포트에 끝까지 꽂혀 있는지 확인한 뒤 양쪽 글러브의 전원을 확인하십시오.</td></tr>
+              <tr><th scope="row">손끝 위치가 실제와 다르게 표시됨</th><td>금속 시계나 반지를 벗고, 금속 책상·자석·스피커에서 떨어져 다시 확인하십시오.</td></tr>
               <tr><th scope="row">제품 손상 또는 이상한 냄새</th><td>사용과 충전을 중단하고 전원을 끄십시오. 제품을 분해하거나 다시 충전하지 말고 퀘스터에 문의하십시오.</td></tr>
             </tbody>
           </table>
