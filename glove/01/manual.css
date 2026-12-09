@@ -35,7 +35,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .masthead-inner { min-height: 3.5rem; gap: 1.25rem; justify-content: space-between; }
 .brand { gap: .55rem; color: var(--ink); font-size: 1.125rem; font-weight: 750; letter-spacing: -.025em; }
 .brand img { display: block; width: 1.875rem; height: 1.875rem; object-fit: contain; }
-.doc-kind, .edition { color: var(--muted); font-size: .875rem; }
+.doc-kind { color: var(--muted); font-size: .875rem; }
 .title-block { padding-block: clamp(1.65rem, 3.5vw, 3rem) clamp(1.45rem, 3vw, 2.3rem); }
 .title-block h1 {
   font-size: clamp(2rem, 4vw, 3.3rem);
@@ -43,7 +43,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   letter-spacing: -.052em;
   text-wrap: balance;
 }
-.edition { margin-bottom: .35rem; }
 .purpose { max-width: 47rem; margin-top: .65rem; }
 
 .manual-layout {
