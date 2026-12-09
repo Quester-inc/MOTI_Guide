@@ -171,7 +171,7 @@ figcaption { padding-top: .5rem; text-align: center; }
   .chapter h2 { margin-bottom: 2mm; font-size: 15pt; }
   .chapter h3 { margin: 3mm 0 1mm; }
   h1, h2, h3, caption, dt { break-after: avoid; }
-  tr, figure, .safety { break-inside: avoid; }
+  tr, figure, .parts-layout, .safety { break-inside: avoid; }
   p, li, dd { orphans: 2; widows: 2; }
   thead { display: table-header-group; }
   th, td { padding: 1.6mm 2.5mm; }
