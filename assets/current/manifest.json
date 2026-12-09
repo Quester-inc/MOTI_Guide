@@ -8546,6 +8546,695 @@
         "live-view"
       ],
       "state_ko": "손 메트릭과 오른쪽 작업 패널, 하단 타임라인이 함께 보이는 실제 작업공간"
+    },
+    {
+      "file": "guide-163-raw-complete-ko.png",
+      "src": "assets/current/guide-163-raw-complete-ko.png",
+      "sha256": "9a5648c83a86aa25caf7490fb3e5fcdd24c6eb05066f2e8fc6df60a0b0a717c4",
+      "pixels": {
+        "width": 880,
+        "height": 434
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-raw/simplified-complete.ppm",
+      "source_image_sha256": "8095834b1e6f829331a849c4cd8a8fb92eb797c26a491cac954fb54ff927fe88",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/raw/raw_session_library.cpp": "d39fac6913fba5d4fdab99ff3dedee9aa969d2633c221c6d1335ff07f3d09ff0"
+      },
+      "edition": "1.6.3 service and user standalone (MOTI_STUDIO_USER_EDITION=1)",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "처리 완료, 100% 진행 막대와 오른쪽 위 닫기 버튼"
+    },
+    {
+      "file": "guide-163-raw-delete-ko.png",
+      "src": "assets/current/guide-163-raw-delete-ko.png",
+      "sha256": "7fed40ff0fc1b6af1a2e4a6bf1e510d70fe16a5daea7712c9e9100b541c7b5a1",
+      "pixels": {
+        "width": 880,
+        "height": 436
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-raw/simplified-delete.ppm",
+      "source_image_sha256": "530e44f642cc9205c411dbe4d13b34538a59119c768265fcf464f000fbdbdb1a",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/raw/raw_session_library.cpp": "d39fac6913fba5d4fdab99ff3dedee9aa969d2633c221c6d1335ff07f3d09ff0"
+      },
+      "edition": "1.6.3 service and user standalone (MOTI_STUDIO_USER_EDITION=1)",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "선택한 RAW의 녹화 시각·길이·용량과 휴지통 이동 확인창"
+    },
+    {
+      "file": "guide-163-raw-library-ko.png",
+      "src": "assets/current/guide-163-raw-library-ko.png",
+      "sha256": "034a4ee691bc7faadbbbfbb9c0ce87d139d8b95d9524c06d5c9fdd0c0418aa14",
+      "pixels": {
+        "width": 1700,
+        "height": 1320
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-raw/simplified-selection.ppm",
+      "source_image_sha256": "f1d82cb3a98718375dc3d43ad6b92bd6fabed0b1d1375a9a51e9954494c4a027",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/raw/raw_session_library.cpp": "d39fac6913fba5d4fdab99ff3dedee9aa969d2633c221c6d1335ff07f3d09ff0"
+      },
+      "edition": "1.6.3 service and user standalone (MOTI_STUDIO_USER_EDITION=1)",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "recording",
+        "takes"
+      ],
+      "state_ko": "RAW 녹화 목록의 시각, 길이, 장갑과 선택한 세션 정보"
+    },
+    {
+      "file": "guide-163-raw-profile-ko.png",
+      "src": "assets/current/guide-163-raw-profile-ko.png",
+      "sha256": "cea5dbae3738e9b6ffec1d1939da9ba0aafb7c7d4b25c13e74c6354c8f0291b1",
+      "pixels": {
+        "width": 1310,
+        "height": 560
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-raw/simplified-profile.ppm",
+      "source_image_sha256": "1e83c4ec009d36051ace6082eef3696d1a36cb5f49dd331f1a256dbef0e7c034",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/raw/raw_session_library.cpp": "d39fac6913fba5d4fdab99ff3dedee9aa969d2633c221c6d1335ff07f3d09ff0"
+      },
+      "source_crop_xyxy": [
+        0,
+        250,
+        1310,
+        810
+      ],
+      "edition": "1.6.3 service and user standalone (MOTI_STUDIO_USER_EDITION=1)",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "RAW 복원에 사용할 Studio 프로필 파일, 적용할 장갑, 프로필 선택과 복원 버튼"
+    },
+    {
+      "file": "guide-163-raw-progress-ko.png",
+      "src": "assets/current/guide-163-raw-progress-ko.png",
+      "sha256": "afd1e59d91a5d1a54f962a3db1959e830504c68ea5298bab5630f5d358cb65d6",
+      "pixels": {
+        "width": 880,
+        "height": 510
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-raw/simplified-progress.ppm",
+      "source_image_sha256": "90e8c042f86d3c9353d29520fa25f6d3eda84bccaa5a03f3157eefbcb822e060",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/raw/raw_session_library.cpp": "d39fac6913fba5d4fdab99ff3dedee9aa969d2633c221c6d1335ff07f3d09ff0"
+      },
+      "edition": "1.6.3 service and user standalone (MOTI_STUDIO_USER_EDITION=1)",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "RAW 손 움직임 복원 진행률과 취소 버튼"
+    },
+    {
+      "file": "guide-163-record-active-ko.png",
+      "src": "assets/current/guide-163-record-active-ko.png",
+      "sha256": "ad2e0699b376eb5bcc01796ebec935c2a5fea0cac2b4798b1a75701775ca1c3c",
+      "pixels": {
+        "width": 2400,
+        "height": 362
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/active.ppm",
+      "source_image_sha256": "f9b44596e4854fb8377bffdfacc88e85846d5fb5c7918e528ed12011c9891165",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        0,
+        400,
+        1200.0,
+        181.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "recording"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "녹화 중인 타임라인의 시간과 프레임 번호, 녹화 정지 버튼"
+    },
+    {
+      "file": "guide-163-record-export-ko.png",
+      "src": "assets/current/guide-163-record-export-ko.png",
+      "sha256": "48cd22e1cad98402e62c1b745511bcb2aa1d8a1d0bb27935e7ab612c84a8bc98",
+      "pixels": {
+        "width": 714,
+        "height": 364
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/export.ppm",
+      "source_image_sha256": "afe5d2f7710dcde34a3558d685cb762478a9b808a6d89e1bc9b7a0cb3f71ce8b",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        421,
+        209,
+        357.0,
+        182.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "export"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "CSV ZIP 내보내기 확인창의 TAKE 이름, 저장 폴더와 내보내기 버튼"
+    },
+    {
+      "file": "guide-163-record-loaded-ko.png",
+      "src": "assets/current/guide-163-record-loaded-ko.png",
+      "sha256": "39da6250a80bea7e570113b00c08c9c585c9daa1e213e2d00ab0f514a8f6b36b",
+      "pixels": {
+        "width": 2400,
+        "height": 362
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/loaded.ppm",
+      "source_image_sha256": "92f671ec0d1f3a7c606b3af319368194fef2043d7a260c62fefac9aa7a52528c",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        0,
+        400,
+        1200.0,
+        181.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "playback"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "첫 프레임에서 대기하는 불러온 TAKE"
+    },
+    {
+      "file": "guide-163-record-more-ko.png",
+      "src": "assets/current/guide-163-record-more-ko.png",
+      "sha256": "08e338f5c1c9e3ec509be895864790f9874ba7ddb494590645c99ac82b157785",
+      "pixels": {
+        "width": 280,
+        "height": 332
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/more.ppm",
+      "source_image_sha256": "803abbb9f522f9bed06ae4cde6e67b18bc86c089a2a5689cc6af541a685e2554",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        3,
+        3,
+        140.0,
+        166.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "playback",
+        "export"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "CSV 내보내기와 폴더 작업, 타임라인 초기화를 제공하는 더 보기 메뉴"
+    },
+    {
+      "file": "guide-163-record-offline-ko.png",
+      "src": "assets/current/guide-163-record-offline-ko.png",
+      "sha256": "6296ac3de6f851ed7e9e00d0bfc6be7cc88ce4a769bf7a3ad67ccc79ce4dfc72",
+      "pixels": {
+        "width": 499,
+        "height": 113
+      },
+      "language": "ko",
+      "captured_date": "2026-11-27",
+      "guide_version": "1.6.3",
+      "source": "MOTI_Guide/assets/current/guide-163-workspace-ko.jpg",
+      "source_image_sha256": "3331ee1bd1777aa57e4f28a4f6037006bb56017a65ff0a3b7a146d264f3d601c",
+      "source_crop": [
+        1039,
+        938,
+        499,
+        113
+      ],
+      "capture_method": "Crop of Windows product screenshot guide-163-workspace-ko.jpg; disconnected gloves",
+      "guide_pages": [
+        "recording"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "장갑이 연결되지 않아 녹화 버튼이 비활성화된 실제 작업공간의 하단 조작부"
+    },
+    {
+      "file": "guide-163-record-paths-ko.png",
+      "src": "assets/current/guide-163-record-paths-ko.png",
+      "sha256": "2f1c650ad6f0977395e50b18d6bdc9c371f21a2d5f6690c98a7f56c806c0aee9",
+      "pixels": {
+        "width": 1096,
+        "height": 404
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/paths.ppm",
+      "source_image_sha256": "24c67c0e35e4368a744f36e23ce152a68a0d51fcea4e0ebee474ab13fd4ea79a",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        3,
+        3,
+        548.0,
+        202.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "recording",
+        "export"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "테이크 폴더와 내보내기 폴더를 설정하는 화면"
+    },
+    {
+      "file": "guide-163-record-playback-ko.png",
+      "src": "assets/current/guide-163-record-playback-ko.png",
+      "sha256": "d088e9621fdd996e65e949be7599416f25bf916258c0d97ed7cf0b0020b42561",
+      "pixels": {
+        "width": 2400,
+        "height": 362
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/playback.ppm",
+      "source_image_sha256": "263bb070d0d6cba246eb764895b90f9d9c26bd05371bbfe2895a2f01152502bf",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        0,
+        400,
+        1200.0,
+        181.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "interface-modes",
+        "hand-metrics",
+        "recording",
+        "playback"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "저장한 TAKE의 트랜스포트, 마커, In/Out 범위가 보이는 타임라인"
+    },
+    {
+      "file": "guide-163-record-ready-ko.png",
+      "src": "assets/current/guide-163-record-ready-ko.png",
+      "sha256": "e278666cc278708daf38ba1a7627b92208e31942316866a46378a3698dba3e9b",
+      "pixels": {
+        "width": 2400,
+        "height": 362
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/ready.ppm",
+      "source_image_sha256": "8aeb5f78d2583d1696040a260081e6631923e28fe9a66a5484fda247b7fa5000",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        0,
+        400,
+        1200.0,
+        181.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "recording"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "다음 녹화 분류와 녹화 버튼이 보이는 타임라인"
+    },
+    {
+      "file": "guide-163-record-reset-ko.png",
+      "src": "assets/current/guide-163-record-reset-ko.png",
+      "sha256": "3595b15305ab14bca6569d1a43900ef80f3ecaaea0bcdd191ded898d4bc85dda",
+      "pixels": {
+        "width": 720,
+        "height": 348
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/reset.ppm",
+      "source_image_sha256": "a487723d3232446807d9ee2dbe7c4875d88a38cdd619245786cadd3a8aec3cfd",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        420,
+        213,
+        360.0,
+        174.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "playback"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "구간·마커 초기화의 결과와 초기화 및 취소 버튼"
+    },
+    {
+      "file": "guide-163-record-save-ko.png",
+      "src": "assets/current/guide-163-record-save-ko.png",
+      "sha256": "5aacf4ca26e1cccfd67979b369df165ed055c3d85ec2697561fb14a61575f9f7",
+      "pixels": {
+        "width": 576,
+        "height": 448
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-flow/save.ppm",
+      "source_image_sha256": "c186743213d904d6b1271e5d528a5c5c9f448910d174a86c1136e538b36e3f7e",
+      "capture_method": "Current Windows product timeline ImGui view, rendered at 2x with packaged Korean fonts and in-memory example data.",
+      "logical_region": [
+        456,
+        188,
+        288.0,
+        224.0
+      ],
+      "source_sha256": {
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "harness": ".cache/guide-record-recheck-flow/capture.cpp",
+      "guide_pages": [
+        "recording"
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "state_ko": "녹화 이름과 카테고리를 고르는 Save Recording 창"
+    },
+    {
+      "file": "guide-163-take-actions-ko.png",
+      "src": "assets/current/guide-163-take-actions-ko.png",
+      "sha256": "593c351eda3e71ec0fe78c8a72896463689f0d442b694da74b1322acdd558914",
+      "pixels": {
+        "width": 750,
+        "height": 294
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/actions.ppm",
+      "source_image_sha256": "23fd2d8d0e6a37ade87dbccee9beb5e02606a33c89f8b096e9ad6daeec53fd21",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        1968,
+        376,
+        2718,
+        670
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "선택한 녹화의 더 보기 메뉴에 표시된 이름 변경"
+    },
+    {
+      "file": "guide-163-take-category-ko.png",
+      "src": "assets/current/guide-163-take-category-ko.png",
+      "sha256": "610f02a1659c090a4c425e33b76c77840cbeabee7785327fd76bcf68a9f9cd04",
+      "pixels": {
+        "width": 960,
+        "height": 404
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/category.ppm",
+      "source_image_sha256": "24ee67c027944a7e95c66646f5c15505fae8e3f38392bd9a7521bc84eebb2486",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        900,
+        498,
+        1860,
+        902
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "물체 파지 카테고리의 삭제 확인창"
+    },
+    {
+      "file": "guide-163-take-library-ko.png",
+      "src": "assets/current/guide-163-take-library-ko.png",
+      "sha256": "f4b40629e5dd4f9bf09b0d4ddded28340dfa56478ad940a63a90d7170b30f8bc",
+      "pixels": {
+        "width": 2760,
+        "height": 1400
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/library.ppm",
+      "source_image_sha256": "e2c2ae8c66469d210c4c3215f9a8aaf182b7065322e7f81e8159310bb06f85db",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "recording",
+        "takes",
+        "export",
+        "troubleshooting"
+      ],
+      "state_ko": "녹화 보관함의 선택 항목과 정보·메모 패널"
+    },
+    {
+      "file": "guide-163-take-memo-ko.png",
+      "src": "assets/current/guide-163-take-memo-ko.png",
+      "sha256": "2390d559826910ac9d275965804cd0aa1d79c4fe52b1c85a86be33a3f9cc4248",
+      "pixels": {
+        "width": 750,
+        "height": 784
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/memo.ppm",
+      "source_image_sha256": "685b385041742996f35e5a10bcb81a0f7bc0ee102d8ff809a95f26ce3e6240ca",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        1968,
+        376,
+        2718,
+        1160
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "선택한 녹화의 메모 입력칸과 저장 전 표시, 메모 저장 버튼"
+    },
+    {
+      "file": "guide-163-take-multi-ko.png",
+      "src": "assets/current/guide-163-take-multi-ko.png",
+      "sha256": "6c1ce07544e3307bf99e8a40690cf7d3fed0d161c7d832c248c6dcfa6578c96a",
+      "pixels": {
+        "width": 960,
+        "height": 524
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/multi.ppm",
+      "source_image_sha256": "f50e655f7413bf7814b6eb055250ef73a9c3b0fb4d37e93a35250f4832b36fd8",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        900,
+        438,
+        1860,
+        962
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "녹화 두 건의 이름과 연결 카메라 파일 안내, 녹화 2개 삭제 버튼"
+    },
+    {
+      "file": "guide-163-take-multiactions-ko.png",
+      "src": "assets/current/guide-163-take-multiactions-ko.png",
+      "sha256": "63ce828ef9b2a7145beb2817c5bbe0d8223524354e114324bfc9a03cac2c23b5",
+      "pixels": {
+        "width": 750,
+        "height": 248
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/multiactions.ppm",
+      "source_image_sha256": "f67338ce95ad168abdc2c6abbd05d5bdd2a93b9dff8d1db43447275a9bd20a89",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        1968,
+        376,
+        2718,
+        624
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "두 녹화를 체크한 뒤 연 정보·메모의 녹화 작업 더 보기 메뉴"
+    },
+    {
+      "file": "guide-163-take-recover-ko.png",
+      "src": "assets/current/guide-163-take-recover-ko.png",
+      "sha256": "36316a4fa740ebbc15762e2682b8952597fc2fca22f0908aee2eea24814567a6",
+      "pixels": {
+        "width": 2760,
+        "height": 1400
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/recover.ppm",
+      "source_image_sha256": "06984c03faf134829ca1c70ca68b32e151cd7a2803c94e55442d868db1af01ce",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "recording"
+      ],
+      "state_ko": "녹화 보관함의 선택 항목과 정보·메모 패널"
+    },
+    {
+      "file": "guide-163-take-rename-ko.png",
+      "src": "assets/current/guide-163-take-rename-ko.png",
+      "sha256": "41139009f0bcebd91a603598100225ee8829e568022ef26e002226cd6122b644",
+      "pixels": {
+        "width": 960,
+        "height": 388
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/rename.ppm",
+      "source_image_sha256": "7c12d35f32df109d9bb39a69c42bbf3310940380be71f6737979c560a8225904",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        900,
+        506,
+        1860,
+        894
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "녹화 이름 변경창의 새 이름 입력칸과 이름 변경 버튼"
+    },
+    {
+      "file": "guide-163-take-single-ko.png",
+      "src": "assets/current/guide-163-take-single-ko.png",
+      "sha256": "aa5907653ce82be55c63a524520480a27490cf6e21cb1dea7a963ea887f3cd17",
+      "pixels": {
+        "width": 960,
+        "height": 404
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-record-recheck-library/single.ppm",
+      "source_image_sha256": "804b43dca377412967bb2363aa4ac911b1a0bc09cd9eb124b84ebf414b89e660",
+      "capture_method": "현재 제품의 한국어 네이티브 UI에 예시 녹화 데이터를 표시하고 배포 글꼴로 2배율 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/recording/legacy_imgui_recording_library_view.cpp": "d84528fd92ea332d0b1457fbe2ebf560aac543edd88a711ef5fc1e9794a100e8",
+        "moti_gui/src/gui/setup/operator_workflow.cpp": "434ac1d9ba082d7ce35b7ad09e4a293ad8ccac0f56d6f719e2079c7d74de9e20"
+      },
+      "source_crop_xyxy": [
+        900,
+        498,
+        1860,
+        902
+      ],
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7",
+      "guide_pages": [
+        "takes"
+      ],
+      "state_ko": "선택한 녹화 한 건과 연결 카메라 파일의 삭제 확인창"
     }
   ],
   "capture_method": "Mixed capture set. Each asset declares capture_method_id. Original native CPU UI fixtures, additional native CPU data panels, and unedited actual Windows app-window captures have separate provenance and limits below.",
