@@ -23,10 +23,593 @@ const licenseTerms = {
 
 const categories = [
   {
-    id: "safety",
-    title: "안전 및 주의사항",
-    description: "사용 전 반드시 확인",
-    icon: "alert",
+    id: "getting-started",
+    title: "시작하기",
+    description: "에디션별 시작 방법과 화면 구성",
+    icon: "rocket",
+    topics: [
+      {
+        id: "installation",
+        title: "설치와 로그인",
+        useCases: ["UC-001"],
+        summary: "설치한 에디션에 따라 시작 화면이 다릅니다. 서버 연결판은 계정으로 로그인합니다. 독립판(Standalone)은 실행하면 작업공간이 열립니다.",
+        covers: ["운영체제에 맞는 설치 파일로 설치하기","아이디·이메일 또는 소셜 계정으로 로그인하기","로그인 후 실행 준비 완료 확인하기"],
+        prerequisites: ["사용할 PC와 에디션에 맞는 설치 파일","서버 연결판을 처음 사용할 때는 인터넷 연결과 MOTI 계정 또는 가입에 사용한 소셜 계정"],
+        steps: [
+          ["설치하고 실행하기","Windows에서는 제공받은 설치 마법사를, Ubuntu에서는 해당 버전용 DEB 패키지를 설치한 뒤 MOTI Studio를 엽니다. 독립판(Standalone)은 바로 <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>으로 진행하세요. Windows 무료 기능 독립판에서 장갑 추적·보정·녹화·재생을 사용할 수 있으며, 테솔로 전용판과 전체판에서는 제공된 로봇 손도 선택할 수 있습니다.",null,{"entry":"PC와 에디션에 맞는 설치 파일","action":"설치를 마치고 MOTI Studio를 실행합니다.","result":"서버 연결판에서는 시작 안내에 따라 로그인합니다. 독립판은 계정 없이 작업공간이 열립니다."}],
+          ["로그인 화면과 로그인 방식 확인하기","일반 계정은 아이디 또는 이메일과 비밀번호를 입력하는 폼을 사용합니다. 소셜로 가입했다면 가입할 때 사용한 서비스의 로그인 버튼을 찾습니다.",{"src":"assets/current/login-ko.png","alt":"제품 소개와 로그인 폼이 나란히 표시된 MOTI Studio 로그인 화면","caption":"로그인 화면 예시. 왼쪽 손 모션은 제품 소개용이며, 실제 장갑의 연결 상태를 표시하지 않습니다. 작은 창에서는 로그인 폼이 우선 표시됩니다.","annotations":[{"x":58.785,"y":14.667,"width":35.139,"height":75.111,"label":"로그인 폼","description":"계정으로 로그인하거나 회원가입·계정 찾기로 이동합니다."},{"x":6.589,"y":75.222,"width":46.999,"height":7.333,"label":"시작 가이드","description":"제품 소개 아래에서 이 가이드를 엽니다."},{"x":94.436,"y":0.444,"width":4.539,"height":3.333,"label":"도움말","description":"로그인 전에도 가이드·문제 신고·업데이트를 열 수 있습니다."}],"wide":true,"displayWidth":1366,"pixelWidth":1366,"pixelHeight":900},{"entry":"앱을 실행한 뒤 로그인 화면을 확인합니다.","action":"일반 로그인 폼과 가입한 소셜 서비스의 버튼 위치를 확인합니다.","result":"가입할 때 사용한 로그인 방식으로 계속할 수 있습니다."}],
+          ["계정 정보를 입력하고 로그인하기","아이디 또는 이메일과 비밀번호를 입력합니다. 비밀번호의 눈 모양은 입력한 값을 확인할 때 사용합니다. 다음 실행에도 이 계정을 사용하려면 로그인 유지(Keep signed in)를 선택하고, 공용 PC에서는 선택 여부를 확인합니다. 로그인(Sign in)을 누르거나 가입할 때 사용한 소셜 서비스를 선택합니다. 오류가 나면 아이디·이메일과 입력 언어, 화면 안내를 확인합니다.",{"src":"assets/current/guide-login-ko.png","alt":"계정 입력·로그인 유지·로그인과 소셜 서비스 버튼","caption":"제품 UI 예시 · 로그인 폼 확대. 입력된 계정은 설명용 예시입니다.","wide":true,"displayWidth":480,"annotations":[{"x":4.167,"y":10.559,"width":91.667,"height":20.807,"label":"계정 입력","description":"아이디 또는 이메일과 비밀번호를 입력합니다."},{"x":4.167,"y":33.54,"width":91.667,"height":4.658,"label":"로그인 유지와 계정 찾기","description":"로그인 유지를 선택하거나 아이디·비밀번호 찾기로 이동합니다."},{"x":4.167,"y":53.727,"width":91.667,"height":6.522,"label":"로그인","description":"입력한 계정으로 로그인과 실행 준비를 시작합니다."},{"x":4.167,"y":68.634,"width":91.667,"height":22.05,"label":"소셜 로그인","description":"가입할 때 사용한 Google·네이버·카카오 서비스를 선택합니다."}],"pixelWidth":960,"pixelHeight":1288},{"entry":"로그인 폼에서 계정 정보를 입력합니다.","action":"로그인 유지 여부를 확인한 뒤 로그인 또는 가입한 소셜 서비스를 선택합니다.","result":"계정 인증 뒤 실행 준비가 이어집니다."}],
+          ["실행 준비 안내 확인하기","서버 연결판에서는 계정당 PC를 최대 3대까지 등록하며, 온라인으로 Studio를 사용하는 PC는 한 번에 1대입니다. 새 PC에서 로그인하면 빈 자리에 자동 등록됩니다. 다른 PC를 사용 중이라면 전환 확인이 필요하며, 로그인만으로 기존 PC가 종료되지는 않습니다. 등록 한도나 다른 PC 사용 안내가 나오면 <a href=\"index.html?page=pc-management\" data-page=\"pc-management\">PC 등록과 다른 PC로 전환</a>에서 해당 절차를 확인합니다.",[{"src":"assets/current/pc-session-conflict-ko.png","alt":"다른 PC의 사용 정보를 보여 주고 다른 PC를 로그아웃하고 계속할지 선택하는 화면","caption":"제품 UI 예시 · 다른 PC가 사용 중일 때 나타나는 조건부 실행 준비 안내입니다. 모든 로그인에 표시되는 창은 아닙니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":33.0661,"width":90,"height":16.4329,"label":"현재 사용 중인 PC","description":" — 어느 PC에서 Studio를 사용하고 있는지 확인합니다."},{"x":5,"y":74.3487,"width":90,"height":8.81764,"label":"다른 PC를 로그아웃하고 계속","description":" — 기존 PC의 작업 종료를 요청합니다. 종료가 완료되면 새 PC에서 시작하며 기존 PC 등록은 유지합니다."},{"x":5,"y":87.976,"width":90,"height":8.81764,"label":"로그인으로 돌아가기","description":" — 전환을 요청하지 않고 돌아갑니다. 기존 PC에서 계속 사용할 수 있습니다."}],"pixelWidth":960,"pixelHeight":998},{"src":"assets/current/pc-limit-ko.png","alt":"등록 한도에 도달해 기존 PC 중 교체할 PC를 선택하는 화면","caption":"제품 UI 예시 · 등록 한도를 모두 사용한 경우의 교체 선택 화면입니다. 실제 계정이나 PC를 교체하지 않았습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":60.4361,"width":87.0833,"height":10.9034,"label":"교체할 PC","description":" — 기존 PC에서 작업을 마치고 로그아웃한 뒤 대상을 선택합니다."},{"x":5,"y":80.0623,"width":87.0833,"height":6.85358,"label":"선택한 PC 교체","description":" — 선택한 PC의 등록 자리를 새 PC로 바꿉니다."},{"x":5,"y":90.6542,"width":87.0833,"height":6.85358,"label":"로그인으로 돌아가기","description":" — 교체를 진행하지 않고 로그인 화면으로 돌아갑니다."}],"pixelWidth":960,"pixelHeight":1284}],{"entry":"로그인 뒤 표시된 실행 준비 안내를 확인합니다.","action":"PC 한도나 다른 PC 사용 안내가 있으면 연결된 전환 절차를 따릅니다.","result":"필요한 확인과 준비가 완료된 뒤 작업공간이 열립니다."}],
+          ["도움말 다시 열기","로그인 화면 오른쪽 위 도움말(Help)의 시작 가이드는 이 가이드 페이지를 엽니다. 같은 메뉴에서 문제 신고와 앱 업데이트도 열 수 있습니다.",{"src":"assets/current/help-menu-ko.png","alt":"로그인 화면 도움말 메뉴의 시작 가이드와 오류 보고 및 앱 업데이트 항목","caption":"도움말 메뉴 예시. 로그인 전에도 가이드, 오류 보고와 앱 업데이트에 접근할 수 있습니다.","compact":true,"annotations":[{"x":6.977,"y":20,"width":83.721,"height":14.359,"label":"시작 가이드","description":"이 가이드 페이지를 엽니다."},{"x":6.977,"y":34.872,"width":83.721,"height":13.846,"label":"문제 신고하기","description":"문제 제목과 설명을 작성하는 창을 엽니다."},{"x":6.977,"y":49.231,"width":83.721,"height":29.744,"label":"저장된 보고서와 설정","description":"PC에 보관된 보고서와 전송 설정을 엽니다."},{"x":6.977,"y":79.487,"width":83.721,"height":14.359,"label":"앱 업데이트","description":"현재 버전과 새 버전을 확인하는 창을 엽니다."}],"wide":true,"displayWidth":172,"pixelWidth":172,"pixelHeight":195},{"entry":"로그인 화면 오른쪽 위 도움말을 엽니다.","action":"시작 가이드·문제 신고·앱 업데이트 중 필요한 항목을 선택합니다.","result":"선택한 안내 페이지 또는 도구가 열립니다."}]
+        ],
+        result: "작업공간이 열리면 장비를 연결할 수 있습니다. 화면의 구성과 다음 작업은 <a href=\"index.html?page=interface-modes\" data-page=\"interface-modes\">화면 구성과 도구 찾기</a>에서 이어서 확인합니다.",
+        note: "로그인이 되지 않으면 입력한 아이디·이메일과 비밀번호를 먼저 확인합니다. 아이디를 잊었거나 비밀번호를 바꿔야 하면 <a href=\"index.html?page=account-recovery\" data-page=\"account-recovery\">계정 찾기와 비밀번호 재설정</a>을 이용합니다. 서버 연결이나 실행 준비 오류가 계속되면 표시된 문구와 발생 순서를 기록해 <a href=\"index.html?page=diagnostics\" data-page=\"diagnostics\">문제 신고</a>에 남깁니다.",
+        noteTitle: "막힐 때 확인",
+        noteLabel: "확인할 사항"
+      },
+      {
+        id: "registration",
+        useCases: [],
+        title: "회원가입",
+        summary: "만 14세 이상 이용자가 이메일 인증·계정 입력·필수 문서 확인을 거쳐 가입합니다. 오류 보고 수집·전송 동의는 선택 사항이며 계정에 저장됩니다.",
+        covers: ["만 14세 이상 이용 조건 확인하기","이메일 인증과 아이디 중복 확인하기","문서 확인 후 가입을 완료하고 로그인하기"],
+        prerequisites: ["인증 메일을 직접 받을 수 있는 이메일 주소","사용할 아이디·닉네임·비밀번호","만 14세 이상 이용자"],
+        steps: [
+          ["회원가입 열고 이용 조건 확인하기","로그인 화면에서 회원가입(Create an account)을 엽니다. MOTI Studio는 만 14세 이상 이용자를 대상으로 합니다. 본인이 해당하면 만 14세 이상입니다를 직접 선택한 뒤 이메일 인증을 진행합니다. 처음에는 선택되어 있지 않습니다.",{"src":"assets/current/guide-age14-signup-ko.png","alt":"기본 미선택인 만 14세 이상 확인과 이메일 인증·계정 입력이 있는 회원가입 화면","caption":"만 14세 이상 확인 후 이메일 인증을 진행합니다. 아래 문서·선택 동의 영역은 폼을 내려 확인합니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1656,"annotations":[{"x":3.125,"y":18.841,"width":91.563,"height":6.28,"label":"만 14세 이상 확인","description":"이용 조건에 해당하면 직접 확인합니다. 처음에는 선택되지 않습니다."},{"x":3.125,"y":31.159,"width":91.563,"height":7.005,"label":"이메일과 인증번호 받기","description":"받을 수 있는 이메일을 입력하고 인증번호를 요청합니다."},{"x":3.125,"y":46.86,"width":91.563,"height":10.87,"label":"아이디 중복 확인","description":"로그인할 아이디를 입력하고 중복 여부를 확인합니다."},{"x":3.125,"y":87.923,"width":93.75,"height":4.831,"label":"가입하기","description":"필수 입력·인증·문서 확인을 완료하면 가입을 요청할 수 있습니다."}]},{"entry":"로그인 화면 → 회원가입","action":"만 14세 이상 이용 조건을 확인하고 해당 확인란을 직접 선택합니다.","result":"연령 확인 후 이메일 인증을 요청할 수 있습니다. 이메일 인증과 가입 완료는 다음 단계에서 진행합니다."}],
+          ["이메일 인증번호 받기","이메일 주소를 확인한 뒤 인증번호 받기를 누릅니다. 메일이 오지 않으면 받은메일함과 스팸함을 확인합니다. 다시 요청할 때는 화면에 표시된 재전송 대기 시간이 끝날 때까지 기다립니다.",{"src":"assets/current/guide-age14-registration-code-ko.png","alt":"만 14세 이상 확인 후 이메일 인증번호 입력과 확인·재전송 안내","caption":"제품 UI 예시 · 발송 요청 접수 후 인증번호를 입력합니다. 실제 메일을 보낸 화면은 아닙니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1014,"annotations":[{"x":2.5,"y":45.957,"width":92.812,"height":12.821,"label":"인증할 이메일","description":"주소가 다르면 이메일 수정으로 돌아가 다시 요청합니다."},{"x":2.5,"y":62.13,"width":92.812,"height":12.821,"label":"인증번호와 확인","description":"가장 최근 메일의 6자리 번호를 입력하고 확인을 누릅니다."},{"x":2.5,"y":75.345,"width":50,"height":13.708,"label":"유효 시간과 재전송","description":"남은 시간과 재전송까지의 대기 시간을 확인합니다."},{"x":2.5,"y":90.039,"width":92.812,"height":7.199,"label":"발송 요청 안내","description":"접수 안내 뒤 받은메일함과 스팸함을 확인합니다."}]},{"entry":"가입 폼의 이메일 인증 영역입니다.","action":"이메일을 입력하고 인증번호 받기를 누릅니다.","result":"발송 요청 접수 안내와 인증번호 입력란이 나타납니다."}],
+          ["인증번호 확인하기","가장 최근 메일의 인증번호 6자리를 입력하고 확인(Verify)을 누릅니다. 가입하려면 이메일 인증 완료가 필요합니다. 번호가 만료되면 인증번호 재전송을 이용합니다.",[{"src":"assets/current/guide-age14-registration-code-ko.png","alt":"만 14세 이상 확인 후 이메일 인증번호 입력과 확인·재전송 안내","caption":"제품 UI 예시 · 가장 최근 인증번호를 입력하고 확인합니다. 실제 이메일을 발송하지 않았습니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1014,"annotations":[{"x":2.5,"y":62.13,"width":92.812,"height":12.821,"label":"인증번호와 확인","description":"가장 최근 메일의 6자리 번호를 입력하고 확인을 누릅니다."},{"x":2.5,"y":75.345,"width":50,"height":13.708,"label":"유효 시간과 재전송","description":"남은 시간과 재전송까지의 대기 시간을 확인합니다."}]},{"src":"assets/current/guide-age14-registration-verified-ko.png","alt":"만 14세 이상 확인 및 이메일 인증 완료와 아이디·닉네임·비밀번호 입력","caption":"제품 UI 예시 · 이메일 인증 완료를 확인하고 계정 정보를 입력합니다. 실제 이메일 인증 기록은 아닙니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1460,"annotations":[{"x":2.5,"y":41.37,"width":41.406,"height":3.151,"label":"이메일 인증 완료","description":"인증이 완료된 이메일인지 확인합니다."}]}],{"entry":"가장 최근 인증 메일을 확인합니다.","action":"6자리 번호를 입력하고 확인을 누릅니다.","result":"이메일 인증 완료 표시가 나타나면 다음 정보를 입력합니다."}],
+          ["아이디와 계정 정보 입력하기","로그인에 사용할 아이디를 입력하고 중복 확인을 완료합니다. 닉네임과 비밀번호, 비밀번호 확인을 입력합니다. 비밀번호는 화면의 조건에 맞추고 두 입력이 같아야 합니다. 아이디를 바꾸면 중복 확인을 다시 하고, 이메일을 바꾸면 인증을 다시 진행합니다.",{"src":"assets/current/guide-age14-registration-verified-ko.png","alt":"만 14세 이상 확인 및 이메일 인증 완료와 아이디·닉네임·비밀번호 입력","caption":"제품 UI 예시 · 아이디 중복 확인과 닉네임·비밀번호 입력을 완료합니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1460,"annotations":[{"x":2.5,"y":41.37,"width":41.406,"height":3.151,"label":"이메일 인증 완료","description":"인증이 완료된 이메일인지 확인합니다."},{"x":2.5,"y":53.425,"width":92.812,"height":13.973,"label":"로그인 아이디","description":"아이디를 입력하고 중복 확인을 별도로 완료합니다."},{"x":2.5,"y":69.315,"width":92.812,"height":11.507,"label":"닉네임","description":"로그인 아이디와 구분되는 화면 표시 이름입니다."},{"x":2.5,"y":82.329,"width":92.812,"height":15.479,"label":"비밀번호 두 번 입력","description":"화면의 조건에 맞는 비밀번호를 같은 값으로 입력합니다."}]},{"entry":"가입 폼의 계정 정보 영역으로 이동합니다.","action":"아이디 중복 확인을 하고 닉네임·비밀번호 두 칸을 입력합니다.","result":"계정 입력 조건을 충족하며 문서 확인을 진행할 수 있습니다."}],
+          ["문서를 읽고 확인하기","가입 폼 아래에서 이용약관과 개인정보 처리방침의 전문을 엽니다. 각 문서를 읽고 화면에 표시된 확인 항목을 직접 선택합니다. 동의를 요청하는 항목은 내용을 읽은 뒤 동의 여부를 선택합니다. 전문을 닫는 것만으로 항목이 선택되지는 않습니다.",{"src":"assets/current/guide-163-signup-documents-ko.png","alt":"가입 화면 아래의 이용약관·개인정보 처리방침과 선택 동의","caption":"문서 동의가 필요한 가입 화면입니다. 각 줄의 전문 보기를 눌러 문서를 읽을 수 있습니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1556,"annotations":[{"x":2.988,"y":66.557,"width":39.243,"height":4.918,"label":"이용약관 동의","description":"약관을 읽은 뒤 필수 항목을 선택합니다."},{"x":2.988,"y":71.639,"width":42.231,"height":5.246,"label":"개인정보 처리방침 확인","description":"처리방침을 읽고 확인란을 선택합니다."},{"x":84.861,"y":66.721,"width":9.761,"height":10.164,"label":"전문 보기","description":"각 문서 오른쪽 링크에서 전문을 엽니다."}]},{"entry":"가입 폼 아래 문서 확인 영역입니다.","action":"전문을 읽고 화면에 표시된 확인 항목을 직접 선택합니다.","result":"문서 확인 상태가 반영됩니다. 열람만으로 선택되지는 않습니다."}],
+          ["오류 보고 수집·전송 여부 선택하기","가입 폼 아래의 [선택] 오류 보고 수집·전송에 동의합니다는 처음에 선택되어 있지 않습니다. 해당 줄의 전문 보기에서 안내문을 읽고 원하는 경우에만 선택합니다. 동의하지 않아도 가입과 일반 앱 사용이 가능합니다. 선택은 계정에 저장되어 보고서마다 기본 동의를 반복하지 않으며, 로그인 후 오류 보고 설정에서 바꿀 수 있습니다. 동의해도 보고서가 자동으로 전송되지는 않고, 상세 오류 정보는 보낼 때 별도로 선택합니다.",{"src":"assets/current/guide-163-signup-documents-ko.png","alt":"가입 화면 아래의 이용약관·개인정보 처리방침과 선택 동의","caption":"문서 동의가 필요한 가입 화면입니다. 각 줄의 전문 보기를 눌러 문서를 읽을 수 있습니다.","wide":true,"displayWidth":640,"pixelWidth":1280,"pixelHeight":1556,"annotations":[{"x":2.988,"y":77.377,"width":44.821,"height":4.754,"label":"오류 보고 수집·전송 동의","description":"오류 보고서의 수집·전송에 동의할 때 선택합니다."},{"x":84.661,"y":77.377,"width":9.96,"height":4.754,"label":"전문 보기","description":"오류 보고 안내를 읽습니다."}]},{"entry":"회원가입 → 폼 아래의 오류 보고 선택 동의","action":"수집·전송 안내를 읽고 원하는 경우에만 동의 항목을 선택합니다.","result":"가입할 때 선택이 계정에 저장됩니다. 미선택이어도 필수 조건을 완료하면 가입할 수 있습니다."}],
+          ["가입 결과 확인하기","가입하기(Create account)를 누르고 결과를 기다립니다. 완료 안내가 나타나면 로그인 화면에서 가입한 아이디 또는 이메일과 비밀번호로 로그인합니다. 가입 완료와 장치 작업을 위한 로그인·실행 준비는 별도로 진행됩니다.",{"src":"assets/current/guide-registration-complete-ko.png","alt":"회원가입 완료 안내가 표시된 로그인 폼","caption":"제품 UI 예시 · 가입 완료 응답을 합성한 로그인 복귀 화면입니다. 실제 계정을 만들지 않았습니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":788,"annotations":[{"x":3.333,"y":64.467,"width":93.333,"height":16.244,"label":"회원가입 완료 안내","description":"완료 안내와 입력된 아이디를 확인한 뒤 설정한 비밀번호로 로그인합니다."},{"x":3.333,"y":16.244,"width":93.333,"height":36.041,"label":"로그인 입력","description":"아이디 또는 이메일과 사용할 비밀번호를 입력합니다."},{"x":3.333,"y":86.802,"width":93.333,"height":12.183,"label":"로그인","description":"입력 조건을 충족하면 로그인하고 실행 준비를 진행합니다."}]},{"entry":"필수 입력과 인증·문서 확인을 모두 마칩니다.","action":"활성화된 가입하기를 누르고 결과를 기다립니다.","result":"완료 안내를 확인한 뒤 새 계정으로 로그인합니다."}]
+        ],
+        result: "가입 완료 안내를 확인하고 새 계정으로 로그인할 수 있습니다. 이후 <a href=\"index.html?page=installation\" data-page=\"installation\">설치와 로그인</a> 안내에 따라 작업공간으로 이동합니다. 가입 완료 안내가 나타난 뒤 로그인합니다.",
+        note: "가입 버튼이 비활성화되어 있으면 만 14세 이상 확인, 이메일 인증, 아이디 중복 확인, 비밀번호와 문서 확인 항목을 위에서부터 살펴봅니다. 완료 여부를 확인하지 못했다는 안내가 나오면 결과 다시 확인으로 같은 요청을 확인합니다. 문서 내용을 확인하는 항목과 약관에 동의하는 항목은 화면에 구분해 표시됩니다.",
+        noteTitle: "막힐 때 확인",
+        noteLabel: "확인할 사항"
+      },
+      {
+        id: "account-recovery",
+        useCases: [],
+        title: "계정 찾기와 비밀번호 재설정",
+        summary: "아이디는 가입 이메일로 본인을 확인한 뒤 Studio에서 찾습니다. 비밀번호는 로그인 아이디를 입력하고 이메일 인증을 마친 뒤 Studio에서 새로 설정합니다.",
+        covers: ["가입 이메일로 아이디 찾기","로그인 아이디로 비밀번호 재설정 시작하기","인증번호 확인 후 Studio에서 복구 마치기"],
+        prerequisites: ["가입 이메일의 받은메일함에 접근할 수 있는 상태","인터넷에 연결된 MOTI Studio","비밀번호 재설정에 사용할 로그인 아이디"],
+        steps: [
+          ["복구할 항목 선택하기","로그인 화면의 아이디 찾기 또는 비밀번호 찾기를 선택합니다. 가입할 때 소셜 로그인을 사용했다면 같은 소셜 서비스에서 계정을 복구하세요.",{"src":"assets/current/guide-login-ko.png","alt":"로그인 폼의 아이디 찾기와 비밀번호 찾기","caption":"로그인 유지 오른쪽에서 복구할 항목을 선택합니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1288,"annotations":[{"x":57.802,"y":33.115,"width":15.385,"height":5.082,"label":"아이디 찾기","description":"가입 이메일로 로그인 아이디를 찾습니다."},{"x":77.363,"y":33.115,"width":18.901,"height":5.082,"label":"비밀번호 찾기","description":"로그인 아이디로 비밀번호 재설정을 시작합니다."}]},{"entry":"로그인 화면","action":"잊은 정보에 맞춰 아이디 찾기 또는 비밀번호 찾기를 엽니다.","result":"필요한 탭이 선택된 계정 찾기 화면이 열립니다."}],
+          ["인증번호 요청하기","아이디 찾기 탭에는 가입 이메일을, 비밀번호 재설정 탭에는 로그인 아이디를 입력한 뒤 인증번호 받기를 누릅니다. 아이디와 비밀번호를 모두 잊었다면 아이디를 먼저 찾으세요.",[{"src":"assets/current/guide-163-request-id-ko.png","alt":"이메일 입력란과 인증번호 받기 버튼","caption":"계정 찾기 · 아이디 찾기","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1184,"annotations":[{"x":3.838,"y":33.115,"width":92.121,"height":10.0,"label":"이메일","description":"가입할 때 사용한 이메일를 입력합니다."},{"x":3.838,"y":49.672,"width":92.323,"height":7.213,"label":"인증번호 받기","description":"선택한 계정의 가입 이메일로 인증번호를 요청합니다."}]},{"src":"assets/current/guide-163-request-password-ko.png","alt":"로그인 아이디 입력란과 인증번호 받기 버튼","caption":"계정 찾기 · 비밀번호 재설정","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1184,"annotations":[{"x":3.838,"y":33.115,"width":92.121,"height":10.0,"label":"로그인 아이디","description":"가입할 때 사용한 로그인 아이디를 입력합니다."},{"x":3.838,"y":49.672,"width":92.323,"height":7.213,"label":"인증번호 받기","description":"선택한 계정의 가입 이메일로 인증번호를 요청합니다."}]}],{"entry":"계정 찾기 → 아이디 찾기 또는 비밀번호 재설정","action":"이메일 또는 아이디를 입력하고 인증번호를 요청합니다.","result":"입력한 정보와 일치하는 계정이 있으면 해당 계정의 가입 이메일로 인증번호가 도착합니다."}],
+          ["Studio에서 이메일 인증하기","받은 메일에서 6자리 인증번호를 확인하고 계정 찾기 화면에 입력한 뒤 인증번호 확인을 누릅니다. 메일을 여러 번 요청했다면 가장 최근에 받은 번호를 사용하세요.",{"src":"assets/current/guide-163-recovery-code-ko.png","alt":"가입 이메일로 받은 인증번호 입력과 확인·재발급 버튼","caption":"아이디 찾기에서 번호를 요청한 뒤의 화면 예시입니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1376,"annotations":[{"x":3.991,"y":44.754,"width":92.019,"height":8.852,"label":"이메일 인증번호","description":"가장 최근 메일의 숫자 6자리를 입력합니다."},{"x":3.991,"y":58.852,"width":92.019,"height":6.23,"label":"인증번호 확인","description":"인증을 마치고 결과를 확인합니다."},{"x":3.991,"y":65.902,"width":92.019,"height":6.23,"label":"인증번호 다시 받기","description":"번호가 만료되었을 때 새 번호를 요청합니다."}]},{"entry":"가입 이메일의 받은메일함과 Studio 계정 찾기 화면","action":"메일에서 받은 인증번호를 Studio에 입력합니다.","result":"아이디 찾기는 확인된 로그인 아이디를 표시하고, 비밀번호 재설정은 새 비밀번호 설정 화면을 엽니다."}],
+          ["찾은 아이디로 로그인하기","확인된 로그인 아이디를 확인합니다. 이 아이디로 로그인을 누르면 아이디가 입력된 로그인 화면으로 돌아갑니다.",{"src":"assets/current/guide-recovery-verified-id-ko.png","alt":"이메일 인증 다음에 Studio 계정 찾기에 표시된 예시 아이디와 로그인 버튼","caption":"이메일 인증을 마치면 앱에 로그인 아이디가 표시됩니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1184,"annotations":[{"x":4.17,"y":36.9,"width":91.67,"height":9.46,"label":"확인된 로그인 아이디","description":"이메일로 인증한 계정의 아이디를 확인합니다."},{"x":4.17,"y":49.16,"width":91.67,"height":6.76,"label":"이 아이디로 로그인","description":"확인한 아이디를 채운 로그인 화면으로 이동합니다."}]},{"entry":"아이디 찾기 → 인증번호 확인 후","action":"확인된 아이디를 읽거나 이 아이디로 로그인을 누릅니다.","result":"로그인 화면에서 비밀번호를 입력할 수 있습니다."}],
+          ["새 비밀번호 설정하기","새 비밀번호와 새 비밀번호 확인에 같은 값을 입력합니다. 8~14자에 영문 소문자와 숫자를 포함한 후 비밀번호 변경을 누르세요. 변경 완료 안내가 나타나면 새 비밀번호로 로그인합니다.",{"src":"assets/current/guide-recovery-verified-password-ko.png","alt":"인증 후 Studio의 새 비밀번호와 확인 입력란, 비밀번호 변경 버튼","caption":"인증번호 확인 후 같은 앱에서 새 비밀번호를 두 번 입력합니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1152,"annotations":[{"x":4.17,"y":25.87,"width":91.67,"height":7.12,"label":"새 비밀번호","description":"화면에 표시된 조건에 맞는 비밀번호를 입력합니다."},{"x":4.17,"y":44.1,"width":91.67,"height":7.0,"label":"새 비밀번호 확인","description":"같은 비밀번호를 한 번 더 입력합니다."},{"x":4.17,"y":58.68,"width":91.67,"height":7.12,"label":"비밀번호 변경","description":"새 비밀번호를 저장합니다."}]},{"entry":"비밀번호 재설정 → 인증번호 확인 후","action":"새 비밀번호를 두 번 입력하고 비밀번호 변경을 누릅니다.","result":"로그인 화면에 비밀번호 변경 완료 안내가 나타납니다."}],
+          ["이전 버전을 사용하는 경우","계정 찾기에 아이디 안내 받기 또는 재설정 메일 받기 버튼이 보이면 가입 이메일을 입력하세요. 아이디는 안내 메일에서 확인합니다. 비밀번호는 받은 메일의 링크로 Studio를 열어 새 값을 설정합니다.",null,{"entry":"계정 찾기에 아이디 안내 받기 또는 재설정 메일 받기 버튼이 보일 때","action":"가입 이메일의 안내 메일을 엽니다.","result":"설치한 버전에 맞는 방법으로 아이디를 확인하거나 비밀번호를 변경할 수 있습니다."}],
+        ],
+        result: "아이디 찾기를 마치면 앱에 로그인 아이디가 표시됩니다. 비밀번호 재설정을 마치면 변경 완료 안내를 확인하고 새 비밀번호로 로그인할 수 있습니다.",
+        note: "인증 메일이 오지 않으면 입력한 이메일 또는 아이디와 스팸함을 확인하세요. 번호가 만료되었으면 Studio에서 인증번호 다시 받기를 누릅니다. 가입 이메일에 접근할 수 없으면 해당 메일 서비스에서 이메일 계정을 먼저 복구하세요.",
+        noteTitle: "막힐 때 확인",
+        noteLabel: "확인할 사항"
+      },
+      {
+        id: "interface-modes",
+        title: "화면 구성과 도구 찾기",
+        useCases: ["UC-002"],
+        summary: "중앙 작업 페이지, 오른쪽 작업 패널, 하단 타임라인의 역할을 구분하고 필요한 기능의 위치를 찾습니다.",
+        hideOverview: false,
+        hidePrerequisites: false,
+        hideResult: false,
+        stepsTitle: "화면별 역할과 진입점",
+        noteTitle: "지원 상태",
+        noteLabel: "현재 제공 범위",
+        covers: ["손 메트릭·라이브 뷰와 작업 패널의 차이","타임라인·녹화 보관함 위치","상단 준비 상태와 계정·도움말 메뉴"],
+        prerequisites: ["사용할 에디션에서 작업공간 열기"],
+        steps: [
+          ["작업공간 전체 구성 확인하기","Studio를 열면 중앙에 손 메트릭, 오른쪽에 장치 패널, 아래에 타임라인이 보입니다. 장치 패널을 제거했다면 저장한 순서의 첫 패널이 열립니다. 모든 패널을 제거한 경우 오른쪽의 관리를 눌러 다시 추가할 수 있습니다. 장갑을 처음 연결한다면 <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>부터 진행하세요.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"손 메트릭과 오른쪽 작업 패널, 하단 타임라인이 함께 보이는 실제 작업공간","caption":"독립 실행판에서 손 메트릭과 데이터 송신 패널을 열었습니다. 장갑이 연결되지 않아 양손이 대기 상태입니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":0.348,"y":10.827,"width":12.522,"height":3.459,"label":"작업 페이지","description":"손 메트릭 또는 라이브 뷰를 선택합니다."},{"x":81.13,"y":16.541,"width":11.13,"height":3.759,"label":"작업 패널","description":"장치·보정·뷰·데이터 송신 중 필요한 탭을 엽니다."},{"x":0.696,"y":85.113,"width":12.348,"height":3.158,"label":"타임라인·녹화 보관함","description":"녹화·재생 조작과 저장된 녹화 목록 사이를 전환합니다."}]},{"entry":"Studio 작업공간","action":"중앙 작업 페이지·오른쪽 작업 패널·하단 타임라인의 위치를 확인합니다.","result":"화면의 역할을 구분하고 장비 연결과 상태 확인 안내로 이어갈 수 있습니다."}],
+          ["중앙에서 작업 페이지 선택하기","상단에서 <a href=\"index.html?page=hand-metrics\" data-page=\"hand-metrics\">손 메트릭</a>을 누르면 왼손과 오른손을 따로 볼 수 있습니다. <a href=\"index.html?page=live-view\" data-page=\"live-view\">라이브 뷰</a>를 누르면 손과 주변 장비가 같은 3D 장면에 표시됩니다. 텔레오퍼레이션을 제공하는 설치판에서는 <a href=\"index.html?page=teleoperation\" data-page=\"teleoperation\">모델 갤러리</a>도 열 수 있습니다.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"손 메트릭과 라이브 뷰 페이지 탭","caption":"독립 실행판 예시입니다. 표시되는 페이지는 설치 구성에 따라 달라집니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":0.348,"y":10.827,"width":6.87,"height":3.459,"label":"손 메트릭","description":"양손의 자세와 추적 상태를 볼 페이지를 엽니다."},{"x":7.304,"y":10.827,"width":5.565,"height":3.459,"label":"라이브 뷰","description":"손과 주변 장비를 함께 보는 3D 장면을 엽니다."}]},{"entry":"작업공간 상단의 페이지 탭","action":"손 메트릭 또는 라이브 뷰를 선택합니다.","result":"중앙 영역이 선택한 작업 페이지로 바뀝니다."}],
+          ["오른쪽에서 작업 패널 열기","장치(Devices)에서 연결된 장비를 확인하고 필요한 경우 바인딩 설정이나 장비 부착 설정을 엽니다. 보정(Calibration)의 장갑 준비에서는 저장된 프로필을 적용하거나 새로 보정합니다. 뷰(View)에서 표시를 조정하고, 외부 송신은 데이터 송신에서 시작하거나 중지합니다. 페이지와 패널은 역할이 다르며, 일부 패널은 관련 페이지로 함께 이동합니다. 뷰·MOVIN은 라이브 뷰로, 텔레오퍼레이션은 해당 페이지로 이동합니다. 데이터 송신은 현재 페이지를 유지합니다.",{"src":"assets/current/guide-163-workspace-devices-ko.png","alt":"장치 패널의 탭과 숨겨진 탭 목록, 관리 버튼","caption":"예시 장비와 연결 상태를 표시한 제품 화면입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2160,"annotations":[{"x":5.017,"y":6.0,"width":61.204,"height":4.235,"label":"작업 패널 탭","description":"현재 추가한 도구를 선택합니다."},{"x":66.221,"y":6.118,"width":11.037,"height":4.0,"label":"다른 작업 패널 보기","description":"탭이 모두 들어가지 않으면 … 또는 펼침 표시가 있는 탭을 눌러 나머지 도구를 선택합니다."},{"x":81.94,"y":1.882,"width":12.04,"height":3.294,"label":"관리","description":"패널 목록에 없는 도구를 추가합니다."}]},{"entry":"작업공간 오른쪽 → 작업 패널","action":"장치·보정·뷰·데이터 송신 중 필요한 탭을 선택합니다. 폭이 좁으면 탭 줄 끝의 펼침 메뉴를 엽니다.","result":"선택한 도구의 설정과 현재 상태가 오른쪽에 표시됩니다."}],
+          ["패널 관리에서 도구 추가·정렬하기","오른쪽 작업 패널 상단의 관리를 누릅니다. 작업 도구 창에서 원하는 도구 옆의 + 추가를 누른 뒤, 내 작업 패널의 위·아래 화살표로 탭 순서를 정합니다. 제거한 도구도 같은 창에서 다시 추가할 수 있습니다.",{"src":"assets/current/guide-163-panel-manager-ko.png","alt":"작업 도구 창의 검색, MOVIN 추가, 순서 화살표, 완료 버튼","caption":"Studio 1.6.3의 작업 도구 창입니다. 이 예시에서는 MOVIN을 추가할 수 있습니다.","wide":true,"displayWidth":1016,"pixelWidth":2032,"pixelHeight":1480,"annotations":[{"x":3.839,"y":15.541,"width":52.854,"height":4.324,"label":"도구 검색","description":"도구 이름을 입력해 목록을 좁힙니다."},{"x":48.72,"y":72.432,"width":8.071,"height":4.595,"label":"+ 추가","description":"MOVIN 행의 + 추가를 누르면 오른쪽 내 작업 패널에 들어갑니다."},{"x":89.173,"y":22.432,"width":7.087,"height":19.189,"label":"순서 화살표","description":"내 작업 패널에서 각 탭을 위·아래로 옮깁니다."},{"x":88.583,"y":92.703,"width":9.547,"height":5.27,"label":"완료","description":"변경 사항을 확인하고 작업공간으로 돌아갑니다."}]},{"entry":"작업 패널 오른쪽 위 → 관리 → 작업 도구","action":"필요한 도구의 + 추가를 누르고, 내 작업 패널의 화살표로 순서를 정한 뒤 완료를 누릅니다.","result":"오른쪽 작업 패널에 해당 탭과 변경한 순서가 반영됩니다."}],
+          ["하단 타임라인에서 녹화·재생하기","하단 타임라인에서 <a href=\"index.html?page=recording\" data-page=\"recording\">녹화</a>와 <a href=\"index.html?page=playback\" data-page=\"playback\">재생</a>을 조작합니다. 같은 하단 영역에서 <a href=\"index.html?page=takes\" data-page=\"takes\">녹화 보관함</a>을 열어 TAKE·RAW 목록을 살펴봅니다. 저장된 TAKE를 불러온 상태와 실시간 입력을 보는 상태를 구분하고, 재생 후에는 라이브로 돌아가기를 사용합니다.",{"src":"assets/current/timeline-loop-detail-ko.png","alt":"TAKE를 불러온 뒤의 타임라인과 라이브로 돌아가기","caption":"TAKE를 불러온 타임라인 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":2200,"pixelHeight":380,"annotations":[{"x":1.304,"y":7.035,"width":21.391,"height":16.583,"label":"타임라인·녹화 보관함","description":"현재 재생 조작 또는 녹화 파일 목록을 엽니다."},{"x":24.174,"y":7.035,"width":12.783,"height":16.583,"label":"라이브로 돌아가기","description":"재생 화면에서 현재 장갑의 실시간 입력으로 돌아갑니다."}]},{"entry":"작업공간 하단 → 타임라인 또는 녹화 보관함","action":"실시간 작업과 불러온 TAKE를 구분해 녹화·재생 도구를 사용합니다.","result":"시간·재생 위치가 의도한 동작을 표시하는지 확인합니다."}],
+          ["상단의 모드와 준비 상태 읽기","상단에서는 트래커 모드(Tracker mode)를 사용합니다. 카메라 모드는 현재 선택할 수 없습니다. 공간이 충분한 창에서는 바인딩·캘리브레이션의 완료·필요·진행 중·오류와 완료 수량도 표시됩니다. 이 요약은 읽기 전용이며 대상은 현재 연결된 글러브입니다. 실제 설정은 장치·보정 패널에서 진행합니다.",{"src":"assets/current/guide-readiness-ko.png","alt":"상단 바인딩 완료 2/2와 보정 필요 1/2 요약","caption":"제품 UI 예시 · 현재 연결된 글러브 두 개를 기준으로 한 예시입니다.","wide":true,"displayWidth":440,"annotations":[{"x":39.091,"y":23.214,"width":27.273,"height":53.571,"label":"바인딩 상태","description":"현재 연결된 글러브 중 바인딩 조건을 충족한 수입니다. 읽기 전용 표시입니다."},{"x":70,"y":23.214,"width":27.273,"height":53.571,"label":"보정 상태","description":"준비되지 않은 손이 있는지 읽고 실제 조정은 보정 패널에서 진행합니다."}],"pixelWidth":880,"pixelHeight":112},{"entry":"넓은 작업공간의 상단 → 모드·준비 상태","action":"현재 모드와 바인딩·보정의 상태 및 완료 수량을 읽습니다.","result":"필요한 작업에 따라 장치 패널의 바인딩 설정이나 보정 패널의 장갑 준비를 엽니다."}],
+          ["계정·설정·도움말 위치 확인하기","<a href=\"index.html?page=account-management\" data-page=\"account-management\">프로필 메뉴</a>에서 내 정보와 로그아웃을 찾습니다. 상단 톱니바퀴는 뷰포트 설정을, 타임라인의 더 보기 → <a href=\"index.html?page=export\" data-page=\"export\">저장 경로 설정</a>은 파일 폴더 설정을 엽니다. 자세한 항목은 <a href=\"index.html?page=settings\" data-page=\"settings\">설정 안내</a>에서 확인합니다. 작업공간 상단 오류 보고 아이콘에서 <a href=\"index.html?page=diagnostics\" data-page=\"diagnostics\">문제 신고하기·저장된 오류 보고서</a>를 엽니다. 로그인 전 화면에서는 도움말 → 시작 가이드로 이 가이드를 열 수 있습니다.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"작업공간 상단 오른쪽의 뷰포트 설정과 오류 보고","caption":"독립 실행판의 상단입니다. 로그인한 계정의 메뉴는 서버 연결판에서 확인합니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":95.13,"y":6.316,"width":2.087,"height":3.459,"label":"뷰포트 설정","description":"톱니바퀴를 눌러 화면 표시·조작 감도·언어를 설정합니다."},{"x":97.304,"y":6.316,"width":2.087,"height":3.459,"label":"오류 보고","description":"문제 신고 또는 저장된 오류 보고서를 엽니다."}]},{"entry":"상단 프로필·톱니바퀴·오류 보고 아이콘","action":"목적에 맞는 메뉴를 엽니다. 파일 폴더는 하단 더 보기 → 저장 경로 설정을 사용합니다.","result":"계정·화면·파일·문제 신고 중 선택한 설정이나 안내가 열립니다."}]
+        ],
+        result: "보고 싶은 작업 페이지와 조작할 패널을 선택하고, 녹화·설정·계정·도움말의 위치를 찾을 수 있습니다.",
+        note: "도구의 제공 여부는 설치 구성·권한·사용자 설정에 따라 달라집니다. 카메라 모드가 선택 불가인 상태와 지원 카메라의 <a href=\"index.html?page=camera\" data-page=\"camera\">연결·영상 미리보기</a>는 별도로 확인하세요. 상단 상태가 좁은 창에서 생략되더라도 각 패널에서 세부 상태를 확인할 수 있습니다."
+      }
+    ]
+  },
+  {
+    id: "devices",
+    title: "장비 연결",
+    description: "글러브·추적 장비와 카메라",
+    icon: "cable",
+    topics: [
+      {
+        id: "device-discovery",
+        title: "장비 연결과 상태 확인",
+        useCases: ["UC-006","UC-007","UC-023"],
+        summary: "사용할 글러브와 추적 장비를 준비한 뒤 장치 패널에서 인식된 장비와 연결 상태를 확인합니다.",
+        covers: ["글러브·동글 준비","장치 패널의 연결·추적 상태","장비 선택과 다음 설정"],
+        prerequisites: ["MOTI Studio 작업공간 열기","사용할 글러브·USB 동글·연결 케이블 준비","외부 트래커를 쓴다면 해당 장비의 연결 환경 준비"],
+        steps: [
+          ["동글 연결","글러브의 USB 동글을 PC에 연결합니다. 동글을 여러 개 사용하는 경우에는 이후 장치 목록에서 사용할 동글과 글러브를 구분해 확인합니다.",{"src":"assets/7.%20connect_dongle.png?v=20260716-2","alt":"PC USB 포트에 글러브 동글을 연결하는 모습","caption":"PC에 동글을 연결하는 방향입니다.","pixelWidth":1412,"pixelHeight":1114,"wide":true,"displayWidth":500,"annotations":[{"x":53.71,"y":54.397,"width":33.548,"height":33.947,"label":"USB 동글","description":"글러브와 무선으로 통신할 동글입니다."},{"x":44.839,"y":39.264,"width":11.452,"height":11.043,"label":"PC의 USB 포트","description":"동글 단자의 방향을 맞춰 꽂습니다."}]},{"entry":"PC의 사용 가능한 USB 포트","action":"사용할 글러브의 USB 동글을 연결합니다.","result":"장치 패널에서 해당 동글이 인식되는지 확인할 준비가 됩니다."}],
+          ["글러브 착용과 전원 확인","사용할 글러브를 착용하고 전원을 켭니다. 손가락과 손목의 고정부가 느슨하지 않은지 확인합니다. Motiglove Pro의 전원 스위치 위치와 착용 그림은 <a href=\"https://quester-inc.github.io/MOTI_Guide/glove/01/#housing-controls\">제품 설명서</a>에서 확인할 수 있습니다.",{"src":"assets/8.%20wear_glove.png","alt":"MOTI 글러브를 손에 착용한 모습","caption":"손등 모듈과 손목 고정부의 착용 위치 예시입니다.","pixelWidth":1086,"pixelHeight":1448,"wide":true,"displayWidth":500,"annotations":[{"x":17.718,"y":27.455,"width":33.01,"height":22.909,"label":"손등 모듈","description":"손을 움직일 때 모듈이 흔들리는지 확인합니다."},{"x":4.854,"y":45.273,"width":40.291,"height":28.909,"label":"손목 고정부","description":"장갑이 밀리지 않도록 손목에 맞춥니다."}]},{"entry":"사용할 글러브의 손가락·손목 고정부","action":"글러브를 착용하고 전원을 켠 뒤 고정 상태를 확인합니다.","result":"착용이 안정적인지 확인하고 장치 목록의 연결 상태를 확인합니다."}],
+          ["외부 추적 장비 준비","트래커나 컨트롤러를 함께 쓴다면 해당 장비의 전원과 연결 프로그램을 준비합니다. OpenVR 장비는 해당 Runtime에서 장비가 인식되고 추적되는지 먼저 확인합니다. 외부 추적 장비를 사용하지 않는 작업은 이 단계를 건너뜁니다.",null,{"entry":"사용할 외부 추적 장비와 해당 연결 프로그램","action":"트래커·컨트롤러를 켜고 Runtime에서 인식·추적되는지 확인합니다.","result":"외부 프로그램에서 사용할 장비가 정상적으로 구분됩니다. 외부 장비를 쓰지 않으면 생략합니다."}],
+          ["장치 패널 열기","작업공간 오른쪽의 작업 패널에서 장치(Devices)를 선택합니다. 장치 항목이 보이지 않으면 작업 패널 상단의 패널 관리에서 장치를 추가합니다.",{"src":"assets/current/guide-163-workspace-devices-ko.png","alt":"동글·장갑·트래커 상태를 보여 주는 장치 패널","caption":"장비 이름·배터리·준비 수는 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2160,"annotations":[{"x":4.651,"y":6.066,"width":12.558,"height":4.098,"label":"장치 탭","description":"동글과 장갑, 추적 장비 목록을 엽니다."},{"x":5.116,"y":12.623,"width":89.767,"height":16.23,"label":"동글 / 장갑","description":"동글의 연결 상태와 각 손의 데이터 수신을 확인합니다."}]},{"entry":"오른쪽 작업 패널 → 장치","action":"장치 탭을 선택합니다. 없으면 패널 관리에서 장치를 추가합니다.","result":"장비 종류별 목록과 현재 연결 상태가 표시됩니다."}],
+          ["인식된 장비 확인","장치 목록에서 사용할 동글·글러브·추적 장비의 이름과 식별 정보를 확인합니다. 연결 상태와 추적 상태는 별도로 읽고, 배터리 잔량은 해당 장비가 제공하는 경우에 확인합니다. 장비 이름이 있다는 이유만으로 추적 데이터가 들어오는 것은 아닙니다.",{"src":"assets/current/guide-163-workspace-devices-ko.png","alt":"동글·장갑·트래커 상태를 보여 주는 장치 패널","caption":"장비 이름·배터리·준비 수는 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2160,"annotations":[{"x":5.581,"y":19.508,"width":88.837,"height":9.18,"label":"왼손·오른손","description":"사용할 손이 데이터 수신 중인지 확인합니다."},{"x":5.116,"y":30.164,"width":89.767,"height":13.77,"label":"트래커","description":"추적 중인지, 연결이 끊겼는지 장비별 상태를 읽습니다."}]},{"entry":"장치 패널 → 사용할 장비 그룹","action":"이름·식별 정보·연결 상태·추적 상태를 함께 읽습니다.","result":"의도한 장비인지, 데이터가 들어오는지 각각 확인할 수 있습니다."}],
+          ["장비 정보 확인","확인할 장치 행을 선택합니다. 개체 속성(Object Properties)에 표시되는 유형·상태·식별자가 의도한 장비와 같은지 확인합니다. 행 선택은 연결이나 연결 해제를 실행하는 동작이 아닙니다.",{"src":"assets/current/guide-selected-glove-ko.png","alt":"선택한 글러브의 개체 속성과 이름 편집 아이콘","caption":"제품 UI 예시 · 장비 이름·식별자·바인딩은 예시입니다.","wide":true,"displayWidth":480,"annotations":[{"x":2.917,"y":22.656,"width":32.5,"height":15.625,"label":"유형·상태","description":"선택한 대상이 의도한 장비인지 확인합니다."},{"x":36.875,"y":42.188,"width":6.25,"height":11.719,"label":"이름 편집","description":"아이콘을 눌러 이름을 바꾸고 저장합니다."},{"x":2.917,"y":56.641,"width":59.375,"height":40.234,"label":"식별자·바인딩","description":"선택한 장비의 식별 정보와 지정된 추적 장비를 확인합니다."}],"pixelWidth":960,"pixelHeight":512},{"entry":"장치 패널 → 확인할 장비 행","action":"장비 행을 선택합니다.","result":"개체 속성에 대상의 유형·상태·식별자가 표시됩니다. 선택 자체가 연결을 바꾸지는 않습니다."}]
+        ],
+        result: "사용할 장비의 식별 정보와 연결·추적 상태를 확인했습니다. 외부 추적 장비를 글러브에 연결하려면 <a href=\"index.html?page=binding\" data-page=\"binding\">바인딩</a>, 손 자세를 맞추려면 <a href=\"index.html?page=glove-calibration\" data-page=\"glove-calibration\">캘리브레이션</a>으로 진행합니다.",
+        note: "목록에 없다면 전원·동글·케이블과 해당 장비의 연결 프로그램을 확인합니다. 목록에는 있지만 추적되지 않으면 연결 상태와 추적 상태를 각각 확인하세요. 카메라 연결은 <a href=\"index.html?page=camera\" data-page=\"camera\">카메라 연결과 미리보기</a>에서 다룹니다.",
+        noteTitle: "장비가 나타나지 않거나 추적되지 않을 때"
+      },
+      {
+        id: "camera",
+        title: "카메라 연결과 미리보기",
+        useCases: ["UC-003","UC-004","UC-005"],
+        summary: "지원되는 카메라를 장치 패널에서 연결하고, 수신 중인 영상과 카메라 정보를 확인합니다.",
+        covers: ["카메라 검색과 연결","장치 정보·표시 설정과 영상 확인","연결 해제와 오류 확인"],
+        prerequisites: ["카메라 기능이 포함된 MOTI Studio 구성","앱에서 지원하는 카메라와 필요한 연결 환경","카메라를 PC에 연결하고 전원 확인"],
+        steps: [
+          ["카메라 목록 열기","오른쪽 작업 패널에서 장치를 열고 카메라 그룹을 찾습니다. 사용할 모델명과 현재 연결 상태를 확인합니다.",{"src":"assets/current/guide-163-camera-row-ko.png","alt":"장치 패널의 연결된 카메라와 눈 모양 표시 버튼","caption":"지원되는 카메라 한 대가 연결된 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":380,"pixelHeight":350,"annotations":[{"x":5.263,"y":13.714,"width":89.474,"height":11.714,"label":"카메라","description":"인식된 카메라 수와 준비 상태를 확인합니다."},{"x":5.526,"y":25.429,"width":53.947,"height":19.714,"label":"카메라 이름과 연결 상태","description":"행을 선택하면 개체 속성이 열립니다."}]},{"entry":"오른쪽 장치 패널 → Camera","action":"목록에서 사용할 카메라를 찾습니다.","result":"카메라 이름과 연결 상태, 사용 가능한 연결 버튼을 확인할 수 있습니다."}],
+          ["목록에 카메라가 없을 때","카메라를 감지하면 작업 패널에 카메라 그룹이 나타납니다. 보이지 않으면 카메라의 전원·PC 연결과 설치본의 카메라 지원 여부를 확인합니다. 연결을 확인한 뒤에도 목록에 나타나지 않으면 <a href=\"index.html?page=diagnostics\" data-page=\"diagnostics\">문제 신고</a>에 카메라 모델과 연결 상태를 남깁니다.",null,{"entry":"오른쪽 장치 패널 → 카메라","action":"카메라의 전원·PC 연결·지원 구성을 확인한 뒤 목록이 갱신되는지 확인합니다.","result":"카메라가 나타나면 해당 행에서 연결할 수 있습니다. 계속 없으면 장비 정보와 증상을 정리합니다."}],
+          ["카메라 연결","사용할 카메라 행의 연결(Connect)을 누릅니다. 연결 중이 끝나고 해당 행이 연결됨으로 바뀌는지 확인합니다. 연결 중·연결 해제 중·검색 중에는 같은 연결 조작을 반복할 수 없습니다.",{"src":"assets/current/guide-163-camera-row-ko.png","alt":"장치 패널의 연결된 카메라와 눈 모양 표시 버튼","caption":"지원되는 카메라 한 대가 연결된 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":380,"pixelHeight":350,"annotations":[{"x":5.526,"y":25.429,"width":53.947,"height":19.714,"label":"카메라 이름과 연결 상태","description":"행을 선택하면 개체 속성이 열립니다."},{"x":60.526,"y":29.714,"width":19.737,"height":11.429,"label":"연결 해제","description":"현재 연결된 카메라의 연결을 종료합니다."}]},{"entry":"장치 → 카메라 → 사용할 카메라 행","action":"연결을 누르고 연결 처리가 끝날 때까지 기다립니다.","result":"연결됨과 연결 해제 버튼이 보이면 연결된 상태입니다. 영상은 Camera View에서 확인합니다."}],
+          ["카메라 정보 확인","카메라 행을 선택합니다. 개체 속성에서 제조사·모델·해상도 등 제공되는 정보를 확인해 원하는 카메라인지 구분합니다. 행을 선택하는 것과 연결 버튼을 누르는 것은 별도 동작입니다.",{"src":"assets/current/guide-supp-camera-properties-ko.png","alt":"선택한 카메라의 개체 속성과 제조사·해상도 정보","caption":"제품 UI 예시 · 제조사·모델·해상도 등 값은 설명용 예시이며 실제 카메라 조회 결과가 아닙니다.","wide":true,"displayWidth":580,"pixelWidth":1160,"pixelHeight":800,"annotations":[{"x":2.414,"y":27,"width":46.552,"height":7.5,"label":"선택된 카메라","description":"행을 선택한 카메라의 이름이 맞는지 확인합니다."},{"x":2.414,"y":36.25,"width":51.724,"height":12.5,"label":"제조사·모델","description":"제공되는 정보로 사용할 장비인지 구분합니다."},{"x":2.414,"y":62.5,"width":55.172,"height":18.75,"label":"스트림·해상도·FPS","description":"장비가 제공하는 영상 정보입니다. 표시값만으로 실제 영상 수신을 판단하지 않습니다."}]},{"entry":"장치 패널 → 대상 카메라 행","action":"연결 버튼과 구분해 카메라 행을 선택합니다.","result":"개체 속성의 제조사·모델·해상도 등 제공되는 정보가 대상과 맞는지 확인합니다."}],
+          ["영상 표시 확인","연결된 카메라 행 오른쪽의 눈 아이콘으로 표시를 켭니다. 작업 화면의 Camera View에서 실제 영상이 갱신되는지 확인합니다.",{"src":"assets/current/guide-163-camera-row-ko.png","alt":"장치 패널의 연결된 카메라와 눈 모양 표시 버튼","caption":"지원되는 카메라 한 대가 연결된 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":380,"pixelHeight":350,"annotations":[{"x":81.579,"y":29.714,"width":10.526,"height":11.429,"label":"표시","description":"눈 아이콘으로 이 카메라의 표시를 켜거나 끕니다."},{"x":5.526,"y":25.429,"width":53.947,"height":19.714,"label":"카메라 이름과 연결 상태","description":"행을 선택하면 개체 속성이 열립니다."}]},{"entry":"장치 목록 → 대상 카메라의 표시 옵션 → Camera View","action":"표시를 켜고 영상 영역을 살펴봅니다.","result":"실제 프레임이 들어오는지, 대기·오류 안내가 있는지 확인합니다."}],
+          ["카메라 연결 해제","사용을 끝내면 해당 카메라 행의 연결 해제(Disconnect)를 누릅니다. 연결 해제 중 상태가 끝나고 연결 안 됨으로 바뀌는지 확인합니다. 표시를 끄는 것은 연결 해제와 다릅니다.",{"src":"assets/current/guide-163-camera-row-ko.png","alt":"장치 패널의 연결된 카메라와 눈 모양 표시 버튼","caption":"지원되는 카메라 한 대가 연결된 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":380,"pixelHeight":350,"annotations":[{"x":60.526,"y":29.714,"width":19.737,"height":11.429,"label":"연결 해제","description":"현재 연결된 카메라의 연결을 종료합니다."},{"x":5.526,"y":25.429,"width":53.947,"height":19.714,"label":"카메라 이름과 연결 상태","description":"행을 선택하면 개체 속성이 열립니다."}]},{"entry":"장치 패널 → 연결된 카메라 행","action":"연결 해제를 누르고 처리가 끝날 때까지 기다립니다.","result":"연결 안 됨으로 바뀌고 연결 버튼이 다시 표시되는지 확인합니다."}]
+        ],
+        result: "대상 카메라의 연결 상태와 영상 수신 여부를 구분해 확인했으며, 필요할 때 연결을 해제할 수 있습니다.",
+        note: "목록에 없다면 카메라의 전원·연결과 앱의 카메라 지원 구성을 확인한 뒤 목록이 갱신되는지 확인합니다. 오류 상태에서는 해당 행의 안내를 확인하세요. 연결되어도 영상이 없으면 표시 옵션과 Camera View의 프레임 대기 안내를 확인합니다. 상단 카메라 모드는 현재 선택할 수 없지만 개별 카메라 연결·미리보기 기능은 별개입니다. Linux 기본 구성에는 카메라 기능이 포함되지 않습니다.",
+        noteTitle: "카메라가 없거나 영상이 나오지 않을 때"
+      }
+    ]
+  },
+  {
+    id: "tracking-setup",
+    title: "손 설정과 트래킹",
+    description: "연결 관계·부착 위치·보정과 실행",
+    icon: "crosshair",
+    topics: [
+      {
+        id: "binding",
+        title: "추적 장비–글러브 바인딩",
+        useCases: ["UC-008","UC-009"],
+        summary: "글러브에 사용할 트래커 또는 컨트롤러를 지정합니다. 이 연결 관계가 손의 위치 기준이 됩니다.",
+        covers: ["바인딩 작업대 진입","글러브와 추적 장비 연결·수정","저장 후 작업 화면 복귀"],
+        prerequisites: ["<a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장치 패널</a>에서 사용할 글러브 인식 확인","바인딩할 트래커 또는 컨트롤러 인식 확인"],
+        steps: [
+          ["바인딩 작업대 열기","오른쪽 작업 패널에서 장치(Devices) → 바인딩 설정(Binding Setup)을 누릅니다. 중앙에 동글·글러브·추적 장비를 연결하는 작업대가 열립니다.",{"src":"assets/current/guide-163-equipment-setup-ko.png","alt":"장치 패널의 바인딩 설정 버튼","caption":"장치 목록 아래의 장비 설정 영역입니다.","wide":true,"displayWidth":364,"pixelWidth":728,"pixelHeight":184,"annotations":[{"x":3.297,"y":45.652,"width":45.604,"height":39.13,"label":"바인딩 설정","description":"장갑과 트래커 또는 컨트롤러 사이의 연결 관계를 설정합니다."}]},{"entry":"오른쪽 장치 패널 → 바인딩 설정","action":"바인딩 설정을 누릅니다.","result":"중앙에 동글·글러브·추적 장비를 잇는 작업대가 열립니다."}],
+          ["글러브 선택","동글에서 이어진 선을 따라 사용할 글러브를 찾고, 이름과 식별 정보를 확인한 뒤 클릭하세요. 같은 손 장갑을 두 대 연결했다면 사용할 장갑과 동글을 함께 확인합니다. 식별 대기 상태에서는 장갑 식별값이 들어올 때까지 기다립니다.",{"src":"assets/current/guide-binding-unbound-ko.png","alt":"바인딩 작업대에서 먼저 선택할 글러브 노드","caption":"제품 UI 예시 · 장비 이름·수량·연결 상태는 예시이며 실물 장비 측정 결과가 아닙니다.","wide":true,"displayWidth":1366,"annotations":[{"x":16.252,"y":42.778,"width":11.274,"height":6.556,"label":"글러브 노드","description":"이름과 식별 정보를 확인한 뒤 연결할 글러브를 클릭합니다."}],"pixelWidth":2732,"pixelHeight":1800},{"entry":"바인딩 작업대 → 연결할 글러브 노드","action":"이름과 식별 정보를 확인하고 글러브를 클릭합니다.","result":"선택한 글러브를 대상으로 추적 장비를 지정할 수 있습니다."}],
+          ["추적 장비 선택","선택한 글러브에 연결할 트래커 또는 컨트롤러를 클릭합니다. 두 장비 사이에 연결선이 생기고 글러브에 지정된 장비 정보가 표시되는지 확인합니다. 이미 다른 글러브에 지정한 트래커를 선택하면 연결이 새 글러브로 이동합니다. 가려진 SteamVR 트래커는 목록에 있으면 지정할 수 있고, 다시 보일 때까지 추적 대기로 표시됩니다.",{"src":"assets/current/guide-binding-bound-ko.png","alt":"연결선과 지정 장비 정보가 보이는 바인딩 예시","caption":"제품 UI 예시 · 연결선과 장비 이름은 예시이며 실제 바인딩 저장 결과가 아닙니다.","wide":true,"displayWidth":1366,"annotations":[{"x":16.252,"y":42.778,"width":11.274,"height":6.556,"label":"글러브에 지정된 장비","description":"글러브 이름 아래의 장비 정보가 의도한 대상인지 확인합니다."},{"x":27.526,"y":45.444,"width":23.133,"height":1.556,"label":"연결선","description":"선이 원하는 글러브와 추적 장비를 잇는지 확인합니다."},{"x":65.886,"y":47,"width":32.064,"height":3.333,"label":"저장","description":"현재 관계를 확인한 뒤 저장합니다."}],"pixelWidth":2732,"pixelHeight":1800},{"entry":"글러브를 선택한 바인딩 작업대 → 대상 트래커·컨트롤러 노드","action":"해당 글러브에 연결할 추적 장비를 클릭합니다.","result":"두 장비 사이 연결선과 글러브에 지정된 장비 정보가 나타나는지 확인합니다."}],
+          ["다른 연결 확인","다른 글러브에도 외부 추적 장비를 사용할 경우 같은 방법으로 연결합니다. 저장하기 전에 각 글러브의 연결선과 장비 식별 정보를 확인합니다.",{"src":"assets/current/guide-binding-bound-ko.png","alt":"두 글러브의 지정 장비와 연결선 확인","caption":"제품 UI 예시 · 두 연결 관계는 예시이며 실제 바인딩 저장 결과가 아닙니다.","wide":true,"displayWidth":1366,"annotations":[{"x":16.252,"y":42.778,"width":45.681,"height":6.556,"label":"첫 번째 연결","description":"글러브에 적힌 장비 정보와 연결선의 끝이 원하는 대상인지 확인합니다."},{"x":16.252,"y":51.778,"width":45.681,"height":6.556,"label":"다른 손 연결","description":"다른 글러브에도 외부 장비를 쓴다면 해당 연결 관계를 함께 확인합니다."}],"pixelWidth":2732,"pixelHeight":1800},{"entry":"바인딩 작업대 → 나머지 글러브와 연결선","action":"다른 글러브가 있으면 같은 방법으로 연결하고 각각의 대상 정보를 읽습니다.","result":"사용할 글러브마다 의도한 장비가 지정되어 있는지 확인합니다."}],
+          ["잘못된 연결 수정","연결을 해제하려면 작업대의 해당 글러브를 마우스 오른쪽 버튼으로 클릭하고 연결 해제(Unlink)를 선택합니다. 직전 변경을 되돌릴 때는 Ctrl+Z, 되돌린 변경을 다시 실행할 때는 Ctrl+Shift+Z를 사용합니다. 같은 손에 두 연결이 충돌하면 사용할 연결을 남기고 다른 글러브의 연결을 해제하세요. 오프라인 글러브의 저장된 연결도 이 메뉴에서 해제할 수 있습니다.",{"src":"assets/current/guide-supp-binding-menu-ko.png","alt":"글러브를 마우스 오른쪽 버튼으로 클릭해 연 연결 해제 메뉴","caption":"제품 UI 예시 · 예시 연결이 있는 글러브의 실제 메뉴입니다. 연결 해제는 실행하지 않았습니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":360,"annotations":[{"x":21.316,"y":22.222,"width":30.526,"height":25.556,"label":"연결 해제","description":"대상 글러브의 우클릭 메뉴에서 선택하면 지정된 추적 장비 연결을 해제합니다."}]},{"entry":"바인딩 작업대 → 잘못 연결한 글러브","action":"오른쪽 클릭 → 연결 해제를 선택합니다. 직전 변경은 Ctrl+Z로 되돌릴 수 있습니다.","result":"잘못된 연결선이 사라지거나 직전 상태로 돌아왔는지 확인합니다."}],
+          ["저장 후 복귀","오른쪽 장치 패널의 저장(Save)을 누르거나 Ctrl+S를 누릅니다. 작업대가 닫히고 이전 페이지로 돌아오면 작업 패널에 잠시 표시되는 바인딩을 저장했습니다. 안내를 확인합니다.",{"src":"assets/current/guide-binding-bound-ko.png","alt":"바인딩 작업대의 저장 버튼 위치","caption":"제품 UI 예시 · 저장 전 조작 위치 예시입니다. 실제 저장 완료 화면은 아닙니다.","wide":true,"displayWidth":1366,"annotations":[{"x":65.886,"y":47.0,"width":32.064,"height":3.333,"label":"저장","description":"연결 관계를 확인한 뒤 누르거나 Ctrl+S를 사용합니다. 복귀한 장치 패널의 저장 안내를 확인합니다."}],"pixelWidth":2732,"pixelHeight":1800},{"entry":"바인딩 작업대 오른쪽 장치 패널 → 저장","action":"저장 또는 Ctrl+S를 누릅니다.","result":"이전 페이지로 돌아오고 작업 패널에 바인딩을 저장했습니다. 안내가 잠시 표시되는지 확인합니다."}]
+        ],
+        result: "사용할 글러브마다 의도한 추적 장비가 지정되어 있고 저장 안내를 확인했습니다.",
+        note: "다음 실행 때 같은 글러브와 저장된 트래커가 인식되고 추적이 가능해지면 연결이 복원됩니다. 같은 손에 새 글러브를 착용하면 이전 글러브의 관계는 오프라인 기록으로 남으므로 새 글러브에 사용할 트래커를 지정하세요. 상단 바인딩 요약은 읽기 전용입니다. 바인딩 작업대에서 잘못 지정했다면 연결 해제나 되돌리기로 수정하고 저장하세요.",
+        noteTitle: "연결이 안 되거나 잘못 연결했을 때"
+      },
+      {
+        id: "glove-attachment",
+        title: "글러브 부착 설정",
+        useCases: ["UC-024"],
+        summary: "손에 부착한 트래커나 컨트롤러의 위치와 회전을 조정합니다. 사용할 장비를 지정하는 바인딩과는 별도 설정입니다.",
+        covers: ["부착 작업대와 편집 대상 선택","부착 위치·회전 조정","저장 또는 현재 편집 취소"],
+        prerequisites: ["작업공간에서 장치 패널 열기","조정할 손과 장비 종류·실제 부착 위치 확인"],
+        steps: [
+          ["부착 작업대 열기","오른쪽 장치 패널 하단의 장비 설정에서 <strong>장비 부착 설정</strong>을 누르세요. 열려 있던 작업 페이지 위에 부착 작업대가 나타납니다.",{"src":"assets/current/guide-163-equipment-setup-ko.png","alt":"장치 패널의 장비 부착 설정 버튼","caption":"장치 목록 아래의 장비 설정 영역입니다.","wide":true,"displayWidth":364,"pixelWidth":728,"pixelHeight":184,"annotations":[{"x":51.099,"y":45.652,"width":45.604,"height":39.13,"label":"장비 부착 설정","description":"착용한 추적 장비의 위치와 방향을 조정합니다."}]},{"entry":"작업 패널 → 장치 → 장비 설정","action":"장비 부착 설정을 누르세요.","result":"부착 작업대의 3D 미리보기와 편집할 손·장비 선택 항목이 표시됩니다."}],
+          ["편집할 손 선택","오른쪽 편집 대상의 손 항목에서 왼손 또는 오른손을 선택합니다. 이후 조정할 대상이 의도한 손인지 확인합니다.",{"src":"assets/current/guide-clean-attachment-workbench-ko.jpg","alt":"부착 작업대에서 편집할 손 선택","caption":"제품 UI 예시 · 기존 실제 앱 화면을 사용했습니다. 부착 편집 위치를 안내하는 예시이며 실제 부착·저장 결과가 아닙니다.","wide":true,"displayWidth":1922,"annotations":[{"x":75.702,"y":62.5,"width":23.517,"height":2.788,"label":"손","description":"목록에서 편집할 왼손 또는 오른손을 선택하고 중앙 대상을 확인합니다."}],"pixelWidth":1922,"pixelHeight":1112},{"entry":"부착 작업대 오른쪽 → 편집 대상 → 손","action":"왼손 또는 오른손을 선택합니다.","result":"현재 편집 대상의 손이 원하는 쪽인지 확인합니다."}],
+          ["장비 종류 선택","오른쪽 장비 종류에서 트래커·컨트롤러·기타 중 실제 부착한 장비에 맞는 종류를 선택합니다.",{"src":"assets/current/guide-clean-attachment-workbench-ko.jpg","alt":"부착 작업대의 장비 종류 선택 위치","caption":"제품 UI 예시 · 기존 실제 앱 화면을 사용했습니다. 부착 편집 위치를 안내하는 예시이며 실제 부착·저장 결과가 아닙니다.","wide":true,"displayWidth":1922,"annotations":[{"x":75.702,"y":68.975,"width":23.517,"height":2.788,"label":"장비 종류","description":"실제로 부착한 장비에 맞게 트래커·컨트롤러·기타를 선택합니다."}],"pixelWidth":1922,"pixelHeight":1112},{"entry":"부착 작업대 오른쪽 → 장비 종류","action":"트래커·컨트롤러·기타 중 실제 장비에 맞는 종류를 선택합니다.","result":"편집 대상의 종류가 선택한 장비로 바뀌는지 확인합니다."}],
+          ["부착 위치 선택","중앙의 장비를 더블클릭합니다. 장비가 청록색 미리보기로 바뀌고 커서를 따라가면, 손 위에 표시되는 노란 프리셋 마운트 중 실제 부착 방식에 맞는 위치를 클릭합니다.",[{"src":"assets/current/guide-clean-attachment-placement-mode-ko.jpg","alt":"더블클릭 후 청록색 장비와 노란 프리셋 마운트가 표시된 부착 선택 상태","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":34.547,"y":40.558,"width":4.579,"height":5.216,"label":"부착 위치 선택 중","description":"장비를 더블클릭하면 청록색 미리보기가 커서를 따라갑니다."},{"x":34.547,"y":44.245,"width":4.475,"height":1.978,"label":"프리셋 마운트","description":"실제 부착 방식에 맞는 노란 마운트를 클릭해 위치를 정합니다."},{"x":75.598,"y":49.91,"width":23.413,"height":2.518,"label":"현재 조작 안내","description":"선택 상태에서는 프리셋 마운트를 클릭하라는 안내가 나타납니다."}]},{"src":"assets/current/guide-clean-attachment-placement-result-ko.jpg","alt":"프리셋 마운트를 선택한 후 손 위에 배치된 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":33.767,"y":39.299,"width":5.827,"height":7.194,"label":"부착 위치 적용 결과","description":"선택 모드가 끝나고 장비가 마운트 위치에 놓였습니다."},{"x":81.322,"y":85.162,"width":17.95,"height":3.147,"label":"반영된 위치 값","description":"선택한 위치가 미터 단위 값에 반영됩니다."},{"x":75.598,"y":49.91,"width":5.151,"height":2.518,"label":"저장 필요","description":"변경을 보관하려면 작업 패널의 저장을 누릅니다."}]}],{"entry":"부착 작업대 중앙 → 편집할 장비","action":"장비를 더블클릭한 뒤 원하는 프리셋 마운트를 클릭합니다.","result":"선택 모드가 끝나고 장비 위치와 오른쪽 위치 값이 바뀝니다. 변경을 보관하려면 저장이 필요합니다."}],
+          ["위치 조정","중앙의 장비를 클릭해 선택한 뒤 이동 핸들을 끌거나 오른쪽 위치 값을 바꿉니다. 숫자 입력의 위치 단위는 미터(m)입니다.",[{"src":"assets/current/guide-clean-attachment-rotation-result-ko.jpg","alt":"회전 Y 값을 45도로 바꾼 뒤 기울어진 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다. 아래 두 화면은 위치 X를 바꾸기 전과 후입니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":81.374,"y":85.072,"width":5.879,"height":3.237,"label":"변경 전 X = 0.000 m","description":"회전은 유지하고 다음 화면에서 위치 X만 바꿉니다."},{"x":32.57,"y":37.59,"width":6.556,"height":11.331,"label":"이동 전 위치","description":"다음 화면의 장비 위치와 비교합니다."}]},{"src":"assets/current/guide-clean-attachment-position-result-ko.jpg","alt":"위치 X 값을 0.030미터로 바꾼 뒤 이동한 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":81.374,"y":82.734,"width":5.931,"height":3.327,"label":"위치 X = 0.030 m","description":"예시에서는 X 위치를 0에서 0.030 m로 바꿨습니다. 0.030 m는 3 cm입니다."},{"x":33.663,"y":35.701,"width":6.556,"height":11.511,"label":"바뀐 장비 위치","description":"앞 화면과 같은 회전에서 위치만 바꾼 결과입니다."}]}],{"entry":"중앙 장비의 이동 핸들 또는 오른쪽 위치 입력","action":"핸들을 끌거나 미터 단위 위치 값을 바꿉니다.","result":"중앙 장비의 위치와 오른쪽 숫자가 의도한 배치인지 확인합니다."}],
+          ["회전 조정","회전 핸들을 끌거나 오른쪽 회전 값을 바꿉니다. 회전 단위는 도(°)이며, 회전 스냅을 켜면 핸들을 끌 때 90도 부근에서 맞춰집니다.",[{"src":"assets/current/guide-clean-attachment-placement-result-ko.jpg","alt":"프리셋 마운트를 선택한 후 손 위에 배치된 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다. 아래 두 화면은 회전 Y를 바꾸기 전과 후입니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":87.409,"y":88.579,"width":5.879,"height":3.147,"label":"변경 전 Y = 0.0°","description":"다음 화면에서는 위치를 유지하고 Y 회전만 45도로 바꿉니다."},{"x":33.767,"y":39.299,"width":5.827,"height":7.194,"label":"회전 전 방향","description":"다음 화면의 기울어진 장비와 비교합니다."}]},{"src":"assets/current/guide-clean-attachment-rotation-result-ko.jpg","alt":"회전 Y 값을 45도로 바꾼 뒤 기울어진 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":87.409,"y":88.579,"width":5.879,"height":3.147,"label":"회전 Y = 45.0°","description":"예시에서는 Y 각도를 0도에서 45도로 바꿨습니다. 권장 보정값을 뜻하지 않습니다."},{"x":32.57,"y":37.59,"width":6.556,"height":11.331,"label":"바뀐 장비 방향","description":"숫자 입력과 함께 중앙 장비의 방향이 바뀝니다."},{"x":75.598,"y":79.137,"width":6.504,"height":3.327,"label":"회전 스냅","description":"핸들을 끌 때 90도 부근에서 맞추는 옵션입니다."}]}],{"entry":"중앙 회전 핸들 또는 오른쪽 회전 입력","action":"각도를 조정합니다. 필요하면 회전 스냅을 켭니다.","result":"장비 방향과 도 단위 회전 값이 실제 부착 방향에 맞는지 확인합니다."}],
+          ["설정 저장","중앙 장비의 위치·방향과 오른쪽 값을 확인한 뒤 장치 패널의 저장(Save)을 누릅니다. 진입 전 페이지로 돌아오면 <strong>장비 부착 설정을 저장했습니다.</strong> 안내를 확인합니다. Ctrl+S는 값을 저장하고 작업대에 남는 단축키입니다.",[{"src":"assets/current/guide-clean-attachment-position-result-ko.jpg","alt":"위치 X 값을 0.030미터로 바꾼 뒤 이동한 트래커 미리보기","caption":"실제 앱 캡처 · 연결 장비가 없는 기본 부착 미리보기에서 조작한 예시입니다. 값은 설명용이며 실제 착용에 맞춰 조정합니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":75.598,"y":40.558,"width":23.673,"height":3.058,"label":"저장","description":"현재 위치·회전을 보관하고 진입 전 페이지로 돌아갑니다."},{"x":81.374,"y":82.734,"width":18.002,"height":6.745,"label":"보관할 위치·회전","description":"저장하기 전에 편집 대상과 입력값을 확인합니다."}]},{"src":"assets/current/guide-clean-attachment-saved-ko.jpg","alt":"부착 설정 저장 후 손 메트릭 페이지로 돌아온 화면","caption":"실제 앱 캡처 · 별도 예시 데이터 폴더에 부착 값을 저장하고 손 메트릭으로 돌아온 화면입니다. 완료 안내는 저장 직후 약 5초 동안 표시됩니다. 실물 장비의 보정 결과가 아닙니다.","wide":true,"displayWidth":1922,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":0.312,"y":10.881,"width":6.868,"height":3.237,"label":"진입 전 페이지로 복귀","description":"이 예시는 손 메트릭에서 열었으므로 손 메트릭으로 돌아왔습니다."},{"x":75.598,"y":40.647,"width":23.673,"height":2.968,"label":"설정 다시 열기","description":"저장한 값을 확인하거나 더 조정하려면 장비 부착 설정을 다시 엽니다."}]}],{"entry":"부착 작업대 오른쪽 장치 패널 → 저장","action":"위치·방향을 확인한 뒤 저장을 누릅니다.","result":"저장이 완료되면 진입 전 페이지로 돌아오고 장비 부착 설정을 저장했습니다. 안내가 잠시 표시됩니다."}]
+        ],
+        result: "선택한 손과 장비의 부착 위치·회전을 저장하고 이전 작업 페이지로 돌아왔습니다.",
+        note: "저장하지 않은 현재 편집을 버리려면 작업대의 닫기 또는 Escape를 사용합니다. 조정 핸들이 보이지 않으면 중앙 장비를 클릭해 선택하세요. 바인딩 없음 안내는 연결 관계를 확인하라는 뜻입니다. 필요한 경우 <a href=\"index.html?page=binding\" data-page=\"binding\">바인딩 설정</a>도 확인합니다.",
+        noteTitle: "취소하거나 조정이 안 될 때"
+      },
+      {
+        id: "glove-calibration",
+        title: "글러브 캘리브레이션과 프로필",
+        useCases: ["UC-010","UC-026"],
+        summary: "Glove1과 Glove2 모두 장갑 준비에서 손별로 저장된 프로필을 적용하거나 새 프로필을 등록합니다. 새로 등록하는 손은 장갑 종류에 맞는 동작을 측정합니다.",
+        covers: ["손별 장갑과 프로필 선택","Glove1의 힌지·주먹·플랫과 트래킹 시작","Glove2의 다섯 동작과 수동 수집 종료","보정 후 손 움직임 확인과 프로필 관리"],
+        prerequisites: ["<a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>에서 사용할 장갑과 동글 확인","장갑 센서 데이터 수신","손을 움직일 공간과 손바닥을 댈 평평한 면"],
+        steps: [
+          ["장갑 준비 열기","동글을 연결하면 장갑 준비 창이 열릴 수 있습니다. 직접 열려면 오른쪽 작업 패널의 보정에서 <strong>장갑 준비</strong>를 누르세요.",{"src":"assets/current/guide-163-calibration-panel-ko.png","alt":"보정 패널의 장갑 준비와 프로필 관리 버튼","caption":"보정 패널에서 준비와 관리를 여는 위치입니다.","wide":true,"displayWidth":364,"pixelWidth":364,"pixelHeight":199,"annotations":[{"x":3.297,"y":74.874,"width":93.407,"height":17.588,"label":"장갑 준비","description":"연결된 손의 프로필을 선택하거나 새 보정을 시작합니다."},{"x":3.297,"y":6.03,"width":93.407,"height":18.593,"label":"프로필 관리","description":"이 PC에 저장된 프로필 목록을 엽니다."}]},{"entry":"작업 패널 → 보정 → 장갑 준비","action":"착용한 장갑의 전원을 켜고 손별 카드에 연결 상태가 표시될 때까지 기다리세요.","result":"준비 창에서 왼손과 오른손의 장갑 종류와 식별 정보를 확인할 수 있습니다."}],
+          ["저장된 프로필 다시 쓰기","손별 카드에서 장갑 종류와 좌우를 확인하고 해당 착용자의 프로필을 고르세요. 준비할 손 모두 기존 프로필을 쓴다면 <strong>프로필 적용</strong>을 누릅니다. 적용을 마치면 손 메트릭에서 움직임을 확인하세요.",{"src":"assets/current/guide-163-calibration-prepare-ko.png","alt":"Glove1 왼손과 Glove2 오른손에서 각각 기존 프로필을 선택한 장갑 준비 창","caption":"두 손 모두 저장된 프로필을 선택한 예시입니다. 장갑과 프로필 이름은 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":1100,"pixelHeight":900,"annotations":[{"x":12.0,"y":28.333,"width":18.182,"height":8.889,"label":"손과 장갑 확인","description":"카드에서 좌우, 장갑 종류, 식별 정보와 연결 상태를 확인합니다."},{"x":12.364,"y":48.889,"width":34.636,"height":5.889,"label":"저장된 프로필","description":"각 손의 목록을 열어 착용자에게 맞는 프로필을 선택합니다."},{"x":78.909,"y":85.111,"width":10.909,"height":5.889,"label":"프로필 적용","description":"준비할 손 모두 기존 프로필을 선택했을 때 표시됩니다."}]},{"entry":"장갑 준비 → 연결된 손 카드","action":"각 손의 저장된 프로필 목록에서 사용할 이름을 선택하세요. 새로 측정할 손이 있으면 실행 전에 다음 단계를 진행하세요.","result":"프로필을 적용한 손은 측정 동작을 건너뜁니다."}],
+          ["새 프로필 등록하기","새로 측정할 손에서 <strong>새 프로필 등록</strong>을 고르고 이름을 입력하세요. 새 등록만 있으면 <strong>보정 시작</strong>, 기존 프로필 적용과 새 등록을 함께 선택했다면 <strong>계속</strong>을 누릅니다.",{"src":"assets/current/guide-163-calibration-register-ko.png","alt":"왼손은 새 프로필을 등록하고 오른손은 기존 프로필을 선택한 화면","caption":"왼손만 새로 측정하는 예시입니다. 장갑과 프로필 이름은 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":1100,"pixelHeight":900,"annotations":[{"x":12.364,"y":48.889,"width":34.636,"height":5.889,"label":"새 프로필 등록","description":"새로 측정할 손의 목록에서 선택합니다."},{"x":12.364,"y":60.0,"width":34.636,"height":6.0,"label":"새 프로필 이름","description":"다음 착용 때 알아볼 수 있도록 이름을 입력합니다."},{"x":78.909,"y":85.111,"width":10.909,"height":5.889,"label":"계속","description":"기존 프로필과 새 등록이 함께 선택되면 이 버튼으로 준비를 시작합니다."}]},{"entry":"장갑 준비 → 해당 손의 프로필 목록","action":"준비할 손마다 선택을 마친 뒤 창 아래의 실행 버튼을 한 번 누르세요.","result":"기존 프로필을 먼저 적용한 뒤 새 등록을 선택한 손을 차례로 안내합니다. 다음은 화면에 표시된 장갑 세대의 절차를 따르세요."}],
+          ["Glove1에서 힌지부터 트래킹까지","힌지에서는 손가락 관절을 하나씩 끝까지 천천히 굽혔다 펴고 <strong>힌지 결과 적용</strong>을 누르세요. 주먹 단계에서는 꽉 쥔 손을 여러 방향으로 돌립니다. 플랫 단계에서는 손가락을 붙여 펴고 손을 평평하게 유지하세요.",{"src":"assets/current/guide-163-calibration-glove1-ko.png","alt":"Glove1 왼손의 주먹 측정 단계와 원형 진행 표시","caption":"Glove1의 다섯 단계 중 두 번째 단계입니다. 진행률은 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":1100,"pixelHeight":900,"annotations":[{"x":36.273,"y":18.111,"width":27.364,"height":9.333,"label":"주먹 동작 안내","description":"주먹을 꽉 쥐고 손 전체를 여러 방향으로 돌립니다."},{"x":32.727,"y":28.333,"width":34.545,"height":42.111,"label":"현재 동작의 진행 원","description":"유효한 측정이 쌓일수록 둘레가 채워집니다."},{"x":36.182,"y":75.667,"width":27.545,"height":7.444,"label":"단계 순서","description":"확인 표시가 끝난 단계, 숫자가 현재 단계입니다."}]},{"entry":"Glove1 (IMU) 새 등록 → 화면에 표시된 손","action":"엄지도 측정하려면 중립에서 여덟 방향으로 움직여 매번 중심으로 돌아온 뒤 이 범위 적용을 누르세요. 측정 전에는 건너뛰고 트래킹 시작을 선택할 수 있습니다.","result":"트래킹 시작 결과가 확인되면 새 프로필이 저장됩니다. 다른 손 안내가 나오면 그 손의 절차를 이어가세요."}],
+          ["Glove2에서 네 가지 손동작 측정하기","① 주먹을 쥐었다 펴기 ② 네 손가락 끝으로 갈고리를 만들었다 펴기 ③ 손가락을 벌렸다 모으기 ④ 엄지 뿌리로 천천히 큰 원 그리기를 순서대로 따라 하세요. 원 아래에 손가락 이름이나 방향이 나오면 그 동작을 반복합니다.",[{"src":"assets/current/guide-163-calibration-movement-ko.png","alt":"Glove2 손가락 벌렸다 모으기 단계의 동작 예시와 수집 종료 버튼","caption":"오른손으로 세 번째 동작을 측정하는 예시입니다.","wide":true,"displayWidth":900,"pixelWidth":900,"pixelHeight":720,"annotations":[{"x":32.667,"y":25.694,"width":34.778,"height":43.472,"label":"따라 할 동작","description":"시범을 보고 손가락을 벌렸다가 다시 모읍니다."},{"x":35.222,"y":69.444,"width":29.444,"height":3.75,"label":"실측 진행과 다음 동작","description":"수집한 표본 수와 지금 움직여야 할 방향을 확인합니다."},{"x":28.556,"y":86.667,"width":13.556,"height":7.5,"label":"수집 종료 후 다음","description":"현재 단계에서 얻은 표본으로 다음 동작에 진행합니다."},{"x":43.333,"y":86.667,"width":13.444,"height":7.5,"label":"다시 시도","description":"현재 단계의 동작을 다시 수집합니다."}]},{"src":"assets/current/guide-163-calibration-thumb-ko.png","alt":"Glove2 엄지 돌리기 단계의 안내와 엄지 표본 수","caption":"오른손으로 엄지 동작을 측정하는 예시입니다.","wide":true,"displayWidth":900,"pixelWidth":900,"pixelHeight":720,"annotations":[{"x":35.778,"y":15.278,"width":28.444,"height":9.861,"label":"엄지 돌리기","description":"엄지 뿌리부터 움직여 천천히 넓은 원을 그립니다."},{"x":36.222,"y":69.583,"width":27.556,"height":3.472,"label":"엄지 표본 수","description":"숫자가 늘어나는지 확인합니다. 새 표본이 없다는 안내가 이어지면 장갑의 엄지 쪽 착용 상태를 확인하세요."}]}],{"entry":"Glove2 (EMF) 새 등록 → 1/5에서 4/5까지","action":"실측이 끝나면 다음 단계가 열립니다. 다시 시도는 현재 동작을 처음부터 측정합니다. 수집 종료 후 다음은 0%에서도 그때까지 얻은 표본으로 현재 동작을 마칩니다.","result":"네 동작을 마치고 센서 준비가 끝나면 5/5 평평하게 유지가 표시됩니다."}],
+          ["Glove2에서 평평한 자세로 마치기","손가락을 펴서 모으고 평평한 면에 손바닥을 대세요. 유효한 자세가 모이면 자동으로 계산합니다. 먼저 마치려면 표본이 하나 이상일 때 <strong>수집 종료 후 계산</strong>을 누르세요. 표본을 얻기 어려우면 대기 8초 후 표시되는 <strong>평평 건너뛰기</strong>를 사용할 수 있습니다.",{"src":"assets/current/guide-163-calibration-flat-ko.png","alt":"Glove2 마지막 평평한 자세와 수집 종료 후 계산 버튼","caption":"플랫 표본 20개 중 7개가 모인 예시입니다.","wide":true,"displayWidth":900,"pixelWidth":900,"pixelHeight":720,"annotations":[{"x":38.444,"y":15.556,"width":23.333,"height":9.028,"label":"평평하게 유지","description":"손가락을 붙여 펴고 평평한 면에 손바닥을 대고 가만히 둡니다."},{"x":41.667,"y":69.583,"width":17.0,"height":3.333,"label":"평평한 자세 표본","description":"유효한 정지 자세 20개 중 몇 개가 모였는지 표시합니다."},{"x":21.222,"y":86.667,"width":13.556,"height":7.361,"label":"수집 종료 후 계산","description":"유효한 표본이 하나 이상일 때 현재 표본으로 계산을 시작합니다."},{"x":36.0,"y":86.667,"width":13.444,"height":7.361,"label":"평평 건너뛰기","description":"표본을 얻기 어려우면 이 버튼이 나타난 후 기본 평평 자세로 진행할 수 있습니다."}]},{"entry":"Glove2 새 등록 → 5/5 평평하게 유지","action":"원을 채울 때까지 손을 가만히 두세요. 표본 수가 늘 때마다 진행률이 갱신됩니다.","result":"보정이 적용되면 준비 창에서 지정한 이름으로 저장합니다. 다음 손이 있으면 그 손으로 이어지고 마지막 손까지 준비되면 창이 닫힙니다."}],
+          ["보정 후 움직임 확인","준비 창이 닫히면 <a href=\"index.html?page=hand-metrics\" data-page=\"hand-metrics\">손 메트릭</a>의 라이브 화면에서 보정한 손가락을 천천히 굽혔다 펴세요. 재생 중이라면 먼저 라이브로 돌아가기를 누르세요.",{"src":"assets/current/guide-163-hand-metrics-panes-ko.png","alt":"손 메트릭의 왼손과 오른손 표시 예시","caption":"좌우에 표시되는 손 자세의 예시입니다. 손가락을 굽혔다 펴며 자신이 움직인 손에 자세가 반영되는지 확인하세요.","wide":true,"displayWidth":780,"pixelWidth":1561,"pixelHeight":895,"annotations":[{"x":13.8,"y":8.4,"width":25.4,"height":49,"label":"왼손 자세","description":"왼손만 움직여 이쪽 자세가 따라오는지 확인합니다."},{"x":60.2,"y":8.4,"width":25.4,"height":49,"label":"오른손 자세","description":"오른손의 손가락을 움직여 확인합니다."}]},{"entry":"장갑 준비 완료 → 상단 손 메트릭","action":"각 손을 차례로 움직이며 화면에서 같은 손의 자세를 확인하세요.","result":"실제 움직임에 따라 표시 자세가 변합니다."}],
+          ["저장된 프로필 관리하기","보정 패널 또는 손별 준비 카드에서 <strong>프로필 관리</strong>를 여세요. 손과 프로필을 고른 뒤 연필 아이콘에서 이름을 수정하고 <strong>이름 저장</strong>을 누를 수 있습니다. 삭제하려면 <strong>프로필 삭제</strong>를 누르고 대상 이름을 다시 확인하세요.",{"src":"assets/current/guide-163-calibration-profile-ko.png","alt":"Glove1 왼손의 저장된 프로필을 선택하고 삭제를 확인하는 화면","caption":"저장된 왼손 프로필의 삭제 확인 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":1100,"pixelHeight":900,"annotations":[{"x":2.455,"y":26.556,"width":22.727,"height":8.222,"label":"선택한 프로필","description":"왼쪽에서 프로필 이름과 장갑 종류를 확인합니다."},{"x":29.364,"y":25.556,"width":66.727,"height":5.444,"label":"삭제 시 보정 상태","description":"이 프로필을 사용 중인 연결된 장갑에 미치는 영향을 확인합니다."},{"x":85.0,"y":89.222,"width":11.091,"height":5.667,"label":"프로필 삭제","description":"대상이 맞을 때 최종 삭제를 누릅니다. 돌아가려면 왼쪽의 취소를 누릅니다."}]},{"entry":"작업 패널 → 보정 → 프로필 관리","action":"사용하지 않는 프로필은 장갑을 연결하지 않아도 정리할 수 있습니다.","result":"현재 사용 중인 프로필을 삭제하면 해당 장갑의 보정이 해제됩니다. 장갑 준비에서 다른 프로필을 적용하거나 새로 등록하세요."}]
+        ],
+        result: "선택한 손에 저장된 프로필이나 새 보정이 적용되고, 손 메트릭에서 해당 손의 움직임을 확인할 수 있습니다.",
+        note: "장갑 입력이 없다는 안내가 나오면 장갑 전원과 동글 연결을 확인하세요. Glove2에서 유효한 표본을 기다리는 동안에는 안내된 동작을 반복하세요. 엄지 표본 수가 더 늘지 않으면 엄지 쪽 착용 상태를 확인하고 손목을 고정한 채 엄지 뿌리를 크게 움직이세요.",
+        noteTitle: "측정이 멈출 때",
+        stepGroups: [{"title":"장갑과 프로필 선택","start":0,"end":3},{"title":"Glove1 새 등록","start":3,"end":4},{"title":"Glove2 새 등록","start":4,"end":6},{"title":"움직임 확인과 프로필 관리","start":6,"end":8}]
+      },
+      {
+        id: "tracking",
+        title: "손 트래킹 준비와 상태 확인",
+        useCases: ["UC-011"],
+        summary: "사용할 수 있는 글러브가 연결되어 데이터를 보내면 손 메트릭에 현재 손 자세가 표시됩니다. 필요한 경우 보정 패널에서 프로필을 적용하거나 새 보정을 진행한 뒤 움직임을 확인합니다.",
+        covers: ["글러브 연결과 데이터 수신 확인","필요한 손의 프로필 적용·보정","라이브 화면에서 손 움직임 확인"],
+        prerequisites: ["사용할 글러브의 전원과 USB 동글 연결","손가락을 자연스럽게 움직일 공간"],
+        steps: [
+          ["글러브 입력 확인하기","장치 패널의 동글 / 장갑에서 동글이 연결됨인지, 사용할 손이 데이터 수신 중인지 확인하세요. 글러브가 보이지 않으면 <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>을 확인하세요.",{"src":"assets/current/guide-163-workspace-devices-ko.png","alt":"동글·장갑·트래커 상태를 보여 주는 장치 패널","caption":"장비 이름·배터리·준비 수는 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2160,"annotations":[{"x":5.116,"y":12.623,"width":89.767,"height":16.23,"label":"동글 / 장갑","description":"동글의 연결 상태와 각 손의 데이터 수신을 확인합니다."},{"x":5.581,"y":19.508,"width":88.837,"height":9.18,"label":"왼손·오른손","description":"사용할 손이 데이터 수신 중인지 확인합니다."}]},{"entry":"작업 패널 → 장치 → 동글 / 장갑","action":"동글 연결과 사용할 글러브의 표시·데이터 수신 상태를 확인합니다.","result":"연결된 대상 글러브와 입력 상태를 구분할 수 있습니다."}],
+          ["보정 패널에서 손 추적 준비하기","보정이 필요한 손이 있으면 보정 패널에서 장갑 준비를 엽니다. 연결된 손마다 저장된 프로필을 선택하거나 새 프로필 등록을 고르고 이름을 입력합니다. 이미 준비된 손은 바로 움직임을 확인할 수 있습니다.",{"src":"assets/current/guide-163-calibration-panel-ko.png","alt":"보정 패널의 장갑 준비와 프로필 관리 버튼","caption":"보정 패널에서 준비와 관리를 여는 위치입니다.","wide":true,"displayWidth":364,"pixelWidth":364,"pixelHeight":199,"annotations":[{"x":3.297,"y":74.874,"width":93.407,"height":17.588,"label":"장갑 준비","description":"연결된 손의 프로필을 선택하거나 새 보정을 시작합니다."},{"x":3.297,"y":6.03,"width":93.407,"height":18.593,"label":"프로필 관리","description":"이 PC에 저장된 프로필 목록을 엽니다."}]},{"entry":"작업 패널 → 보정 → 장갑 준비","action":"선택에 따라 프로필 적용, 보정 시작 또는 계속을 누르세요. 새 등록은 <a href=\"index.html?page=glove-calibration\" data-page=\"glove-calibration\">글러브 캘리브레이션과 프로필</a>의 해당 장갑 절차를 따르세요.","result":"선택한 프로필이 적용되거나 새로 측정할 손의 안내가 열립니다."}],
+          ["재생 화면이면 라이브로 돌아가기","<a href=\"index.html?page=hand-metrics\" data-page=\"hand-metrics\">손 메트릭</a>을 엽니다. 저장된 TAKE를 재생 중이라면 하단의 라이브로 돌아가기를 누릅니다. 이미 실시간 입력 화면이라면 다음 단계로 진행합니다.",{"src":"assets/current/guide-idle-hand-metrics-upright-ko.jpg","alt":"손 메트릭에서 라이브로 돌아가는 버튼 위치","caption":"현재 장갑의 움직임을 보려면 라이브로 돌아가기를 누릅니다.","wide":true,"displayWidth":2044,"annotations":[{"x":12.965,"y":86.574,"width":7.045,"height":3.011,"label":"라이브로 돌아가기","description":"저장된 TAKE를 보고 있을 때 이 버튼을 누르면 실시간 입력 화면으로 전환합니다."}],"pixelWidth":2044,"pixelHeight":1229},{"entry":"손 메트릭 → 하단 타임라인","action":"TAKE 화면일 때만 라이브로 돌아가기를 누릅니다.","result":"저장된 녹화 대신 현재 글러브 입력을 확인할 수 있습니다."}],
+          ["실제 손 움직임 확인하기","손가락을 천천히 굽혔다 펴면서 해당 손의 상태와 표시 자세를 확인합니다. 장갑 연결이 끊기면 해당 손의 실시간 갱신이 멈춥니다. 대기 상태가 이어지면 장치 패널에서 연결과 데이터 수신을 확인합니다. 데이터가 들어오지만 자세가 어긋나면 착용 상태와 <a href=\"index.html?page=glove-calibration\" data-page=\"glove-calibration\">보정 안내</a>를 확인합니다.",{"src":"assets/current/guide-163-hand-metrics-panes-ko.png","alt":"손 메트릭의 왼손과 오른손 표시 예시","caption":"좌우에 표시되는 손 자세의 예시입니다. 손가락을 굽혔다 펴며 자신이 움직인 손에 자세가 반영되는지 확인하세요.","wide":true,"displayWidth":780,"pixelWidth":1561,"pixelHeight":895,"annotations":[{"x":13.8,"y":8.4,"width":25.4,"height":49,"label":"왼손 자세","description":"왼손만 움직여 이쪽 자세가 따라오는지 확인합니다."},{"x":60.2,"y":8.4,"width":25.4,"height":49,"label":"오른손 자세","description":"오른손의 손가락을 움직여 확인합니다."}]},{"entry":"손 메트릭 → 사용할 손의 화면","action":"손가락을 천천히 움직이며 화면의 손 자세와 비교합니다.","result":"실제 손가락 움직임에 맞춰 표시 자세가 변하는지 확인합니다."}]
+        ],
+        result: "손 메트릭의 라이브 화면에서 대상 손에 데이터가 들어오고 실제 손가락 움직임이 반영되는지 확인했습니다.",
+        note: "외부 프로그램으로 데이터를 보내려면 데이터 송신의 직접 연결에서 트래킹 결과 스위치를 켭니다. 송신을 마칠 때는 같은 스위치를 끕니다. 외부 송신이 필요하면 <a href=\"index.html?page=udp-streaming\" data-page=\"udp-streaming\">트래킹·RAW 데이터 송신</a>을, 손 움직임에 문제가 있으면 <a href=\"index.html?page=troubleshooting\" data-page=\"troubleshooting\">증상별 문제 해결</a>을 확인합니다.",
+        noteTitle: "손 추적과 외부 송신 구분"
+      }
+    ]
+  },
+  {
+    id: "workspace",
+    title: "화면과 표시",
+    description: "손 자세·3D 장면과 표시 설정",
+    icon: "activity",
+    topics: [
+      {
+        id: "hand-metrics",
+        title: "손 메트릭에서 자세 확인",
+        useCases: ["UC-015"],
+        summary: "손 메트릭의 좌우 영역에서 손 자세와 데이터 상태를 비교합니다. 실시간 트래킹과 TAKE 재생을 구분해 확인합니다.",
+        covers: ["좌우 손과 실시간·재생 상태 구분","추적·대기·준비 중·자동 미리보기 읽기","뼈·피부 표시와 보정 후 움직임 확인"],
+        prerequisites: ["MOTI Studio 작업공간 열기","실시간 확인은 대상 글러브 연결과 트래킹 상태 확인","녹화 확인은 재생할 TAKE 불러오기"],
+        steps: [
+          ["손 메트릭 열기","작업공간 상단에서 손 메트릭(Hand Metrics)을 선택합니다. 왼손·오른손 영역을 구분하고 각 영역의 상태 표시를 확인합니다.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"작업공간 왼쪽 위의 손 메트릭 탭과 좌우 손 표시","caption":"장갑이 연결되지 않아 왼손과 오른손 모두 대기 중인 예시입니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":0.348,"y":10.827,"width":6.87,"height":3.459,"label":"손 메트릭","description":"양손의 자세와 추적 상태를 볼 페이지를 엽니다."},{"x":0.174,"y":14.586,"width":2.435,"height":2.406,"label":"왼손","description":"왼쪽 영역에 왼손이 표시됩니다."},{"x":40.174,"y":14.586,"width":3.043,"height":2.406,"label":"오른손","description":"오른쪽 영역에 오른손이 표시됩니다."}]},{"entry":"작업공간 상단 → 손 메트릭","action":"손 메트릭 탭을 선택합니다.","result":"중앙에 좌우 손 영역과 각 손의 상태가 표시됩니다."}],
+          ["실시간 또는 재생 화면 확인","현재 연결된 글러브의 움직임을 확인하려면 실시간 화면이어야 합니다. 하단에 불러온 TAKE가 재생 중이라면 라이브로 돌아가기를 누릅니다. 저장된 동작을 확인하려는 경우에는 타임라인의 재생 위치를 움직입니다.",{"src":"assets/current/timeline-loop-detail-ko.png","alt":"실시간으로 돌아가는 버튼과 녹화 재생 위치","caption":"TAKE를 불러온 타임라인 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":2200,"pixelHeight":380,"annotations":[{"x":24.174,"y":7.035,"width":12.783,"height":16.583,"label":"라이브로 돌아가기","description":"재생 화면에서 현재 장갑의 실시간 입력으로 돌아갑니다."},{"x":36.957,"y":7.035,"width":13.652,"height":16.583,"label":"재생 시간","description":"현재 위치와 전체 길이로 불러온 TAKE의 재생 위치를 확인합니다."}]},{"entry":"손 메트릭 하단 → 타임라인","action":"실시간 확인은 라이브로 돌아가기, 저장 동작 확인은 재생 위치 조작을 사용합니다.","result":"확인하려는 실시간 입력 또는 TAKE가 화면의 기준인지 확인합니다."}],
+          ["대상 손의 데이터 상태 확인","추적(Tracking)은 유효한 손 데이터가 표시되는 상태이고, 대기(Waiting)는 유효한 데이터를 기다리는 상태입니다. 준비 중(Preparing)이나 자동 미리보기(Auto preview)는 해당 준비 상태를 함께 나타냅니다. 좌우 손이 같은 상태인지 각각 확인합니다.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"왼손과 오른손 각각의 대기 표시","caption":"장갑을 연결하거나 TAKE를 불러오면 각 손의 데이터에 따라 상태 표시가 달라집니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":37.304,"y":14.737,"width":2.435,"height":2.105,"label":"왼손 상태","description":"왼손 영역 오른쪽 위에서 추적 또는 대기 등의 상태를 확인합니다."},{"x":77.391,"y":14.737,"width":2.435,"height":2.105,"label":"오른손 상태","description":"오른손 상태는 오른쪽 영역에서 따로 확인합니다."}]},{"entry":"손 메트릭 → 각 손 영역 위 상태 표시","action":"추적·대기·준비 중·자동 미리보기 안내를 읽습니다.","result":"왼손과 오른손 각각 데이터가 표시되는 상태인지 구분할 수 있습니다."}],
+          ["뼈 또는 피부 선택","손 영역 위의 뼈(Bones)·피부(Skin) 중 원하는 표현을 선택합니다. 선택은 좌우 손에 함께 적용됩니다. 손 모델이 없는 구성에서는 이 선택 항목이 나타나지 않을 수 있습니다.",{"src":"assets/current/guide-163-hand-metrics-panes-ko.png","alt":"양손 위의 뼈·피부 선택 영역","caption":"손 메트릭에 표시한 양손의 뼈 자세 예시입니다.","wide":true,"displayWidth":780,"pixelWidth":1561,"pixelHeight":895,"annotations":[{"x":22.368,"y":0.459,"width":5.395,"height":3.211,"label":"왼손 위의 표시 선택","description":"뼈 또는 피부를 눌러 양손의 표시를 바꿉니다."},{"x":72.368,"y":0.459,"width":5.526,"height":3.211,"label":"오른손 위의 표시 선택","description":"오른손 영역에서도 같은 표시 방식을 선택할 수 있습니다."}]},{"entry":"손 영역 위 → 뼈·피부 선택","action":"제공되는 표현 중 원하는 항목을 선택합니다.","result":"좌우 손의 표시 방식이 함께 바뀌는지 확인합니다."}],
+          ["보정 상태 확인","장갑은 연결됐는데 손을 움직여도 자세가 갱신되지 않으면 오른쪽 <a href=\"index.html?page=glove-calibration\" data-page=\"glove-calibration\">보정 → 장갑 준비</a>를 엽니다. 대상 손에 프로필을 적용하거나 새 보정을 마친 뒤 손 메트릭으로 돌아와 확인합니다.",{"src":"assets/current/guide-163-calibration-panel-ko.png","alt":"보정 패널의 장갑 준비와 프로필 관리","caption":"보정 패널에서 장갑 준비를 여는 위치입니다.","wide":true,"displayWidth":364,"pixelWidth":364,"pixelHeight":199,"annotations":[{"x":3.297,"y":74.372,"width":93.407,"height":18.09,"label":"장갑 준비","description":"손별 프로필을 선택하거나 새 보정을 시작합니다."}]},{"entry":"오른쪽 작업 패널 → 보정 → 장갑 준비","action":"대상 손의 프로필과 보정 상태를 확인합니다.","result":"프로필을 적용하거나 보정을 마친 손의 자세가 움직임에 맞춰 갱신되는지 확인합니다."}],
+          ["움직임 확인","실시간 화면에서 손가락을 천천히 굽히고 펴며 해당 손의 자세가 따라오는지 확인합니다. TAKE를 보고 있다면 타임라인 재생에 따라 자세가 바뀌는지 확인합니다.<br><br><strong>회전·확대</strong><br>손 영역을 드래그하면 해당 손만 회전합니다. 드래그 중 중앙선을 넘어가도 버튼을 놓기 전까지 시작한 손이 계속 회전합니다. 확인할 손 영역에 포인터를 놓고 휠을 굴리면 해당 손만 확대·축소됩니다. 각 화면의 손등 부근을 고정된 중심으로 사용하며, 왼손과 오른손의 배율은 따로 유지됩니다. 손을 움직여도 카메라가 자동으로 따라 움직이거나 확대되지 않습니다.",{"src":"assets/current/guide-163-hand-metrics-panes-ko.png","alt":"회전하고 확대할 수 있는 양손의 독립 표시 영역","caption":"손 메트릭에 표시한 양손의 뼈 자세 예시입니다.","wide":true,"displayWidth":780,"pixelWidth":1561,"pixelHeight":895,"annotations":[{"x":13.684,"y":8.257,"width":25.526,"height":49.083,"label":"왼손 자세","description":"왼손을 움직여 이 영역의 손가락 자세가 바뀌는지 확인합니다."},{"x":60.395,"y":8.257,"width":25.395,"height":49.083,"label":"오른손 자세","description":"오른손을 움직여 이 영역의 손가락 자세가 바뀌는지 확인합니다."}]},{"entry":"실시간 손 메트릭 또는 불러온 TAKE 타임라인","action":"손가락을 천천히 움직이거나 TAKE의 재생 위치를 바꿉니다.","result":"대상 손의 자세가 실시간 움직임 또는 저장된 동작에 맞게 바뀌는지 확인합니다."}]
+        ],
+        result: "확인하려는 손의 데이터 상태와 보정 안내를 읽고, 실시간 또는 녹화된 손 움직임을 확인했습니다.",
+        note: "실시간 화면인지 먼저 확인한 뒤 <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">대상 글러브 연결</a>과 <a href=\"index.html?page=tracking\" data-page=\"tracking\">트래킹 상태</a>를 점검합니다. 한쪽 손만 사용한다면 연결하지 않은 쪽은 별도로 상태를 읽습니다. 뼈·피부 선택은 표현 방식이며 연결·보정·외부 송신을 시작하지 않습니다.",
+        noteTitle: "손이 대기 상태이거나 자세가 따라오지 않을 때"
+      },
+      {
+        id: "live-view",
+        title: "라이브 뷰와 장면 조작",
+        useCases: ["UC-014","UC-027"],
+        summary: "라이브 뷰에서 손과 장비의 3D 배치를 보고, 화면 구도와 장비의 표시 상태를 조정합니다.",
+        covers: ["라이브 뷰 진입과 화면 조작","장비 선택·이름·표시 관리","직접 조작과 따라가는 시점 선택"],
+        prerequisites: ["MOTI Studio 작업공간 열기","확인할 장비 연결","실시간 손 움직임을 보려면 트래킹 상태 확인"],
+        steps: [
+          ["라이브 뷰 열기","작업공간 상단에서 라이브 뷰(Live View)를 선택합니다. TAKE 재생 중 실시간 장비를 확인하려는 경우에는 하단의 라이브로 돌아가기를 먼저 누릅니다.",{"src":"assets/current/guide-163-workspace-ko.jpg","alt":"실제 작업공간 상단의 라이브 뷰 탭","caption":"손 메트릭에서 라이브 뷰로 이동하려면 표시된 탭을 누릅니다.","wide":true,"displayWidth":960,"pixelWidth":1922,"pixelHeight":1112,"annotations":[{"x":7.304,"y":10.827,"width":5.565,"height":3.459,"label":"라이브 뷰","description":"손과 주변 장비를 함께 보는 3D 장면을 엽니다."}]},{"entry":"작업공간 상단 → 라이브 뷰","action":"라이브 뷰를 선택합니다. 실시간 확인 중 TAKE를 보고 있다면 라이브로 돌아가기를 먼저 누릅니다.","result":"중앙에 손과 장비를 확인할 3D 장면이 표시됩니다."}],
+          ["화면 구도 조절","3D 화면의 빈 곳에서 마우스 왼쪽 버튼을 끌어 회전하고 오른쪽 버튼을 끌어 이동합니다. 휠로 확대·축소합니다. 키보드 W·S·A·D로 이동하고 Space·Shift로 위아래로 이동할 수 있습니다.",{"src":"assets/current/guide-163-live-scene-ko.png","alt":"헤드셋과 트래커가 놓인 라이브 뷰의 3D 장면","caption":"라이브 뷰의 3D 장면을 확대한 예시입니다.","wide":true,"displayWidth":718,"pixelWidth":1436,"pixelHeight":770,"annotations":[{"x":10.132,"y":54.657,"width":25.658,"height":34.804,"label":"빈 3D 영역","description":"장비가 없는 곳에서 드래그하거나 휠을 굴려 구도를 바꿉니다."}]},{"entry":"라이브 뷰의 빈 3D 영역","action":"왼쪽 드래그로 회전, 오른쪽 드래그로 이동, 휠로 확대·축소합니다.","result":"장면의 구도가 바뀌는지 확인합니다. 키보드 이동도 사용할 수 있습니다."}],
+          ["장비 선택","3D 화면의 손·장비를 클릭하거나 오른쪽 장치(Devices) 패널의 해당 행을 선택합니다. 개체 속성(Object Properties)에서 유형·상태·식별자가 원하는 장비인지 확인합니다.",{"src":"assets/current/guide-163-selected-tracker-ko.png","alt":"선택한 트래커 행과 같은 카드에 펼쳐진 개체 속성","caption":"손목 트래커를 선택한 장치 패널 예시입니다.","wide":true,"displayWidth":331,"pixelWidth":662,"pixelHeight":668,"annotations":[{"x":4.078,"y":13.846,"width":79.029,"height":15.385,"label":"트래커 행","description":"장치 행을 선택하면 아래에 개체 속성이 펼쳐집니다."},{"x":3.301,"y":46.923,"width":91.262,"height":48.269,"label":"개체 속성","description":"유형·상태·이름·식별자로 선택한 장비를 확인합니다."}]},{"entry":"3D 장비 또는 오른쪽 장치 패널의 장비 행","action":"확인할 대상을 클릭합니다.","result":"개체 속성에 해당 유형·상태·식별자가 표시됩니다."}],
+          ["장비 이름 변경","선택한 장비의 개체 속성에서 이름 편집을 엽니다. 새 이름을 입력한 뒤 저장하고 목록에 반영된 이름을 확인합니다.",{"src":"assets/current/guide-163-selected-tracker-ko.png","alt":"선택한 트래커의 개체 이름 편집 버튼과 식별자","caption":"손목 트래커를 선택한 장치 패널 예시입니다.","wide":true,"displayWidth":331,"pixelWidth":662,"pixelHeight":668,"annotations":[{"x":66.019,"y":75.0,"width":11.262,"height":11.538,"label":"개체 이름 변경","description":"이름 오른쪽의 편집 아이콘을 누릅니다."},{"x":4.272,"y":88.462,"width":40.777,"height":6.538,"label":"식별자","description":"이름을 바꾸려는 장비가 맞는지 확인합니다."}]},{"entry":"선택한 장비의 개체 속성 → 이름 옆 편집 아이콘","action":"새 이름을 입력한 뒤 저장합니다.","result":"장치 목록과 개체 속성에 바꾼 이름이 반영되는지 확인합니다."}],
+          ["장비 표시 조절","장치 패널에서 개별 장비 행의 눈 아이콘을 눌러 표시하거나 숨깁니다. 종류별로 한꺼번에 바꾸려면 오른쪽 뷰 패널의 장치 표시에서 해당 종류를 선택합니다. 숨긴 장비는 연결 상태를 유지합니다.",[{"src":"assets/current/guide-163-selected-tracker-ko.png","alt":"손목 트래커 한 대의 표시 버튼","caption":"손목 트래커를 선택한 장치 패널 예시입니다.","wide":true,"displayWidth":331,"pixelWidth":662,"pixelHeight":668,"annotations":[{"x":84.854,"y":15.769,"width":11.262,"height":10.962,"label":"눈 아이콘","description":"이 트래커 하나를 장면에 표시하거나 숨깁니다."}]},{"src":"assets/current/guide-163-view-controls-ko.png","alt":"뷰 패널에서 장비 종류별로 표시를 바꾸는 체크박스","caption":"뷰 패널에서 글러브 포커스를 선택한 예시입니다.","wide":true,"displayWidth":560,"pixelWidth":1120,"pixelHeight":1134,"annotations":[{"x":1.607,"y":57.143,"width":27.321,"height":32.275,"label":"장치 표시","description":"트래커·헤드셋·컨트롤러·베이스 스테이션 중 보려는 종류를 켭니다."}]}],{"entry":"장치 목록 → 개별 표시 또는 뷰 패널 → 장치 표시","action":"대상 장비 하나 또는 종류별 표시를 켜거나 끕니다.","result":"3D 장면의 표시 여부가 바뀝니다. 장비 연결·트래킹 상태는 그대로 별도로 관리합니다."}],
+          ["시점 선택","오른쪽 뷰(View) 패널의 뷰 카메라에서 끔·글러브 포커스·헤드셋 뷰 중 원하는 시점을 선택합니다. 직접 화면을 움직이려면 끔을 선택하고, 글러브 포커스를 선택했다면 같은 패널에서 대상 손도 확인합니다.",{"src":"assets/current/guide-163-view-controls-ko.png","alt":"뷰 카메라의 시점 선택과 글러브 포커스 대상","caption":"뷰 패널에서 글러브 포커스를 선택한 예시입니다.","wide":true,"displayWidth":560,"pixelWidth":1120,"pixelHeight":1134,"annotations":[{"x":1.607,"y":8.289,"width":96.786,"height":6.349,"label":"뷰 카메라","description":"직접 시점을 움직이려면 끔, 장갑이나 헤드셋을 따라 보려면 해당 항목을 선택합니다."},{"x":25.893,"y":22.928,"width":72.321,"height":6.702,"label":"포커스 글러브","description":"글러브 포커스에서 추적할 대상을 선택합니다."}]},{"entry":"오른쪽 뷰 패널 → 뷰 카메라","action":"끔·글러브 포커스·헤드셋 뷰를 선택하고 필요하면 대상 손을 지정합니다.","result":"원하는 시점인지 확인합니다. 직접 구도를 조절하려면 끔을 사용합니다."}],
+          ["조작 감도 조정","이동·회전·확대가 너무 빠르거나 느리면 상단 톱니바퀴의 <a href=\"index.html?page=settings\" data-page=\"settings\">뷰포트 설정</a>에서 해당 감도를 조정합니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"뷰포트 설정의 네 가지 조작 감도와 초기화","caption":"제품 UI 예시 · 설정 조작 위치를 보여 주는 예시입니다. 선택값은 작업 목적에 맞게 조절합니다.","wide":true,"displayWidth":900,"annotations":[{"x":3.111,"y":31.875,"width":45.333,"height":39.219,"label":"뷰 조작 감도","description":"이동·회전·줌 감도를 하나씩 바꾼 뒤 3D 화면을 조작해 차이를 확인합니다."},{"x":3.111,"y":73.438,"width":4.222,"height":4.219,"label":"감도 초기화","description":"네 감도를 기본값으로 되돌립니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"상단 톱니바퀴 → 뷰포트 설정 → 뷰 조작","action":"이동·회전·줌 감도를 조정한 뒤 3D 화면에서 다시 움직입니다.","result":"조작 속도가 원하는 수준인지 확인합니다."}]
+        ],
+        result: "원하는 장비를 선택하고 필요한 객체가 보이는 구도로 화면을 조정했습니다.",
+        note: "먼저 장치 목록에서 연결·추적 상태와 표시 옵션을 확인합니다. 따라가는 시점이 원하는 결과가 아니면 뷰 카메라를 끔으로 바꾸어 직접 조작하세요. 텍스트 입력이나 다른 창을 조작 중일 때는 3D 조작이 제한될 수 있으므로 입력을 마치고 3D 화면의 빈 곳에서 조작합니다. 개체 속성은 장비를 선택해야 표시됩니다.",
+        noteTitle: "장비가 안 보이거나 화면이 움직이지 않을 때"
+      },
+      {
+        id: "settings",
+        title: "화면 표시와 조작 설정",
+        useCases: ["UC-022"],
+        summary: "뷰포트 설정에서 3D 화면의 표시와 카메라 조작 감도, 언어를 바꿉니다. 수직 동기화와 최대 FPS는 작업공간의 뷰 패널에서 조절합니다.",
+        covers: ["3D 화면의 표시 요소와 조작 감도 바꾸기","글러브 표시·바닥·그리드·언어 설정하기","뷰 패널에서 화면 렌더링 성능 설정하기"],
+        prerequisites: ["Studio 작업공간 열기","바꾸려는 화면 표시나 조작 확인","설정 전 상태와 비교할 수 있는 3D 화면"],
+        steps: [
+          ["뷰포트 설정 열기","작업공간 상단의 톱니바퀴를 눌러 뷰포트 설정(Viewport settings)을 엽니다. 창이 좁으면 항목이 한 열로 배치되므로 아래로 스크롤해 나머지 항목을 확인합니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"장면과 감도·글러브 렌더·바닥·언어를 조정하는 뷰포트 설정","caption":"제품 UI 예시 · 선택값은 예시이며 변경은 바로 반영됩니다.","wide":true,"displayWidth":900,"annotations":[{"x":3.111,"y":16.562,"width":33.333,"height":3.281,"label":"장면 표시","description":"그리드와 액터의 화면 표시를 켜거나 끕니다."},{"x":3.111,"y":36.25,"width":45.333,"height":41.562,"label":"뷰 조작 감도","description":"네 감도를 바꿉니다. 아래 초기화는 이 네 값을 기본값으로 되돌립니다."},{"x":51.556,"y":16.562,"width":45.333,"height":50.469,"label":"렌더·바닥 표시","description":"글러브 표현과 바닥 테마·밝기·그리드 강도를 조절합니다."},{"x":51.556,"y":77.188,"width":45.333,"height":4.688,"label":"언어","description":"한국어 또는 영어를 선택하면 UI 문구가 바뀝니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"작업공간 상단 → 톱니바퀴","action":"뷰포트 설정을 엽니다.","result":"장면·뷰 조작·글러브 렌더·그리드 / 바닥·언어 항목이 표시됩니다."}],
+          ["장면 표시 바꾸기","장면(Scene)에서 그리드와 액터 표시를 켜거나 끕니다. 화면의 기준선이나 대상을 확인하며 필요한 표시만 선택합니다. 이 설정은 화면의 표시를 바꾸는 것이며 장비 연결을 시작하거나 끊는 동작은 아닙니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"장면의 그리드·액터 표시 토글","caption":"제품 UI 예시 · 설정 조작 위치를 보여 주는 예시입니다. 선택값은 작업 목적에 맞게 조절합니다.","wide":true,"displayWidth":900,"annotations":[{"x":3.111,"y":16.562,"width":33.333,"height":3.281,"label":"그리드·액터","description":"기준선과 대상의 화면 표시를 켜거나 끕니다. 장비 연결은 바뀌지 않습니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"뷰포트 설정 → 장면","action":"그리드 또는 액터 표시를 켜거나 끕니다.","result":"3D 화면의 기준선이나 대상 표시가 바뀌는지 확인합니다."}],
+          ["조작 감도 맞추기","뷰 조작(View Controls)에서 키보드 이동, 마우스 이동·회전·줌 감도를 하나씩 조절합니다. 값을 바꾼 뒤 3D 화면을 움직여 차이를 확인합니다. 뷰 조작 감도 초기화는 이 네 감도를 기본값으로 되돌립니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"키보드 이동·마우스 이동·회전·줌 감도와 초기화","caption":"제품 UI 예시 · 설정 조작 위치를 보여 주는 예시입니다. 선택값은 작업 목적에 맞게 조절합니다.","wide":true,"displayWidth":900,"annotations":[{"x":3.111,"y":31.875,"width":45.333,"height":39.219,"label":"네 조작 감도","description":"값을 하나씩 조절하고 3D 화면을 움직여 차이를 확인합니다."},{"x":3.111,"y":73.438,"width":4.222,"height":4.219,"label":"뷰 조작 감도 초기화","description":"키보드 이동과 마우스 이동·회전·줌 감도 네 값을 기본값으로 되돌립니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"뷰포트 설정 → 뷰 조작","action":"네 감도를 하나씩 조정합니다. 되돌리려면 이 영역의 초기화 아이콘을 누릅니다.","result":"3D 화면을 조작해 속도 차이를 확인합니다. 초기화하면 네 감도가 기본값으로 돌아갑니다."}],
+          ["글러브와 바닥 표시 조정하기","글러브 렌더에서 Raw, 스켈레톤(Skeleton), 둘 다(Both) 중 필요한 표시를 선택합니다. 그리드 / 바닥에서 테마, 바닥 밝기와 그리드 선 강도를 바꾸고 필요하면 톤 초기화를 사용합니다. 여기의 Raw는 화면 표시 방식이며 보관함의 RAW 녹화 파일 작업과 구분됩니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"글러브 렌더와 그리드·바닥의 표시 설정","caption":"제품 UI 예시 · 설정 조작 위치를 보여 주는 예시입니다. 선택값은 작업 목적에 맞게 조절합니다.","wide":true,"displayWidth":900,"annotations":[{"x":51.556,"y":16.562,"width":28.889,"height":4.688,"label":"글러브 렌더","description":"Raw·스켈레톤·둘 다 중 화면 표현을 고릅니다. RAW 녹화 파일 작업과 별개입니다."},{"x":51.556,"y":31.875,"width":45.333,"height":28.594,"label":"그리드·바닥","description":"테마와 바닥 밝기·그리드 선 강도를 바꿉니다."},{"x":51.556,"y":62.813,"width":4.222,"height":4.219,"label":"톤 초기화","description":"바닥 밝기와 그리드 선 강도를 기본 톤으로 되돌립니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"뷰포트 설정 → 글러브 렌더·그리드 / 바닥","action":"표시 방식과 테마·밝기·선 강도를 바꾸고 필요하면 톤을 초기화합니다.","result":"글러브와 바닥의 표시가 원하는 상태인지 확인합니다."}],
+          ["언어 바꾸고 적용 확인하기","언어(Language)에서 한국어 또는 영어를 선택합니다. 설정은 변경할 때 반영되므로 별도의 적용 버튼을 누르지 않습니다. 확인이 끝나면 설정 창을 닫습니다.",{"src":"assets/current/guide-viewport-settings-ko.png","alt":"언어 선택과 뷰포트 설정 닫기","caption":"제품 UI 예시 · 설정 조작 위치를 보여 주는 예시입니다. 선택값은 작업 목적에 맞게 조절합니다.","wide":true,"displayWidth":900,"annotations":[{"x":51.556,"y":77.188,"width":45.333,"height":4.688,"label":"언어","description":"한국어 또는 영어를 선택하면 UI에 바로 반영됩니다."},{"x":95.778,"y":2.188,"width":2.778,"height":3.906,"label":"닫기","description":"확인이 끝나면 설정 창을 닫습니다. 별도의 적용 버튼은 없습니다."}],"pixelWidth":1800,"pixelHeight":1280},{"entry":"뷰포트 설정 → 언어","action":"한국어 또는 영어를 선택하고 확인 후 창을 닫습니다.","result":"선택한 언어가 현재 UI 언어로 표시되고 문구가 바뀌는지 확인합니다."}],
+          ["필요하면 성능 설정 조정하기","작업공간 오른쪽 뷰(View) 패널의 성능(Performance)에서 수직 동기화(VSync)와 최대 FPS(Max FPS)를 조절합니다. 최대 FPS를 0으로 두면 해당 제한이 꺼집니다. 뷰 패널이 보이지 않으면 <a href=\"index.html?page=interface-modes\" data-page=\"interface-modes\">패널 관리 방법</a>을 참고해 다시 표시합니다. 화면 렌더링의 FPS 설정은 녹화나 UDP 송신 주기 설정과 구분합니다.",{"src":"assets/current/guide-163-view-performance-ko.png","alt":"뷰 패널 성능 영역의 수직 동기화와 최대 FPS","caption":"수직 동기화를 끄고 최대 FPS를 120으로 둔 예시입니다.","wide":true,"displayWidth":560,"pixelWidth":1120,"pixelHeight":360,"annotations":[{"x":1.711,"y":24.59,"width":19.605,"height":22.131,"label":"수직 동기화","description":"체크박스로 켜거나 끕니다."},{"x":1.711,"y":51.639,"width":56.184,"height":21.721,"label":"최대 FPS","description":"슬라이더 또는 숫자 입력칸에서 최대 프레임 속도를 정합니다."}]},{"entry":"오른쪽 뷰 패널 → 성능","action":"VSync와 최대 FPS를 조정합니다. FPS 제한을 끄려면 0으로 설정합니다.","result":"선택한 표시 성능 설정을 확인합니다. 녹화·송신 주기는 해당 도구에서 따로 설정합니다."}]
+        ],
+        result: "선택한 표시와 언어, 조작 감도가 화면에 반영됩니다. 저장된 뷰포트 설정은 다음 실행에도 사용됩니다.",
+        note: "값을 바꿔도 원하는 결과가 아니면 한 항목씩 이전 값으로 되돌려 비교합니다. 설정 창을 닫는 것만으로 변경이 취소되지는 않습니다. 뷰 조작 감도 초기화와 톤 초기화는 해당 설정 묶음에 적용됩니다. 저장 오류 안내가 있었다면 다음 실행에서도 설정이 유지되는지 확인합니다.",
+        noteTitle: "막힐 때 확인",
+        noteLabel: "확인할 사항"
+      }
+    ]
+  },
+  {
+    id: "recording-data",
+    title: "녹화와 파일 관리",
+    description: "녹화·재생·보관함과 CSV ZIP",
+    icon: "timeline",
+    topics: [
+      {
+        id: "recording",
+        title: "녹화와 자동 저장",
+        useCases: ["UC-016"],
+        summary: "하단 타임라인에서 녹화를 시작하고 정지하면, 프레임이 있는 녹화는 TAKE 파일로 자동 저장됩니다. 저장된 항목을 보관함에서 확인하는 것까지가 녹화의 마무리입니다.",
+        covers: ["다음 녹화 분류와 저장 폴더","녹화 시작·정지·자동 저장 확인","저장 재시도와 중단된 녹화 복구","TAKE 결과와 RAW 원본 구분"],
+        prerequisites: ["타임라인 사용 권한과 유효한 손 트래킹","녹화 폴더의 쓰기 권한과 저장 공간","녹화할 동작 준비"],
+        steps: [
+          ["녹화 분류와 폴더 정하기","앱 하단에서 타임라인을 선택하고 다음 녹화 분류를 고릅니다. 이 값은 새 녹화의 분류이며, 보관함에서 구경 중인 카테고리와 별개입니다. 더 보기 → 저장 경로 설정에서 테이크 폴더를 확인합니다. 폴더를 바꾸면 경로 적용을 누른 뒤 녹화를 시작합니다.",[{"src":"assets/current/timeline-ready-detail-ko.png","alt":"녹화 준비 상태의 타임라인·분류·녹화·더 보기","caption":"제품 UI 예시입니다. 다음 녹화 분류를 고르는 위치와 저장 경로 설정으로 들어가는 더 보기 버튼입니다.","wide":true,"displayWidth":1100,"annotations":[{"x":81.9,"y":6,"width":16.8,"height":18,"label":"다음 녹화 분류","description":"이후 시작할 녹화에 적용할 분류를 고릅니다. 보관함에서 보고 있는 분류와 다릅니다."},{"x":89.1,"y":30.7,"width":9,"height":18,"label":"더 보기","description":"저장 경로 설정을 열어 TAKE 폴더를 확인합니다."}],"pixelWidth":2200,"pixelHeight":380},{"src":"assets/current/storage-paths-detail-ko.png","alt":"TAKE 폴더와 CSV 내보내기 폴더를 나누는 저장 경로 설정","caption":"제품 UI 예시입니다. 테이크 폴더를 확인하는 단계입니다. 경로는 예시이며 실제 폴더를 변경하지 않았습니다.","wide":true,"displayWidth":548,"annotations":[{"x":2.4,"y":18.9,"width":95.3,"height":16.3,"label":"테이크 폴더","description":"다음 녹화를 저장하고 보관함 목록을 읽을 위치입니다."},{"x":2.4,"y":78.2,"width":19.4,"height":15.7,"label":"경로 적용","description":"경로를 바꿨다면 이 버튼을 눌러 반영합니다."}],"pixelWidth":1096,"pixelHeight":404}],{"entry":"앱 하단 → 타임라인.","action":"다음 녹화 분류를 고르고, 더 보기 → 저장 경로 설정에서 테이크 폴더를 확인한 뒤 변경했다면 경로 적용을 누릅니다.","result":"분류 이름과 사용할 테이크 폴더가 의도한 값입니다. 보관함에서 선택한 카테고리와 혼동하지 않습니다."}],
+          ["녹화 버튼의 준비 상태 확인하기","손 메트릭이나 라이브 뷰에서 손 움직임을 먼저 확인합니다. 녹화 버튼을 눌러도 준비 단계가 자동으로 완료되는 것은 아닙니다. 비활성화되어 있으면 버튼의 설명과 장치·트래킹 상태를 확인합니다.",{"src":"assets/current/timeline-ready-detail-ko.png","alt":"녹화 준비 상태의 타임라인·분류·녹화·더 보기","caption":"제품 UI 예시입니다. 프레임이 없는 녹화 시작 전 상태와 주요 진입점을 보여줍니다. 실제 녹화를 시작하지 않았습니다.","wide":true,"displayWidth":1100,"annotations":[{"x":1.2,"y":6,"width":21.6,"height":18,"label":"타임라인·녹화 보관함","description":"녹화할 때는 타임라인을, 저장 결과를 찾을 때는 녹화 보관함을 엽니다."},{"x":81.9,"y":6,"width":16.8,"height":18,"label":"다음 녹화 분류","description":"다음에 시작할 녹화의 분류입니다. 보관함에서 보는 분류와 따로 설정합니다."},{"x":57.9,"y":30.7,"width":8.9,"height":18,"label":"녹화","description":"누르면 새 녹화를 시작합니다. 비활성화되어 있으면 버튼에 마우스를 올려 원인을 확인합니다."},{"x":89.1,"y":30.7,"width":9,"height":18,"label":"더 보기","description":"저장 경로 설정·폴더 열기·CSV 내보내기 등의 메뉴를 엽니다."}],"pixelWidth":2200,"pixelHeight":380},{"entry":"손 메트릭 또는 라이브 뷰 → 하단 타임라인.","action":"손을 움직여 표시가 갱신되는지 보고, 녹화 버튼이 활성화되어 있는지 확인합니다.","result":"트래킹 준비 상태와 녹화 버튼 활성 여부를 확인합니다. 불러오기 중이라면 완료될 때까지 기다립니다."}],
+          ["녹화 시작하기","녹화를 누른 뒤 준비한 손 동작을 수행합니다. 버튼이 녹화 정지로 바뀌고 시간과 프레임 수가 증가하는지 확인합니다. 녹화 중에는 다음 녹화 분류를 바꿀 수 없습니다.",{"src":"assets/current/timeline-recording-ko.png","alt":"녹화 중인 타임라인의 시간·프레임과 정지 버튼","caption":"제품 UI 예시입니다. 녹화 중 타임라인 예시입니다. 시간·프레임은 예시 데이터이며 실제 장갑 측정값이 아닙니다.","annotations":[{"x":19.1,"y":5.3,"width":11.4,"height":10.2,"label":"현재 시간과 전체 시간","description":"녹화 중 시간이 늘어나는지 확인합니다."},{"x":15.6,"y":20.3,"width":5,"height":12,"label":"현재 프레임","description":"녹화 중 프레임이 증가하는지 확인합니다."},{"x":66.2,"y":20.5,"width":7.1,"height":11.9,"label":"녹화 정지","description":"동작이 끝나면 눌러 녹화를 마칩니다. 프레임이 있는 TAKE의 자동 저장 결과를 확인하세요."}],"wide":true,"displayWidth":1366,"pixelWidth":1366,"pixelHeight":290},{"entry":"준비가 끝난 하단 타임라인 → 녹화.","action":"녹화를 누른 뒤 준비한 동작을 수행합니다.","result":"버튼이 녹화 정지로 바뀌고 시간·프레임이 증가합니다. 버튼이 바뀌지 않으면 표시된 오류를 확인합니다."}],
+          ["정지하고 저장 결과 확인하기","녹화 정지를 누릅니다. 프레임이 있는 TAKE는 자동 저장되므로 녹화 보관함을 열어 새 항목의 이름·길이·프레임 수를 확인합니다. 저장을 다시 시도하거나 이름·분류를 지정해 저장하려면 타임라인의 저장 아이콘을 눌러 녹화 저장창에서 입력한 뒤 저장을 누릅니다.",[{"src":"assets/current/save-recording-ko.png","alt":"녹화 이름과 분류를 지정하는 저장창 예시","caption":"제품 UI 예시입니다. 이름·분류를 지정하거나 저장을 재시도할 때 여는 저장창 예시입니다.","compact":true,"annotations":[{"x":4.8,"y":31.2,"width":90.2,"height":13.7,"label":"녹화 이름","description":"이름을 입력합니다. 저장된 녹화의 이름만 바꾸는 기능은 보관함의 이름 변경입니다."},{"x":4.8,"y":60.1,"width":90.2,"height":13.7,"label":"카테고리","description":"이 TAKE에 적용할 분류를 선택합니다."},{"x":4.8,"y":80.2,"width":30,"height":14.2,"label":"저장","description":"저장을 요청한 뒤 보관함에서 항목과 오류 상태를 확인합니다."}],"wide":true,"displayWidth":288,"pixelWidth":288,"pixelHeight":224},{"src":"assets/current/recording-details-ko.png","alt":"저장된 녹화 목록과 선택한 TAKE의 상세 정보 예시","caption":"이전 배치의 제품 화면입니다. 정지 후 저장된 항목을 확인하는 보관함 화면 예시입니다. 실제 녹화·자동 저장을 실행한 증거가 아닙니다.","annotations":[{"x":0.9,"y":17.8,"width":5.9,"height":4.8,"label":"저장된 녹화","description":"TAKE 목록에서 방금 저장한 항목을 찾습니다."},{"x":82.4,"y":29.8,"width":16.8,"height":23,"label":"저장 결과 확인","description":"대상 이름·날짜·길이·프레임을 확인합니다. 오류가 남았다면 저장 완료로 판단하지 않습니다."}],"wide":true,"displayWidth":1600,"pixelWidth":1600,"pixelHeight":600}],{"entry":"녹화 중인 타임라인 → 녹화 정지.","action":"녹화 정지를 누르고, 하단 녹화 보관함을 열어 저장된 항목을 확인합니다.","result":"새 TAKE의 이름·길이·프레임이 보입니다. 저장 실패 시 현재 TAKE를 유지하고 폴더·공간 문제를 해결해 저장을 재시도합니다."}],
+          ["이름·분류를 지정해 저장하거나 재시도하기","타임라인의 저장 아이콘은 현재 TAKE를 저장하는 동작입니다. 이미 저장된 항목의 이름만 바꾸려면 <a href=\"index.html?page=takes\" data-page=\"takes\">보관함의 이름 변경</a>을 사용합니다.",{"src":"assets/current/save-recording-ko.png","alt":"녹화 이름과 분류를 지정하는 저장창 예시","caption":"제품 UI 예시입니다. 현재 TAKE에 이름과 분류를 지정하는 저장창입니다. 보관함의 기존 항목 이름 변경과 구분합니다.","compact":true,"annotations":[{"x":4.8,"y":31.2,"width":90.2,"height":13.7,"label":"녹화 이름","description":"이름을 입력합니다. 저장된 녹화의 이름만 바꾸는 기능은 보관함의 이름 변경입니다."},{"x":4.8,"y":60.1,"width":90.2,"height":13.7,"label":"카테고리","description":"이 TAKE에 적용할 분류를 선택합니다."},{"x":4.8,"y":80.2,"width":30,"height":14.2,"label":"저장","description":"저장을 요청한 뒤 보관함에서 항목과 오류 상태를 확인합니다."}],"wide":true,"displayWidth":288,"pixelWidth":288,"pixelHeight":224},{"entry":"현재 TAKE가 남아 있는 타임라인 → 저장 아이콘.","action":"녹화 저장창에 이름을 입력하고 카테고리를 고른 뒤 저장을 누릅니다.","result":"창을 닫은 뒤 보관함에서 해당 이름과 길이를 확인합니다. 오류가 남으면 현재 데이터를 비우지 말고 폴더 접근 권한·남은 공간을 확인합니다."}],
+          ["TAKE와 RAW 확인하기","TAKE는 손 자세와 타임라인을 다시 재생하는 파일입니다. RAW는 원본 센서 패킷을 담은 별도의 세션 폴더이며, RAW 수집 기능과 현재 사용 권한이 허용될 때 함께 기록됩니다. RAW가 필요하면 녹화 보관함 → RAW 녹화에서 같은 녹화의 세션이 있는지 확인합니다. TAKE가 저장됐다는 사실만으로 RAW도 있다고 판단하지 마세요.",[{"src":"assets/current/recording-details-ko.png","alt":"저장된 녹화 목록과 선택한 TAKE의 상세 정보 예시","caption":"이전 배치의 제품 화면입니다. TAKE 보관함과 RAW 탭을 구분하는 위치입니다. 두 목록의 같은 시각·손 구성을 대조합니다.","annotations":[{"x":0.9,"y":17.8,"width":12,"height":4.8,"label":"저장된 녹화와 RAW 녹화","description":"TAKE 재생 항목과 RAW 원본 목록을 따로 확인합니다."},{"x":82.4,"y":29.8,"width":16.8,"height":23,"label":"TAKE 이름·날짜·길이","description":"저장된 TAKE의 시각과 프레임을 확인합니다."}],"wide":true,"displayWidth":1600,"pixelWidth":1600,"pixelHeight":600},{"src":"assets/current/raw-library-ko.png","alt":"RAW 녹화 목록과 선택된 원본 세션의 처리 옵션 예시","caption":"제품 UI 예시입니다. RAW 탭이 제공되는 구성에서 원본 세션의 시각·길이·장갑 좌우를 확인하는 예시입니다.","annotations":[{"x":1,"y":37.3,"width":98,"height":22,"label":"RAW 세션 목록","description":"TAKE와 대응하는 녹화 시각과 원본 세션을 선택합니다."},{"x":1,"y":60,"width":98,"height":11,"label":"선택한 원본 정보","description":"세션의 시각과 장갑 좌우를 대조합니다."}],"wide":true,"displayWidth":1366,"pixelWidth":1366,"pixelHeight":820}],{"entry":"하단 → 녹화 보관함. RAW 탭이 있는 구성은 RAW 녹화.","action":"TAKE 항목을 확인하고 원본도 필요한 작업이라면 녹화 시각과 장갑 좌우가 맞는 RAW 세션을 따로 찾습니다.","result":"재생할 TAKE와 원본 RAW가 각각 있는지 구분합니다. TAKE만 보인다면 RAW 수집 여부와 사용 가능한 도구를 확인합니다."}],
+          ["앱이 예기치 않게 종료된 경우","다시 실행한 뒤 보관함에서 복구됨(Recovered) 또는 불완전한 녹화로 표시된 항목을 찾습니다. 불러와 재생 길이와 마지막 프레임을 확인한 뒤 필요한 분류를 지정합니다. 복구는 기록된 부분을 대상으로 하므로 종료 직전 아직 남지 않은 프레임까지 보장하지 않습니다.",{"src":"assets/current/guide-take-recovered-ko.png","alt":"복구된 녹화 표시와 길이·프레임","caption":"이전 배치의 제품 화면입니다. 복구 표시가 있는 항목의 화면 예시입니다. 실제 비정상 종료나 복구 검증 결과가 아닙니다.","wide":true,"displayWidth":264,"pixelWidth":528,"pixelHeight":720,"annotations":[{"x":0,"y":24.5,"width":62,"height":10,"label":"남은 길이와 프레임","description":"복구 이후 실제로 남아 있는 데이터 길이를 확인합니다."},{"x":0,"y":36.5,"width":48,"height":5.5,"label":"복구된 녹화","description":"복구 항목임을 표시합니다. 이 표시만으로 종료 직전까지 모두 복구됐다고 판단하지 않습니다."}]},{"entry":"예기치 않은 종료 후 다시 실행 → 녹화 보관함.","action":"복구됨 또는 불완전한 녹화 항목을 불러와 마지막까지 확인합니다.","result":"실제로 남은 재생 길이와 마지막 프레임을 확인했습니다. 종료 직전 저장되지 않은 프레임까지 복구됐다고 판단하지 않습니다."}]
+        ],
+        result: "녹화 보관함에서 저장된 TAKE의 이름·길이·프레임 수를 확인하고 다시 불러와 재생할 수 있습니다.",
+        note: "녹화 버튼이 비활성화되면 버튼에 마우스를 올려 준비되지 않은 조건을 확인하고, 글러브·보정·트래킹과 진행 중인 불러오기를 점검하세요. 자동 저장에 실패하면 현재 TAKE를 유지한 채 저장 공간·폴더 접근 권한과 오류를 확인한 뒤 저장 버튼으로 재시도합니다. 원본 RAW가 필요한 작업은 별도의 RAW 목록도 확인해야 합니다. 재생 방법은 <a href=\"index.html?page=playback\" data-page=\"playback\">녹화 재생·구간 반복·마커</a>를 참고하세요.",
+        stepGroups: [{"title":"녹화 준비와 시작","start":0,"end":3},{"title":"저장 확인과 복구","start":3,"end":7}]
+      },
+      {
+        id: "playback",
+        title: "녹화 재생·구간 반복·마커",
+        useCases: ["UC-017","UC-030"],
+        summary: "보관함에서 TAKE를 불러와 재생하거나 프레임 단위로 살펴봅니다. 반복할 구간은 In/Out 손잡이로 정하고, 다시 찾을 지점에는 마커를 추가합니다.",
+        covers: ["TAKE 불러오기와 재생·일시정지","프레임 이동과 In/Out 반복","마커 추가·삭제·저장","편집 초기화와 라이브 복귀의 차이"],
+        prerequisites: ["녹화하거나 저장해 둔 TAKE","녹화·불러오기 작업 완료"],
+        steps: [
+          ["TAKE 불러와 재생하기","하단 녹화 보관함에서 대상 녹화를 더블클릭하거나, 하나를 선택하고 목록 하단의 타임라인에 불러오기를 누릅니다. 보관함 하단에 ‘녹화를 불러왔습니다.’가 표시되면 타임라인 탭을 선택합니다. 녹화는 첫 프레임에서 대기합니다. 재생하려면 삼각형 버튼을 누릅니다. 같은 버튼으로 일시정지합니다. 현재 시간과 프레임 번호가 변하는지 확인합니다.",{"src":"assets/current/timeline-loop-detail-ko.png","alt":"저장된 TAKE를 불러온 뒤 타임라인에서 재생하는 버튼","caption":"TAKE를 불러온 타임라인 예시입니다.","wide":true,"displayWidth":1100,"pixelWidth":2200,"pixelHeight":380,"annotations":[{"x":8.348,"y":31.156,"width":3.913,"height":18.593,"label":"재생·일시정지","description":"재생을 시작하고 같은 위치의 버튼으로 일시정지합니다."},{"x":36.957,"y":7.035,"width":13.652,"height":16.583,"label":"재생 시간","description":"현재 위치와 전체 길이로 불러온 TAKE의 재생 위치를 확인합니다."},{"x":24.174,"y":7.035,"width":12.783,"height":16.583,"label":"라이브로 돌아가기","description":"재생 화면에서 현재 장갑의 실시간 입력으로 돌아갑니다."}]},{"entry":"하단 → 녹화 보관함 → 저장된 녹화.","action":"대상을 더블클릭하거나 하나를 선택해 목록 하단의 타임라인에 불러오기를 누릅니다. 완료 안내를 확인한 뒤 하단 타임라인 탭을 선택하고 재생 버튼을 누릅니다.","result":"현재 프레임·시간이 변하고 불러온 손 자세가 재생됩니다. 같은 버튼을 다시 누르면 일시정지합니다."}],
+          ["프레임 이동과 마커 추가하기","일시정지한 뒤 이전·다음 프레임 버튼을 누르거나 현재 프레임 번호 칸에 숫자를 입력해 이동합니다. 타임라인에서 원하는 위치를 클릭해도 이동합니다. 기억할 프레임에서 마커 추가 버튼을 누르면 표식이 생깁니다. 삭제할 때는 해당 표식을 우클릭합니다.",{"src":"assets/current/timeline-loop-detail-ko.png","alt":"재생 이동 버튼과 반복 버튼·구간 손잡이·마커","caption":"제품 UI 예시입니다. 현재 프레임·마커·반복 범위는 예시 값입니다. 실제 장갑 기록을 재생한 결과가 아닙니다.","wide":true,"displayWidth":1100,"annotations":[{"x":1.7,"y":30.7,"width":27.3,"height":18,"label":"재생과 프레임 이동","description":"재생·일시정지, 처음·이전·다음·끝 프레임 이동과 현재 프레임 입력을 사용합니다."},{"x":29.3,"y":30.7,"width":3.2,"height":18,"label":"In/Out 반복","description":"반복을 켜고 재생하면 지정한 In/Out 구간을 반복합니다."},{"x":12.5,"y":55,"width":67.1,"height":24.5,"label":"In/Out 손잡이와 마커","description":"위쪽 손잡이를 드래그해 범위를 정합니다. 아래 삼각형은 마커이며 우클릭하면 삭제됩니다."},{"x":76.1,"y":30.7,"width":3.1,"height":18,"label":"마커 추가","description":"현재 프레임에 마커를 추가합니다. 파일에 남기려면 저장을 누릅니다."}],"pixelWidth":2200,"pixelHeight":380},{"entry":"TAKE를 불러온 하단 타임라인.","action":"일시정지한 뒤 이전·다음 프레임이나 번호 입력·타임라인 클릭으로 이동하고, 기억할 프레임에서 깃발 모양 마커 버튼을 누릅니다.","result":"현재 프레임 위치에 삼각형 마커가 보입니다. 삭제할 표식을 우클릭하면 그 마커가 없어집니다."}],
+          ["In/Out 구간 반복하기","타임라인의 In 지점을 시작 프레임으로, Out 지점을 끝 프레임으로 드래그합니다. In/Out 반복 아이콘을 켜고 재생해 지정 구간으로 되돌아오는지 확인합니다. 반복 아이콘을 다시 누르면 반복이 꺼집니다.",{"src":"assets/current/timeline-loop-detail-ko.png","alt":"재생 이동 버튼과 반복 버튼·구간 손잡이·마커","caption":"제품 UI 예시입니다. In/Out 범위와 반복 버튼을 확인하는 예시입니다. 사진의 프레임·마커 값은 예시입니다.","wide":true,"displayWidth":1100,"annotations":[{"x":12.5,"y":55,"width":67.1,"height":24.5,"label":"In/Out 손잡이","description":"위쪽 양 끝 손잡이를 드래그해 반복할 시작·끝 프레임을 정합니다."},{"x":29.3,"y":30.7,"width":3.2,"height":18,"label":"In/Out 반복","description":"원형 화살표 버튼을 켠 뒤 재생합니다. 다시 누르면 반복을 끕니다."},{"x":8.5,"y":30.7,"width":3.7,"height":18,"label":"재생·일시정지","description":"범위를 정한 뒤 재생하고 Out에서 In으로 돌아오는지 확인합니다."}],"pixelWidth":2200,"pixelHeight":380},{"entry":"두 프레임 이상인 TAKE의 타임라인 눈금 영역.","action":"In·Out 손잡이를 각각 시작·끝 위치로 드래그하고, 원형 화살표 모양 In/Out 반복을 켠 뒤 재생합니다.","result":"Out에 도달한 뒤 In으로 돌아와 반복됩니다. 반복 아이콘을 다시 누르면 반복이 꺼집니다."}],
+          ["구간·마커 저장하거나 초기화하기","변경한 구간과 마커를 파일에 남기려면 저장 아이콘을 눌러 저장합니다. 마커 옆 초기화 아이콘은 In/Out을 전체 구간으로 되돌리고 반복을 끄며 모든 마커를 지웁니다. 확인창에서 초기화 또는 취소를 선택합니다. 이 초기화는 손 녹화 프레임을 지우지 않으며, 파일에 반영하려면 다시 저장해야 합니다.",[{"src":"assets/current/timeline-edit-reset-detail-ko.png","alt":"구간·마커 초기화 확인창의 변경 범위와 초기화·취소","caption":"제품 UI 예시입니다. 마커 2개가 있는 예시 상태에서 확인창만 열었습니다. 초기화는 실행하지 않았습니다.","wide":true,"displayWidth":430,"annotations":[{"x":2.7,"y":24,"width":94,"height":41,"label":"초기화 범위","description":"In/Out·반복·마커만 초기화합니다. 녹화 프레임과 기존 저장 파일은 이 동작만으로 삭제되지 않습니다."},{"x":3.2,"y":74.5,"width":22.6,"height":18,"label":"초기화","description":"현재 타임라인의 구간과 마커를 초기화합니다."},{"x":27.3,"y":74.5,"width":22.6,"height":18,"label":"취소","description":"변경하지 않고 확인창을 닫습니다."}],"pixelWidth":860,"pixelHeight":348},{"src":"assets/current/timeline-loop-detail-ko.png","alt":"재생 이동 버튼과 반복 버튼·구간 손잡이·마커","caption":"제품 UI 예시입니다. 구간·마커를 유지할 때 사용하는 저장 버튼입니다. 초기화 확인창과 별도로 위치를 보여줍니다.","wide":true,"displayWidth":1100,"annotations":[{"x":67.5,"y":30.7,"width":8,"height":18,"label":"편집 저장","description":"현재 구간·반복·마커 설정을 파일에 남기려면 저장합니다."},{"x":79.7,"y":30.7,"width":8.8,"height":18,"label":"구간·마커 초기화","description":"다시 정하려는 경우 확인창을 엽니다. 저장 파일 자체를 삭제하지 않습니다."}],"pixelWidth":2200,"pixelHeight":380}],{"entry":"하단 타임라인 → 저장 또는 마커 옆 초기화.","action":"유지할 편집은 저장합니다. 처음부터 다시 정하려면 초기화를 누르고 확인창에서 대상 내용을 읽은 뒤 초기화를 선택합니다.","result":"초기화 후 In/Out은 전체 구간, 반복은 꺼짐, 마커는 없음이 됩니다. 손 녹화 프레임은 유지되며 기존 파일에 남기려면 저장합니다."}],
+          ["라이브 화면으로 돌아가기","검토가 끝나면 타임라인 상단의 라이브로 돌아가기를 누릅니다. 손을 움직여 현재 트래킹 화면으로 돌아왔는지 확인합니다. 더 보기 → 타임라인 초기화는 현재 TAKE를 화면에서 비우는 별도 동작이며, 확인창에서 실행해도 저장 파일은 삭제하지 않습니다.",[{"src":"assets/current/timeline-menu-ko.png","alt":"타임라인 더 보기 메뉴의 내보내기·폴더·초기화 항목","caption":"제품 UI 예시입니다. 더 보기 메뉴 예시입니다. 타임라인 초기화는 저장 파일을 삭제하지 않습니다.","compact":true,"annotations":[{"x":6,"y":5,"width":88,"height":16,"label":"CSV 내보내기","description":"현재 TAKE를 CSV ZIP으로 내보내는 확인창을 엽니다."},{"x":6,"y":57.9,"width":88,"height":16,"label":"저장 경로 설정","description":"TAKE와 CSV ZIP 폴더를 확인하거나 바꿉니다."},{"x":6,"y":77.5,"width":88,"height":16,"label":"타임라인 초기화","description":"현재 타임라인을 비우는 확인창입니다. 저장 파일 삭제와 다릅니다."}],"wide":true,"displayWidth":157,"pixelWidth":157,"pixelHeight":166},{"src":"assets/current/timeline-loop-detail-ko.png","alt":"재생 이동 버튼과 반복 버튼·구간 손잡이·마커","caption":"제품 UI 예시입니다. 라이브로 돌아가기 버튼은 타임라인 상단에 있습니다. 기존 더 보기 메뉴의 초기화와 별도 동작입니다.","wide":true,"displayWidth":1100,"annotations":[{"x":24.2,"y":7.5,"width":12.9,"height":16.5,"label":"라이브로 돌아가기","description":"불러온 TAKE 표시에서 현재 손 트래킹 표시로 돌아갑니다. 저장 파일을 삭제하지 않습니다."}],"pixelWidth":2200,"pixelHeight":380}],{"entry":"하단 타임라인 상단 → 라이브로 돌아가기.","action":"라이브로 돌아가기를 누르고 손을 움직입니다. 현재 TAKE를 화면에서 비우려는 경우에만 더 보기 → 타임라인 초기화를 선택합니다.","result":"현재 손 움직임을 다시 볼 수 있습니다. 타임라인 초기화는 저장 파일을 삭제하지 않으며, 손 입력이 없으면 라이브 움직임도 보이지 않습니다."}]
+        ],
+        result: "원하는 프레임으로 이동하고 지정한 구간을 반복 재생할 수 있습니다. 유지할 마커·구간 변경은 저장한 뒤, 라이브로 돌아가 현재 손 움직임을 다시 확인합니다.",
+        note: "재생 버튼이 비활성화되면 TAKE가 실제로 불러와졌는지, 녹화·불러오기 중인지 확인하세요. In/Out 편집과 반복은 두 프레임 이상이 필요합니다. 화면이 실시간 손을 따라오지 않으면 재생 화면인지 확인한 뒤 라이브로 돌아가기를 누릅니다.",
+        stepGroups: [{"title":"불러오기와 재생 위치","start":0,"end":2},{"title":"반복·마커 관리와 라이브 복귀","start":2,"end":5}]
+      },
+      {
+        id: "takes",
+        title: "TAKE·RAW 녹화 보관함",
+        useCases: ["UC-018","UC-029"],
+        summary: "TAKE는 저장된 녹화에서 찾아 바로 재생합니다. RAW 원본은 RAW 녹화에서 선택해 재생용 TAKE로 처리한 뒤 불러옵니다. 목록 선택만으로 현재 재생 중인 녹화가 바뀌지는 않습니다.",
+        covers: ["저장된 TAKE 검색·불러오기","이름·분류·즐겨찾기·메모 정리","화면 구성에 따른 RAW 불러오기와 프로필 선택","분류 삭제·TAKE 삭제·RAW 삭제의 차이"],
+        prerequisites: ["저장된 TAKE 또는 RAW 세션 폴더","해당 폴더의 읽기 권한과 결과를 저장할 쓰기 권한","진행 중인 녹화·불러오기 완료"],
+        steps: [
+          ["저장된 녹화 찾기","하단 녹화 보관함을 엽니다. 저장된 녹화·RAW 녹화 탭이 보이면 저장된 녹화를 선택하고, 탭이 없는 구성에서는 표시된 TAKE 목록을 사용합니다. 왼쪽 목록에서 모든 녹화·최근 녹화·즐겨찾기·미분류 또는 직접 만든 카테고리를 고릅니다. 폭이 좁으면 검색창 옆의 현재 분류 이름을 눌러 목록을 엽니다. 높이도 낮으면 목록 옵션에서 분류·정렬·새로고침·현재 목록 모두 선택을 사용할 수 있습니다. 분류를 고른 뒤 녹화 이름이나 메모로 검색합니다.",{"src":"assets/current/recording-library-footer-20261126-ko.png","alt":"녹화 목록과 선택 대상 이름, 하단의 타임라인에 불러오기 버튼","wide":true,"displayWidth":1280,"pixelWidth":2560,"pixelHeight":1220,"annotations":[{"x":1.56,"y":9.51,"width":17.5,"height":46.89,"label":"분류 목록","description":"찾아볼 녹화 분류를 선택합니다. 직접 만든 카테고리를 선택하면 오른쪽에 관리 메뉴(…)가 보입니다. 다른 카테고리에도 마우스를 올리거나 키보드 초점을 옮겨 메뉴를 열 수 있습니다."},{"x":19.69,"y":2.3,"width":58.67,"height":5.9,"label":"이름·메모 검색","description":"현재 분류 안에서 녹화 이름이나 저장한 메모를 찾습니다."},{"x":92.42,"y":2.3,"width":6.02,"height":5.9,"label":"정보·메모","description":"상세 패널을 열거나 닫습니다. 좁은 창에서는 팝업으로 엽니다."}],"caption":"목록에서 분류를 고르고 녹화 이름이나 저장한 메모로 검색합니다."},{"entry":"앱 하단 → 녹화 보관함 → 저장된 녹화(탭이 있으면 선택).","action":"분류를 선택하고 이름이나 메모의 검색어를 입력합니다.","result":"선택한 분류 안에서 검색 결과가 표시됩니다. 탭이 없는 구성은 바로 TAKE 목록을 사용합니다."}],
+          ["검색과 정렬로 범위 좁히기","녹화 이름이나 저장한 메모로 검색한 뒤, 검색창 옆에서 최신순·오래된순·이름순·녹화 길이순·이름 역순을 선택합니다. 이름순은 ‘Take 2’를 ‘Take 10’보다 먼저 표시합니다. 최근 녹화는 최신순으로 최대 여덟 건을 보여 줍니다. 전체를 정렬하려면 모든 녹화를 선택합니다.",{"src":"assets/current/guide-163-library-sort-ko.png","alt":"정렬 메뉴에 표시되는 다섯 가지 순서","caption":"Studio 1.6.3의 녹화 보관함에서 정렬 메뉴를 연 예시입니다.","wide":true,"displayWidth":178,"pixelWidth":262,"pixelHeight":398,"annotations":[{"x":4.58,"y":2.261,"width":91.985,"height":18.09,"label":"정렬 메뉴","description":"검색창 옆의 현재 정렬 순서를 누릅니다."},{"x":4.962,"y":52.513,"width":91.221,"height":12.814,"label":"이름순","description":"이름에 붙은 숫자까지 고려해 2번을 10번보다 먼저 표시합니다."},{"x":4.962,"y":79.146,"width":91.221,"height":14.322,"label":"이름 역순","description":"이름순과 반대 순서로 표시합니다."}]},{"entry":"녹화 보관함 → 저장된 녹화의 검색 칸.","action":"검색어를 입력하고 옆 정렬 메뉴를 고릅니다. 전체 목록으로 돌아가려면 검색어를 지우고 모든 녹화를 선택합니다.","result":"표시된 개수와 목록이 바뀝니다. 그래도 없으면 새로고침과 저장 경로 설정의 테이크 폴더를 확인합니다."}],
+          ["TAKE 불러오기","목록에서 녹화 하나를 선택합니다. 목록 하단에 표시된 대상 이름을 확인하고 타임라인에 불러오기를 누릅니다. 대상 행을 더블클릭해도 불러올 수 있습니다. 불러오기 결과는 보관함 하단에 표시됩니다. 성공하면 목록을 계속 살펴보거나 하단 타임라인 탭을 선택해 첫 프레임을 확인할 수 있습니다. 실패하면 안내를 확인하고 다시 시도합니다.",{"src":"assets/current/recording-library-footer-20261126-ko.png","alt":"녹화 목록과 선택 대상 이름, 하단의 타임라인에 불러오기 버튼","wide":true,"displayWidth":1280,"pixelWidth":2560,"pixelHeight":1220,"annotations":[{"x":1.56,"y":84.75,"width":12.11,"height":5.9,"label":"선택한 녹화","description":"하단에서 불러올 대상의 이름을 확인합니다."},{"x":26.72,"y":34.43,"width":7.81,"height":2.95,"label":"현재 타임라인의 녹화","description":"예시에서는 컵 집기_001이 이미 타임라인에 불러와 있습니다."},{"x":88.28,"y":84.75,"width":10.16,"height":5.9,"label":"타임라인에 불러오기","description":"선택한 녹화를 불러옵니다. 재생하거나 프레임을 살펴보려면 하단 타임라인 탭을 선택합니다."}],"caption":"컵 집기_002가 선택되어 있고, 타임라인에는 컵 집기_001이 열려 있습니다."},{"entry":"녹화 보관함 → 대상 TAKE 하나 선택.","action":"하단의 타임라인에 불러오기를 누르거나 대상 행을 더블클릭합니다.","result":"보관함에 ‘녹화를 불러왔습니다.’가 표시됩니다. 하단 타임라인 탭을 선택하면 첫 프레임과 녹화 길이를 확인할 수 있습니다."}],
+          ["저장된 TAKE 이름 변경하기","이름 변경은 선택한 저장 항목을 정리하는 기능입니다. 타임라인의 저장창과 진입점이 다릅니다. 녹화나 불러오기 중이면 먼저 해당 작업이 끝나야 합니다.",{"src":"assets/current/library-rename-detail-ko.png","alt":"저장된 TAKE의 새 이름과 이름 변경·취소 버튼","caption":"제품 UI 예시입니다. 이름 입력 상태만 보여주며 파일 이름을 실제로 바꾸지 않았습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5.0,"y":34.02,"width":89.79,"height":18.56,"label":"새 녹화 이름","description":"저장된 TAKE의 새 이름을 입력합니다."},{"x":70.0,"y":64.95,"width":25.0,"height":22.68,"label":"이름 변경","description":"입력한 이름으로 변경을 요청합니다. 닫힌 뒤 목록에서 결과를 확인합니다."},{"x":42.5,"y":64.95,"width":25.0,"height":22.68,"label":"취소","description":"이름을 바꾸지 않고 닫습니다."}],"pixelWidth":960,"pixelHeight":388},{"entry":"대상 하나 선택 → 정보·메모의 더 보기 또는 해당 항목 우클릭 → 이름 변경.","action":"새 이름을 입력하고 이름 변경을 누릅니다. 바꾸지 않으려면 취소 또는 Esc를 누릅니다.","result":"목록에서 바뀐 이름을 확인합니다. 창을 닫았어도 오류가 표시되면 변경 완료로 판단하지 않습니다."}],
+          ["분류·즐겨찾기·메모 정리하기","녹화 행의 별을 누르면 즐겨찾기가 켜져 색이 바뀝니다. 다시 누르면 해제됩니다. 정보·메모에서 카테고리를 선택합니다. 메모를 입력한 뒤에는 메모 저장을 눌러야 반영됩니다. 여러 항목의 카테고리를 옮기거나 왼쪽 카테고리로 드래그할 수도 있습니다. 카테고리를 바꿔도 실제 파일 폴더는 이동하지 않습니다.",[{"src":"assets/current/recording-library-footer-20261126-ko.png","alt":"녹화 목록과 선택 대상 이름, 하단의 타임라인에 불러오기 버튼","wide":true,"displayWidth":1280,"pixelWidth":2560,"pixelHeight":1220,"annotations":[{"x":23.2,"y":18.52,"width":2.81,"height":5.9,"label":"즐겨찾기","description":"별을 눌러 즐겨찾기를 지정하거나 해제합니다."},{"x":1.56,"y":9.51,"width":17.5,"height":46.89,"label":"분류 목록","description":"찾아볼 녹화 분류를 선택합니다. 직접 만든 카테고리를 선택하면 오른쪽에 관리 메뉴(…)가 보입니다. 다른 카테고리에도 마우스를 올리거나 키보드 초점을 옮겨 메뉴를 열 수 있습니다."},{"x":92.42,"y":2.3,"width":6.02,"height":5.9,"label":"정보·메모","description":"상세 패널을 열거나 닫습니다. 좁은 창에서는 팝업으로 엽니다."}],"caption":"목록에서 별 또는 분류를 선택합니다."},{"src":"assets/current/recording-library-memo-20261126-ko.png","alt":"선택한 녹화 이름 오른쪽의 더 보기 메뉴와 그 아래 분류 및 메모 입력·저장 위치","wide":true,"displayWidth":347,"pixelWidth":694,"pixelHeight":870,"annotations":[{"x":83.86,"y":4.6,"width":10.37,"height":8.28,"label":"녹화 작업 더 보기 (…)","description":"선택한 녹화의 이름 변경과 파일 삭제 메뉴를 엽니다."},{"x":14.7,"y":22.07,"width":79.25,"height":8.28,"label":"분류","description":"선택한 녹화의 분류를 고릅니다."},{"x":5.76,"y":40.0,"width":88.47,"height":24.83,"label":"메모 입력","description":"내용이 입력칸 폭에 맞춰 줄바꿈됩니다."},{"x":73.2,"y":66.67,"width":21.04,"height":8.28,"label":"메모 저장","description":"내용을 변경하면 활성화됩니다. 눌러 녹화에 반영합니다."}],"caption":"저장된 메모가 표시된 예시입니다. 내용을 수정하면 메모 저장이 활성화됩니다."}],{"entry":"녹화 보관함 → 대상 TAKE 선택 → 정보·메모.","action":"별 아이콘·분류 선택을 사용하고, 메모를 입력했다면 메모 저장을 누릅니다.","result":"다시 선택했을 때 분류·즐겨찾기·메모가 반영되어 있습니다. 카테고리 변경으로 실제 파일 위치가 바뀌지는 않습니다."}],
+          ["정보·메모에서 메모 작성하기","녹화 하나를 고르고 목록 위의 정보·메모를 누릅니다. 넓은 창에서는 목록과 패널 사이 경계를 끌거나, 경계에 키보드 초점을 두고 Shift와 좌우 방향키를 눌러 폭을 조절합니다. 좁은 창에서는 같은 버튼으로 팝업을 엽니다. 메모는 입력칸 폭에 맞춰 줄바꿈되고, 내용이 길어지면 입력칸이 늘어난 뒤 안에서 스크롤됩니다.",{"src":"assets/current/recording-library-memo-20261126-ko.png","alt":"선택한 녹화 이름 오른쪽의 더 보기 메뉴와 그 아래 분류 및 메모 입력·저장 위치","wide":true,"displayWidth":347,"pixelWidth":694,"pixelHeight":870,"annotations":[{"x":5.76,"y":40.0,"width":88.47,"height":24.83,"label":"메모 입력","description":"내용이 입력칸 폭에 맞춰 줄바꿈됩니다."},{"x":73.2,"y":66.67,"width":21.04,"height":8.28,"label":"메모 저장","description":"내용을 변경하면 활성화됩니다. 눌러 녹화에 반영합니다."},{"x":2.88,"y":80.46,"width":94.24,"height":8.28,"label":"녹화 세부 정보","description":"프레임 수와 카메라 등 세부 정보를 펼칩니다."}],"caption":"녹화에 저장된 메모가 입력칸 너비에 맞춰 다섯 줄로 표시됩니다."},{"entry":"녹화 보관함 → TAKE 하나 선택 → 정보·메모.","action":"메모를 작성하고 입력칸 아래의 메모 저장을 누릅니다.","result":"보관함에서 다른 항목을 둘러보고 돌아와도 작성 중인 메모를 이어 쓸 수 있습니다. 녹화에 반영하려면 메모 저장을 누릅니다."}],
+          ["RAW 세션 선택하고 처리 방식 고르기","RAW 녹화 탭이 제공되면 열어 날짜·길이·장갑 좌우를 확인하고 세션을 선택합니다. 녹화 그대로·손 형상 복원이 보이는 구성에서는 녹화 당시 설정으로 읽으려면 녹화 그대로 → 불러오기를, 손 형상을 다시 복원하려면 손 형상 복원 → 복원 후 불러오기를 사용합니다. 캘리브레이션 프로필 사용만 보이는 구성에서는 미선택 시 변환 후 불러오기 또는 불러오기를 누릅니다.",[{"src":"assets/current/raw-library-ko.png","alt":"RAW 녹화 목록과 선택된 원본 세션의 처리 옵션 예시","caption":"제품 UI 예시입니다. RAW 도구가 있는 구성의 목록 예시입니다. 세션 정보는 예시 데이터이며 실제 측정·변환 결과가 아닙니다. 처리 옵션은 배포판에 따라 다릅니다.","annotations":[{"x":8.4,"y":13,"width":6.3,"height":3.8,"label":"RAW 녹화","description":"RAW 도구가 제공되는 구성에서 원본 세션 목록을 엽니다."},{"x":1,"y":37.3,"width":98,"height":22,"label":"세션 목록","description":"녹화 시각·길이·장갑 좌우를 확인하고 한 세션을 선택합니다."},{"x":1,"y":73.3,"width":18,"height":9,"label":"처리 방식과 불러오기","description":"제공되는 처리 방식을 고른 뒤 불러옵니다. 배포판에 따라 표시가 다릅니다."},{"x":0.8,"y":89.7,"width":98.4,"height":3.8,"label":"폴더 설정","description":"다른 위치의 RAW 세션 폴더를 선택할 때 엽니다."}],"wide":true,"displayWidth":1366,"pixelWidth":1366,"pixelHeight":820},{"src":"assets/current/guide-raw-library-user-ko.png","alt":"사용자용 RAW 세션 목록과 선택 정보·변환 후 불러오기·폴더 설정","caption":"제품 UI 예시입니다. 현재 사용자용 화면에서 RAW를 고르는 예시입니다. 위 화면과 처리 방식 표시가 다른 구성에 해당하며, 세션·장갑 정보는 예시입니다.","wide":true,"displayWidth":900,"pixelWidth":1800,"pixelHeight":1320,"annotations":[{"x":1.5,"y":26.5,"width":97,"height":27.5,"label":"RAW 세션 선택","description":"시각·길이·장갑으로 대상을 고릅니다. 목록 선택만으로 타임라인에 불러오지는 않습니다."},{"x":1.5,"y":55.5,"width":97,"height":14.5,"label":"선택한 세션 정보","description":"녹화 시각과 폴더·장갑 좌우가 맞는지 확인합니다."},{"x":1.5,"y":72,"width":31,"height":10.6,"label":"처리 방식과 불러오기","description":"프로필을 적용하지 않는 경우 변환 후 불러오기를 누릅니다. 저장된 프로필을 쓰려면 위 옵션을 켭니다."},{"x":0.8,"y":84.8,"width":98.4,"height":4.7,"label":"폴더 설정","description":"다른 위치의 RAW 세션을 읽어야 할 때 폴더 설정을 엽니다."}]}],{"entry":"RAW 도구가 보이는 구성: 녹화 보관함 → RAW 녹화.","action":"날짜·길이·좌우가 맞는 세션을 고르고 화면에 제공된 녹화 그대로·손 형상 복원 또는 프로필 옵션에 따라 불러옵니다.","result":"선택한 원본의 상세와 처리 방식이 맞습니다. RAW 탭이 없다면 이 구성에서 TAKE 목록을 사용하고 RAW 도구 제공 여부를 확인합니다."}],
+          ["RAW에 저장된 프로필을 적용하는 경우","캘리브레이션 프로필 사용을 켠 화면에서는 프로필 형식과 프로필 파일을 지정합니다. Studio 프로필이면 프로필 목록 읽기를 누르고 녹화된 장갑 좌우에 맞는 프로필을 고릅니다. 양손 녹화는 적용할 장갑도 확인합니다. 프로필로 복원 후 불러오기를 눌러 진행합니다. 해당 항목이 없는 구성에서는 화면에 제공되는 처리 옵션을 사용합니다.",{"src":"assets/current/guide-raw-profile-ko.png","alt":"RAW의 Studio 프로필 파일·적용 장갑·프로필 선택과 복원 버튼","caption":"제품 UI 예시입니다. 저장된 Studio 프로필을 사용하는 화면 예시입니다. 파일 경로·장갑·프로필은 예시 값이며 실제 RAW에 보정을 적용하지 않았습니다.","wide":true,"displayWidth":720,"pixelWidth":1440,"pixelHeight":760,"annotations":[{"x":1.8,"y":29.8,"width":94,"height":10.5,"label":"프로필 사용","description":"이 옵션을 켠 뒤 아래 프로필 형식을 선택합니다."},{"x":1.8,"y":40.5,"width":94,"height":28.5,"label":"프로필 형식·파일·목록 읽기","description":"Studio 프로필을 고르고 저장된 파일을 지정한 뒤 프로필 목록 읽기를 누릅니다."},{"x":1.8,"y":70.5,"width":94,"height":18.5,"label":"적용할 장갑과 프로필","description":"녹화된 손에 맞는 장갑과 프로필을 선택합니다. 예시는 오른손입니다."},{"x":1.8,"y":90.5,"width":26,"height":8,"label":"프로필로 복원 후 불러오기","description":"설정을 확인한 뒤 누르면 처리창이 열립니다."}]},{"entry":"RAW 세션 선택 후 캘리브레이션 프로필 사용이 제공되는 화면.","action":"프로필 형식·파일을 지정합니다. Studio 프로필이면 프로필 목록 읽기를 누르고 녹화된 손과 일치하는 프로필·적용 장갑을 선택한 뒤 프로필로 복원 후 불러오기를 누릅니다.","result":"맞는 프로필과 좌우를 선택한 상태로 처리가 시작됩니다. 이 옵션이 없는 화면에는 표시된 다른 처리 방식을 사용합니다."}],
+          ["RAW 처리 결과 확인하기","진행창의 완료·취소·실패 상태를 확인합니다. 완료되면 타임라인에 불러온 TAKE의 이름·길이와 손 움직임을 점검합니다. 처리 중 취소를 눌렀다면 취소 완료까지 기다립니다. 원본 RAW는 변환 후에도 보존됩니다. 프로필 선택이 안 되면 파일 경로와 장갑 좌우를, 불러오기가 실패하면 오류와 RAW 폴더 전체가 있는지 확인합니다.",[{"src":"assets/current/guide-raw-processing-ko.png","alt":"RAW 처리 진행률과 취소 버튼","caption":"제품 UI 예시입니다. 처리 중 화면을 예시 데이터로 표시했습니다. 진행률은 설명용이며 실제 RAW 변환을 실행하지 않았습니다.","wide":true,"displayWidth":440,"pixelWidth":880,"pixelHeight":458,"annotations":[{"x":2.8,"y":49,"width":94,"height":25,"label":"처리 상태와 진행률","description":"진행 중인지 확인하고 완료될 때까지 기다립니다."},{"x":3,"y":80,"width":11.5,"height":14.5,"label":"취소","description":"중단하려면 취소를 누른 뒤 취소 처리가 끝날 때까지 기다립니다."}]},{"src":"assets/current/guide-raw-complete-ko.png","alt":"RAW 처리 완료·100퍼센트·닫기 버튼","caption":"제품 UI 예시입니다. 120프레임 합성 TAKE를 읽는 예시 처리 흐름의 완료 화면입니다. 실제 센서 RAW 변환이나 손 동작 정확도를 검증한 결과는 아닙니다.","wide":true,"displayWidth":440,"pixelWidth":880,"pixelHeight":458,"annotations":[{"x":2.8,"y":49,"width":94,"height":25,"label":"처리 완료","description":"완료 문구와 진행률을 확인합니다. 오류나 취소 상태와 구분합니다."},{"x":3,"y":80,"width":11.5,"height":14.5,"label":"닫기","description":"진행창을 닫고 불러온 TAKE의 길이·프레임·손 움직임을 타임라인에서 확인합니다."}]}],{"entry":"RAW 불러오기 또는 복원 실행 후 진행창.","action":"처리가 끝날 때까지 기다립니다. 취소하려면 취소를 누른 뒤 취소가 끝날 때까지 기다립니다.","result":"완료 후 타임라인에 TAKE가 불러와지고 길이·손 움직임을 확인할 수 있습니다. 실패하면 오류, 프로필 경로·좌우, RAW 폴더 전체를 확인합니다."}],
+          ["분류와 실제 파일 구분해 삭제하기","카테고리 삭제는 그 안의 녹화를 미분류로 남깁니다. TAKE를 선택하고 정보·메모를 엽니다. 맨 위에서 이름이나 선택 개수를 확인하고 오른쪽의 …(녹화 작업 더 보기)를 엽니다. 한 건이면 ‘파일 삭제...’, 여러 건이면 ‘선택한 녹화 파일 삭제...’를 선택합니다. 체크한 행의 우클릭 메뉴에서도 같은 확인창을 열 수 있습니다. 체크하지 않은 행을 우클릭하면 그 녹화 한 건만 선택됩니다. 확인창에서 대상 이름을 확인하세요. 여러 건이면 개수와 목록도 표시됩니다. 연결된 카메라 파일도 함께 삭제됩니다. 세 건을 체크했다면 왼쪽 ‘취소’로 돌아가거나 오른쪽 ‘녹화 3개 삭제’로 확정합니다. 결과는 보관함 하단에 표시됩니다. 실패한 녹화는 현재 목록에 보이면 체크가 유지되므로 남은 대상만 다시 시도할 수 있습니다. RAW 삭제는 원본을 휴지통으로 이동합니다. 기존 TAKE는 재생할 수 있지만 원본을 쓰는 재변환·내보내기에는 RAW를 복원해야 합니다.",[{"src":"assets/current/guide-category-delete-ko.png","alt":"카테고리 삭제의 대상·미분류 안내·확인과 취소","caption":"제품 UI 예시입니다. 카테고리 삭제 확인창만 열었습니다. 분류·파일을 실제로 삭제하지 않았습니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":404,"annotations":[{"x":5.0,"y":32.67,"width":90.0,"height":21.78,"label":"카테고리 삭제 범위","description":"선택한 분류를 없애며 녹화는 미분류에 남습니다. 원본 파일 삭제와 다릅니다."},{"x":70.0,"y":66.34,"width":25.0,"height":21.78,"label":"카테고리 삭제","description":"대상을 확인하고 분류만 없앨 때 누릅니다."},{"x":42.5,"y":66.34,"width":25.0,"height":21.78,"label":"취소","description":"분류를 바꾸지 않고 확인창을 닫습니다."}]},{"src":"assets/current/guide-take-delete-ko.png","alt":"TAKE 삭제 대상과 연결 카메라 파일 안내·파일 삭제·취소","caption":"제품 UI 예시입니다. TAKE 삭제 확인창만 열었습니다. 실제 녹화나 카메라 파일을 삭제하지 않았습니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":404,"annotations":[{"x":5.0,"y":32.67,"width":90.0,"height":21.78,"label":"TAKE와 연결 카메라 파일","description":"이 삭제는 녹화와 연결된 카메라 파일에 영향을 줍니다. 대상 이름을 먼저 확인합니다."},{"x":70.0,"y":66.34,"width":25.0,"height":21.78,"label":"파일 삭제","description":"대상과 범위를 확인한 경우에만 실행합니다."},{"x":42.5,"y":66.34,"width":25.0,"height":21.78,"label":"취소","description":"파일을 지우지 않고 확인창을 닫습니다."}]},{"src":"assets/current/guide-takes-detail-delete-ko.png","alt":"두 녹화를 선택한 상태의 정보·메모와 녹화 작업 더 보기 메뉴의 선택한 녹화 파일 삭제 항목","caption":"정보·메모에서 … 메뉴를 열었습니다. 선택한 녹화 파일 삭제...를 누르면 삭제할 녹화의 이름과 개수를 확인할 수 있습니다.","wide":true,"displayWidth":340,"annotations":[{"x":83.53,"y":12.35,"width":10.59,"height":22.22,"label":"녹화 작업 더 보기 (…)","description":"선택한 녹화의 작업 메뉴를 엽니다."},{"x":43.82,"y":44.44,"width":46.76,"height":16.05,"label":"선택한 녹화 파일 삭제...","description":"체크한 녹화의 이름과 개수를 확인하는 창을 엽니다."}],"pixelWidth":680,"pixelHeight":324},{"src":"assets/current/guide-takes-delete-ko.png","alt":"선택한 컵 집기 녹화 두 개와 영구 삭제 범위를 보여주는 확인창","caption":"두 녹화를 선택한 예시입니다. 삭제하기 전에 대상 목록과 연결된 카메라 파일 안내를 확인합니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":524,"annotations":[{"x":5.0,"y":35.11,"width":90.0,"height":19.85,"label":"삭제할 녹화 이름","description":"선택한 녹화의 이름을 확인합니다. 목록이 길면 스크롤합니다."},{"x":5.0,"y":57.25,"width":90.0,"height":8.78,"label":"연결된 카메라 파일","description":"표시된 녹화와 함께 삭제되는 범위를 확인합니다."},{"x":42.5,"y":74.05,"width":25.0,"height":16.79,"label":"취소","description":"파일을 지우지 않고 보관함으로 돌아갑니다."},{"x":70.0,"y":74.05,"width":25.0,"height":16.79,"label":"녹화 2개 삭제","description":"이름과 개수를 확인한 뒤 선택한 녹화와 연결된 카메라 파일을 삭제합니다."}]},{"src":"assets/current/guide-raw-delete-ko.png","alt":"RAW 삭제의 녹화 시각·길이·휴지통 안내와 취소","caption":"제품 UI 예시입니다. RAW 원본 삭제 확인창만 열었습니다. 원본을 실제로 휴지통에 보내지 않았습니다.","wide":true,"displayWidth":440,"pixelWidth":880,"pixelHeight":436,"annotations":[{"x":2.8,"y":20,"width":94,"height":21,"label":"삭제할 RAW 정보","description":"시각·길이·크기로 대상 원본을 확인합니다."},{"x":2.8,"y":47,"width":94,"height":26,"label":"휴지통 이동 안내","description":"기존 TAKE와 원본 RAW가 다릅니다. 원본을 다시 처리하려면 RAW를 복원해야 합니다."},{"x":15.8,"y":79.5,"width":28,"height":14.5,"label":"휴지통으로 이동","description":"대상을 확인했을 때만 RAW 원본을 휴지통으로 보냅니다."},{"x":3,"y":79.5,"width":11.5,"height":14.5,"label":"취소","description":"원본을 유지한 채 확인창을 닫습니다."}]}],{"entry":"보관함에서 삭제할 카테고리·TAKE·RAW 중 대상을 먼저 구분.","action":"카테고리·TAKE·RAW의 삭제 확인창에서 대상을 확인합니다. TAKE는 정보·메모 상단의 …(녹화 작업 더 보기)나 체크한 행의 우클릭 메뉴에서 삭제 확인창을 엽니다.","result":"카테고리 삭제는 항목을 미분류로 남깁니다. TAKE 삭제는 연결된 카메라 파일도 지우며, RAW 삭제는 원본을 휴지통으로 보냅니다."}]
+        ],
+        result: "필요한 TAKE를 찾아 재생하고, 이름·분류·메모를 정리할 수 있습니다. RAW 처리 후에는 결과 TAKE가 불러와졌는지 타임라인에서 확인합니다.",
+        note: "목록이 비어 있으면 검색어를 지우고 모든 녹화를 선택한 뒤 새로고침과 저장 폴더를 확인하세요. RAW는 폴더 설정의 녹화 폴더를 확인하거나 세션 폴더에 대상 경로를 입력해 세션 폴더 선택을 누릅니다. 다른 PC로 옮길 때 TAKE 분류·메모·즐겨찾기는 .moti-library와 함께 복사하고, RAW는 세션 폴더 전체를 보관합니다.",
+        stepGroups: [{"title":"TAKE 찾기와 불러오기","start":0,"end":3},{"title":"이름·분류·메모 정리","start":3,"end":6},{"title":"RAW에서 TAKE 불러오기","start":6,"end":9},{"title":"삭제 범위 확인","start":9,"end":10}]
+      },
+      {
+        id: "export",
+        title: "CSV ZIP 내보내기",
+        useCases: ["UC-019","UC-031"],
+        summary: "타임라인에 불러온 TAKE를 .csv.zip 파일로 내보냅니다. ZIP에는 여러 CSV와 설명·메타데이터가 들어가며, RAW 원본과 복원 출처가 있는지에 따라 센서·시간 정보의 포함 범위가 달라집니다.",
+        covers: ["내보내기 폴더 설정","대상 TAKE 확인과 CSV ZIP 실행","생성 파일·경고·데이터 제공 범위 확인","빈 값과 좌표·시간 형식 읽기"],
+        prerequisites: ["내보내기 사용 권한과 타임라인에 불러온 TAKE","내보내기 폴더의 쓰기 권한과 저장 공간","진행 중인 녹화·불러오기 완료"],
+        steps: [
+          ["내보내기 폴더 지정하기","타임라인 오른쪽의 더 보기 → 저장 경로 설정을 엽니다. 테이크 폴더는 녹화 보관 위치이고, 내보내기 폴더는 CSV ZIP 생성 위치입니다. 경로를 입력하거나 찾아보기로 고른 뒤 경로 적용을 누릅니다. 경로 초기화는 기본 저장 위치로 되돌리는 기능입니다.",{"src":"assets/current/storage-paths-detail-ko.png","alt":"TAKE 폴더와 CSV 내보내기 폴더를 나누는 저장 경로 설정","caption":"제품 UI 예시입니다. 폴더 경로는 예시이며 실제 경로 선택·변경은 실행하지 않았습니다.","wide":true,"displayWidth":548,"annotations":[{"x":2.4,"y":18.9,"width":95.3,"height":16.3,"label":"테이크 폴더","description":"TAKE 저장 위치이자 저장된 녹화 목록을 읽는 폴더입니다."},{"x":2.4,"y":54.9,"width":95.3,"height":16.3,"label":"내보내기 폴더","description":"CSV ZIP을 저장할 위치입니다. 원본 RAW 폴더와 구분합니다."},{"x":2.4,"y":78.2,"width":19.4,"height":15.7,"label":"경로 적용","description":"입력하거나 찾아보기로 고른 경로를 적용합니다."},{"x":22.6,"y":78.2,"width":19.4,"height":15.7,"label":"경로 초기화","description":"기본 timeline_takes / timeline_exports 경로로 되돌립니다."}],"pixelWidth":1096,"pixelHeight":404},{"entry":"하단 타임라인 → 더 보기 → 저장 경로 설정.","action":"테이크 폴더와 내보내기 폴더를 구분해 확인합니다. 경로를 입력하거나 찾아보기로 고른 뒤 경로 적용을 누릅니다.","result":"TAKE 저장·목록은 테이크 폴더를, CSV ZIP은 내보내기 폴더를 사용합니다. 다시 열어 적용된 경로를 확인할 수 있습니다."}],
+          ["대상 TAKE 확인하기","녹화 보관함에서 내보낼 TAKE를 선택하고 목록 하단의 타임라인에 불러오기를 누릅니다. 타임라인에 표시된 이름·길이·프레임 수를 확인합니다. RAW에서 만든 TAKE의 원본 센서 정보까지 필요하다면 연결된 RAW와 복원 출처 폴더를 함께 유지합니다. 목록에서 항목만 선택한 상태로 내보내면 현재 불러온 다른 TAKE가 대상일 수 있습니다.",{"src":"assets/current/recording-library-footer-20261126-ko.png","alt":"녹화 목록과 선택 대상 이름, 하단의 타임라인에 불러오기 버튼","wide":true,"displayWidth":1280,"pixelWidth":2560,"pixelHeight":1220,"annotations":[{"x":1.56,"y":84.75,"width":12.11,"height":5.9,"label":"선택한 녹화","description":"하단에서 불러올 대상의 이름을 확인합니다."},{"x":26.72,"y":34.43,"width":7.81,"height":2.95,"label":"현재 타임라인의 녹화","description":"예시에서는 컵 집기_001이 이미 타임라인에 불러와 있습니다."},{"x":88.28,"y":84.75,"width":10.16,"height":5.9,"label":"타임라인에 불러오기","description":"선택한 녹화를 불러옵니다. 재생하거나 프레임을 살펴보려면 하단 타임라인 탭을 선택합니다."}],"caption":"컵 집기_002가 선택되어 있고, 타임라인에는 컵 집기_001이 열려 있습니다."},{"entry":"하단 녹화 보관함 → 대상 하나 선택 → 목록 하단의 타임라인에 불러오기.","action":"내보낼 TAKE를 불러온 뒤 하단 타임라인 탭을 선택해 녹화 이름과 길이를 확인합니다.","result":"불러온 이름·길이·프레임이 대상과 일치합니다. 목록 선택만 한 상태에서 내보내지 않습니다."}],
+          ["CSV ZIP 내보내기 실행하기","더 보기 → CSV 내보내기를 선택합니다. CSV ZIP 내보내기 확인창의 TAKE 이름과 저장 폴더를 읽고 내보내기를 누릅니다. 시작하지 않으려면 취소 또는 Esc를 누릅니다. 실행 후에는 완료 상태나 오류가 나올 때까지 진행 상태를 확인합니다.",{"src":"assets/current/export-confirm-detail-ko.png","alt":"CSV ZIP 내보내기의 대상 TAKE·폴더·확인 버튼","caption":"제품 UI 예시입니다. 현재 TAKE와 경로를 확인하는 장면입니다. 실제 내보내기는 실행하지 않았습니다.","wide":true,"displayWidth":399,"annotations":[{"x":3.1,"y":43.5,"width":92,"height":23.1,"label":"대상 TAKE와 저장 폴더","description":"목록에서 구경 중인 항목이 아니라 현재 타임라인에 불러온 TAKE를 내보냅니다."},{"x":3.4,"y":75.7,"width":22.2,"height":17,"label":"내보내기","description":"CSV·타임스탬프·자세·메타데이터 ZIP 생성을 시작합니다."},{"x":27,"y":75.7,"width":18.6,"height":17,"label":"취소","description":"내보내지 않고 닫습니다. Esc로도 닫을 수 있습니다."}],"pixelWidth":798,"pixelHeight":364},{"entry":"현재 TAKE를 불러온 타임라인 → 더 보기 → CSV 내보내기.","action":"확인창의 Take와 저장 폴더를 읽고 내보내기를 누릅니다. 취소 또는 Esc는 실행 없이 닫습니다.","result":"처리 결과를 확인하고, 오류가 없으면 CSV 폴더에서 새 ZIP을 찾습니다. 이 창은 내보낼 필드를 임의로 고르는 옵션 창이 아닙니다."}],
+          ["생성한 ZIP 열기","완료 후 더 보기 → CSV 폴더 열기를 눌러 새 .csv.zip 파일을 확인합니다. ZIP을 열면 poses.csv·frames.csv·samples.csv 등과 metadata.json·schema.md를 볼 수 있습니다. 같은 메뉴의 녹화 폴더 열기는 원래 TAKE 폴더를 엽니다.",{"src":"assets/current/timeline-menu-ko.png","alt":"타임라인 더 보기 메뉴의 내보내기·폴더·초기화 항목","caption":"제품 UI 예시입니다. 더 보기 메뉴에서 CSV ZIP이 저장된 폴더를 여는 위치입니다. 생성된 ZIP의 실제 파일 내용은 이 화면에 표시되지 않습니다.","compact":true,"annotations":[{"x":6,"y":42,"width":88,"height":15.5,"label":"CSV 폴더 열기","description":"내보낸 ZIP이 있는 폴더를 엽니다. 녹화 폴더 열기는 TAKE 폴더를 여는 별도 항목입니다."}],"wide":true,"displayWidth":157,"pixelWidth":157,"pixelHeight":166},{"entry":"타임라인 → 더 보기 → CSV 폴더 열기.","action":"생성된 .csv.zip을 열어 파일 목록을 확인합니다.","result":"poses.csv·frames.csv·samples.csv·metadata.json·schema.md를 찾습니다. 녹화 폴더 열기는 원본 TAKE 쪽 폴더를 엽니다."}],
+          ["필요한 정보가 들어 있는지 확인하기","metadata.json의 availability와 warnings를 먼저 확인합니다. 일반 TAKE는 저장된 자세·프레임을 내보낼 수 있지만 원본 센서 패킷이나 정확한 원본 시각이 없을 수 있습니다. 연결된 RAW가 있으면 원본 센서·패킷 자료를 포함할 수 있고, 복원 출처가 있어야 해당 표본과 시간의 연결을 검증할 수 있습니다.",null,{"entry":"생성한 ZIP → metadata.json.","action":"availability와 warnings를 읽고 RAW·재구성 출처가 필요한 데이터인지 확인합니다.","result":"어떤 데이터가 있고 없는지 구분할 수 있습니다. 일반 TAKE에 원본 패킷이나 정밀 타임스탬프가 없을 수 있습니다."}],
+          ["CSV 값을 읽을 때 확인하기","상세한 열 정의는 함께 생성된 schema.md를 따릅니다. 빈 칸은 측정값 0이 아니라 사용할 수 없는 값입니다. 위치는 MOTI 전역 좌표의 미터, 쿼터니언 열은 x·y·z·w 순서입니다. 나노초 시각과 ID는 정수 또는 문자열로 읽어 자릿수가 반올림되지 않게 합니다.",null,{"entry":"생성한 ZIP → schema.md와 CSV 파일.","action":"열 정의·단위·좌표계·결측값 규칙을 확인한 뒤 읽습니다.","result":"MOTI 월드 미터 단위·쿼터니언 x,y,z,w 순서를 맞추고, 빈 값을 0으로 해석하지 않습니다. ns 타임스탬프와 ID는 정수 또는 문자열로 보존합니다."}]
+        ],
+        result: "지정한 폴더에서 .csv.zip을 찾아 열고, metadata.json의 제공 범위·경고와 schema.md의 열 설명을 확인했습니다.",
+        note: "CSV 내보내기가 비활성화되면 TAKE가 불러와졌는지, 녹화·불러오기 중인지와 내보내기 권한을 확인하세요. 실패하면 오류와 폴더 접근 권한·저장 공간을 확인합니다. 원본 RAW 또는 복원 세션 폴더 안을 내보내기 위치로 지정하면 거부됩니다. RAW가 없다고 모든 내보내기가 불가능한 것은 아니지만, 없는 센서·원본 시각 정보가 새로 생기지는 않습니다.",
+        stepGroups: [{"title":"대상과 경로 확인","start":0,"end":2},{"title":"내보내기와 파일 확인","start":2,"end":4},{"title":"분석에 사용할 데이터 확인","start":4,"end":6}]
+      }
+    ]
+  },
+  {
+    id: "integration",
+    title: "외부 프로그램 연동",
+    description: "트래킹·로봇 명령 송신과 데이터 형식",
+    icon: "cable",
+    topics: [
+      {
+        id: "udp-streaming",
+        title: "트래킹·RAW 데이터 송신",
+        useCases: ["UC-013"],
+        summary: "데이터 송신의 직접 연결에서 손의 위치·회전이나 RAW 센서 데이터를 외부 프로그램으로 보냅니다.",
+        covers: ["데이터 송신 패널 열기","손별 수신 주소 설정","트래킹 결과 송신","RAW 수동·녹화 연동 송신"],
+        prerequisites: ["연결된 장갑과 보내려는 데이터(트래킹 결과 또는 RAW 센서 입력)","선택한 패킷 형식을 읽을 수 있는 수신 프로그램과 수신 PC의 IP·포트"],
+        steps: [
+          ["데이터 송신 패널 열기","현재 작업 페이지에서 데이터 송신 패널을 엽니다. 목록에서 숨겼다면 패널 관리에서 추가합니다. 상단에는 장갑 연결 상태가 표시됩니다. 회색은 연결 확인 중, 초록색은 장갑 연결, 빨간색은 장갑 미연결입니다. 해당 데이터가 준비되면 스위치를 켤 수 있습니다.",{"src":"assets/current/guide-163-transmission-ko.png","alt":"장갑이 연결된 데이터 송신 패널의 직접 연결과 송신 상태","caption":"트래킹은 송신 중이고 RAW는 녹화 대기인 화면 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2044,"annotations":[{"x":38.326,"y":6.23,"width":22.907,"height":4.262,"label":"데이터 송신","description":"해당 탭을 선택해 송신 패널을 엽니다."},{"x":4.846,"y":13.279,"width":52.863,"height":3.443,"label":"장갑 연결·송신 상태","description":"장갑이 연결됐는지, 송신 중인 항목이 몇 개인지 읽습니다."}]}],
+          ["손별 수신 주소 입력하기","트래킹 결과 오른쪽의 톱니바퀴를 누릅니다. 각 손의 수신 IP와 수신 포트, Studio가 응답을 받을 로컬 에코 포트를 입력합니다. 같은 PC에서 수신하면 127.0.0.1을 사용합니다.",[{"src":"assets/current/guide-163-transmission-ko.png","alt":"장갑이 연결된 데이터 송신 패널의 직접 연결과 송신 상태","caption":"트래킹은 송신 중이고 RAW는 녹화 대기인 화면 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2044,"annotations":[{"x":81.057,"y":39.016,"width":11.013,"height":4.262,"label":"트래킹 결과 설정","description":"왼손·오른손의 수신 주소와 에코 포트를 엽니다."}]},{"src":"assets/current/guide-163-tracking-destination-ko.png","alt":"직접 연결의 트래킹 결과 송신 설정","caption":"같은 PC에서 양손 데이터를 받는 예시입니다.","wide":true,"displayWidth":420,"pixelWidth":420,"pixelHeight":444,"annotations":[{"x":3.333,"y":27.703,"width":45.476,"height":58.108,"label":"왼손 목적지","description":"왼손을 받을 IP·포트와 로컬 에코 포트를 입력합니다."},{"x":50.952,"y":27.703,"width":45.714,"height":58.108,"label":"오른손 목적지","description":"오른손 수신 설정을 별도로 입력합니다."}]}]],
+          ["설정 적용하기","기본 포트는 왼손 수신 9000·에코 9001, 오른손 수신 9002·에코 9003입니다. 적용을 눌러 저장합니다. 취소 또는 Esc로 돌아가면 이전 설정을 사용합니다.",{"src":"assets/current/guide-163-tracking-destination-ko.png","alt":"직접 연결의 트래킹 결과 송신 설정","caption":"같은 PC에서 양손 데이터를 받는 예시입니다.","wide":true,"displayWidth":420,"pixelWidth":420,"pixelHeight":444,"annotations":[{"x":3.333,"y":53.153,"width":93.333,"height":32.658,"label":"수신·에코 포트","description":"수신 프로그램에 지정한 값과 각 손의 설정을 대조합니다."},{"x":67.857,"y":88.739,"width":28.81,"height":8.784,"label":"적용","description":"변경한 설정을 저장합니다."}]}],
+          ["트래킹 결과 송신하기","수신 프로그램을 실행한 뒤 트래킹 결과 스위치를 켭니다. 행에 송신 중이 표시되면 수신 프로그램에서 손별 수신 포트에 패킷이 도착하는지 확인합니다. 스위치를 끄면 송신을 멈춥니다.",{"src":"assets/current/guide-163-transmission-ko.png","alt":"장갑이 연결된 데이터 송신 패널의 직접 연결과 송신 상태","caption":"트래킹은 송신 중이고 RAW는 녹화 대기인 화면 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2044,"annotations":[{"x":67.401,"y":39.016,"width":13.216,"height":4.098,"label":"트래킹 결과 스위치","description":"켠 뒤 수신 프로그램에서 손 자세 패킷을 확인합니다."},{"x":7.93,"y":51.803,"width":17.621,"height":2.951,"label":"송신 중","description":"Studio에서 송신을 시작한 상태입니다. 수신 여부는 수신 프로그램에서 확인합니다."}]}],
+          ["RAW 센서 데이터 송신하기","직접 연결의 RAW 센서 데이터는 MOTIUDP1 형식이며 모든 장갑이 한 목적지를 사용합니다. 기본값은 127.0.0.1:7001입니다. 녹화 중에만 송신을 체크한 뒤 스위치를 켜면 다음 RAW 녹화를 기다립니다. 체크를 해제하면 디스크 녹화와 별도로 스위치를 켜고 끌 수 있습니다. 목적지를 바꾸려면 실제 송신을 마친 뒤 톱니바퀴에서 적용하세요.",[{"src":"assets/current/guide-163-transmission-ko.png","alt":"장갑이 연결된 데이터 송신 패널의 직접 연결과 송신 상태","caption":"트래킹은 송신 중이고 RAW는 녹화 대기인 화면 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2044,"annotations":[{"x":5.286,"y":70.984,"width":89.868,"height":19.672,"label":"RAW 센서 데이터","description":"스위치와 녹화 중에만 송신을 확인합니다."}]},{"src":"assets/current/guide-163-raw-destination-ko.png","alt":"RAW 데이터의 공통 수신 주소와 녹화 연동 설정","caption":"모든 장갑의 RAW 데이터를 한 수신 주소로 보내는 설정입니다.","wide":true,"displayWidth":420,"pixelWidth":420,"pixelHeight":410,"annotations":[{"x":3.333,"y":38.049,"width":93.095,"height":35.366,"label":"모든 장갑의 수신 주소","description":"MOTIUDP1 패킷을 받을 IP와 포트를 입력합니다."},{"x":3.333,"y":75.854,"width":37.619,"height":9.512,"label":"녹화 중에만 송신","description":"RAW 녹화와 함께 전송하려면 선택합니다."},{"x":68.095,"y":87.805,"width":28.571,"height":9.024,"label":"적용","description":"선택과 주소를 저장합니다."}]}]]
+        ],
+        result: "MOTI Studio에서 송신 중 상태를 확인하고, 수신 프로그램에서 해당 손의 자세 패킷이 계속 들어오는지 확인했습니다.",
+        note: "시작이 비활성화되면 장갑 연결·트래킹 상태와 패널의 사용 권한 안내를 확인하세요. 송신 중인데 수신이 없으면 호스트·Send Port·수신 프로그램 실행·방화벽의 UDP 허용을 차례로 확인합니다. Echo Port가 다른 프로그램과 겹치면 송신 시작에 실패할 수 있습니다. 패킷 구조는 <a href=\"index.html?page=udp-reference\" data-page=\"udp-reference\">UDP 데이터 형식 (개발 참고)</a>를 참고하세요.",
+        stepGroups: [{"title":"패널과 송신 대상 준비","start":0,"end":3},{"title":"시작·수신 확인·중지","start":3,"end":5}]
+      },
+      {
+        id: "teleoperation",
+        title: "로봇 손 미리보기와 명령 UDP",
+        useCases: ["UC-028"],
+        summary: "텔레오퍼레이션에서 로봇 손 모델을 고르고 장갑을 움직여 목표 자세를 확인합니다. 데이터 송신 패널에서 직접 연결 또는 Isaac Sim으로 결과를 보냅니다.",
+        covers: ["갤러리에서 모델·버전 찾기","구매한 모델 다운로드와 적용","한 손·두 손 미리보기","직접 연결과 Isaac Sim 송신"],
+        prerequisites: ["텔레오퍼레이션이 포함된 설치판. Windows 비로그인 무료 기능판은 장갑 추적·보정·녹화를 제공합니다.","로그인판에서 모델을 구매하거나 처음 내려받을 때에는 인터넷 연결","실시간 미리보기에는 연결·보정한 장갑과 적용할 모델, 외부 송신에는 수신 프로그램과 주소"],
+        steps: [
+          ["모델 갤러리 열기","작업공간에서 텔레오퍼레이션을 엽니다. 새 세션은 「선택한 모델 없음」으로 시작합니다. 장갑 입력이 있어도 모델을 적용하기 전에는 로봇 목표가 나오지 않습니다. 텔레오퍼레이션 패널의 「갤러리 열기」를 누릅니다.",{"src":"assets/current/guide-163-teleop-model-panel-ko.png","alt":"선택한 모델이 없는 텔레오퍼레이션 패널과 갤러리 열기 버튼","caption":"1.6.3 텔레오퍼레이션 패널의 첫 화면입니다.","wide":true,"displayWidth":460,"pixelWidth":460,"pixelHeight":470,"annotations":[{"x":3.043,"y":41.277,"width":93.696,"height":6.596,"label":"갤러리 열기","description":"이 설치판에서 제공하는 모델을 찾습니다."},{"x":3.043,"y":17.447,"width":93.913,"height":22.128,"label":"선택한 모델 없음","description":"새 세션에는 로봇 손 모델이 지정되어 있지 않습니다."}]}],
+          ["모델과 버전 고르기","모델명이나 제조사로 검색해 카드를 누르고 하단에서 버전을 확인합니다. 로그인판에서 미보유 모델에 「구매하기」가 보이면 <a href=\"index.html?page=account-management\" data-page=\"account-management\">내 정보와 계정 관리</a>의 주문 확인 절차를 따릅니다. 설치판에서 지원하는 미리보기로 로봇 형상을 살펴볼 수 있습니다.",{"src":"assets/current/guide-163-teleop-gallery-buy-ko.png","alt":"리타게팅 모델 갤러리의 검색란, 선택한 모델 카드, 버전 선택과 구매하기 버튼","caption":"로그인판 갤러리의 테스트 상품 예시입니다. 실제 목록은 설치판과 게시된 상품에 따라 달라집니다.","wide":true,"displayWidth":1177,"pixelWidth":1177,"pixelHeight":721,"annotations":[{"x":25.064,"y":16.089,"width":72.133,"height":5.132,"label":"모델명 또는 제조사 검색","description":"이름으로 찾거나 보유 상태·제조사·손가락 수·자유도로 목록을 좁힙니다."},{"x":49.533,"y":27.878,"width":23.28,"height":44.66,"label":"모델 카드","description":"카드를 누르면 아래에 제품명, 사양과 선택 가능한 버전이 표시됩니다."},{"x":5.777,"y":91.54,"width":15.293,"height":6.38,"label":"버전","description":"사용할 버전을 고릅니다."},{"x":87.086,"y":83.356,"width":10.28,"height":6.241,"label":"구매하기","description":"구매할 수 있는 모델의 주문 확인 화면을 엽니다."}]}],
+          ["보유 모델 적용하기","버전을 확인하고 「이 모델 사용」을 누릅니다. 로그인판은 선택한 버전의 사용권과 저장된 파일을 확인합니다. 파일이 필요하면 다운로드한 뒤 검증하고 모델을 불러옵니다. 「다운로드」만 눌러 파일을 받았다면 사용할 때 「이 모델 사용」을 누르세요. 비로그인 전체판·테솔로판은 설치판에 포함된 모델을 선택해 사용합니다.",[{"src":"assets/current/guide-163-teleop-gallery-use-ko.png","alt":"보유 모델의 버전, 다운로드와 이 모델 사용 버튼","caption":"갤러리에서 보유한 모델을 선택했을 때의 하단입니다.","wide":true,"displayWidth":1177,"pixelWidth":1177,"pixelHeight":160,"annotations":[{"x":87.086,"y":17.5,"width":10.28,"height":28.125,"label":"이 모델 사용","description":"선택한 버전을 준비해 텔레오퍼레이션에 적용합니다."},{"x":5.777,"y":62.5,"width":15.293,"height":28.125,"label":"버전","description":"현재 사용할 모델 버전을 확인합니다."},{"x":75.871,"y":17.5,"width":10.195,"height":27.5,"label":"다운로드","description":"이 버튼이 보이면 모델 파일을 미리 받아 둘 수 있습니다."}]},{"src":"assets/current/guide-163-teleop-gallery-transfer-ko.png","alt":"갤러리 하단의 다운로드 중 표시, 받은 용량과 진행 막대","caption":"모델을 불러오는 중의 예시입니다. 표시된 용량은 예시 값입니다.","wide":true,"displayWidth":1177,"pixelWidth":1177,"pixelHeight":202,"annotations":[{"x":2.549,"y":45.05,"width":94.817,"height":18.812,"label":"다운로드 진행","description":"전체 크기를 알 수 있으면 받은 용량과 백분율이 함께 표시됩니다."}]}]],
+          ["입력 손과 목표 자세 확인하기","기본은 한 손과 손목 프레임 고정입니다. 한 손에서는 왼손·오른손 중 사용할 장갑을 고르고 손을 움직여 입력과 로봇 자세를 함께 확인합니다. 두 손에서는 양쪽 로봇 결과를 확인합니다. WAIT가 남은 손은 연결·보정과 트래킹 상태를 확인하세요. 휠은 양쪽 화면을 함께 확대·축소하고 드래그는 시작한 쪽만 회전합니다.",{"src":"assets/current/guide-163-teleop-model-panel-ko.png","alt":"한 손·두 손 모드와 손목 프레임 고정, 입력 손 선택","caption":"입력 손은 한 손 모드에서 고릅니다.","wide":true,"displayWidth":460,"pixelWidth":460,"pixelHeight":470,"annotations":[{"x":3.043,"y":56.596,"width":46.087,"height":6.383,"label":"한 손 · 두 손","description":"한 손 모드에서는 입력 손과 로봇 손을 나란히 보고, 두 손 모드에서는 양쪽 로봇 손을 봅니다."},{"x":5.652,"y":80.851,"width":33.043,"height":6.383,"label":"입력 손","description":"한 손 모드에서 추적할 장갑 쪽을 선택합니다."},{"x":3.043,"y":64.468,"width":27.609,"height":6.809,"label":"손목 프레임 고정","description":"이 체크를 해제하면 손목 회전이 화면에 반영됩니다."}]}],
+          ["리타게팅 목적지와 형식 적용하기","데이터 송신 패널에서 「직접 연결 → 리타게팅 결과」 옆 톱니바퀴를 누릅니다. 수신기가 지원하는 MQP1 또는 MQP2와 양손의 수신 IP·포트를 지정하고 「적용」을 누릅니다. ROS 2를 포함한 빌드에서는 지원 모델에 ROS 2 JointState를 선택할 수도 있습니다.",{"src":"assets/current/guide-163-teleop-retarget-settings-ko.png","alt":"직접 연결의 리타게팅 결과 송신 설정 창","caption":"MQP1을 선택한 예시입니다. 주소는 수신 프로그램에 맞춰 입력합니다.","wide":true,"displayWidth":420,"pixelWidth":420,"pixelHeight":384,"annotations":[{"x":16.905,"y":20.833,"width":79.762,"height":9.635,"label":"패킷 형식","description":"받는 프로그램이 지원하는 MQP1 또는 MQP2를 고릅니다."},{"x":3.333,"y":37.5,"width":93.333,"height":46.094,"label":"왼손·오른손 수신 주소","description":"각 손의 수신 IP와 포트를 입력합니다."},{"x":67.857,"y":86.979,"width":28.81,"height":9.896,"label":"적용","description":"입력한 설정을 저장합니다."}]}],
+          ["리타게팅 결과 송신하기","수신 프로그램을 준비하고 「직접 연결 → 리타게팅 결과」 스위치를 켭니다. Studio의 송신 상태와 수신 프로그램의 패킷 도착을 각각 확인합니다. 다른 작업 페이지에서도 송신은 이어집니다. 마치면 같은 스위치를 끕니다.",{"src":"assets/current/guide-163-teleop-retarget-switch-ko.png","alt":"직접 연결 리타게팅 결과 행의 스위치와 준비 상태","caption":"송신을 켜기 전의 준비 상태 예시입니다.","wide":true,"displayWidth":342,"pixelWidth":683,"pixelHeight":316,"annotations":[{"x":70.571,"y":10.759,"width":12.884,"height":16.456,"label":"리타게팅 결과 스위치","description":"목적지와 로봇 목표 자세를 확인한 뒤 켭니다."},{"x":3.514,"y":71.519,"width":32.211,"height":19.937,"label":"리타게팅 준비","description":"준비 상태와 송신 결과를 이 위치에서 확인합니다."},{"x":85.652,"y":7.595,"width":10.835,"height":23.734,"label":"송신 설정","description":"톱니바퀴를 눌러 패킷 형식과 수신 주소를 확인합니다."}]}],
+          ["Isaac Sim에서 받기","제공된 MOTI Teleoperation 확장은 OmniHand 왼손의 MQP2 목표를 받습니다. Studio에서 해당 모델과 왼손을 선택합니다. 데이터 송신의 Isaac Sim 카드에서 톱니바퀴를 눌러 수신 IP·포트를 맞춥니다. 확장에서 expectedRobot을 agibot_omnihand2025_left, side를 left로 설정하고 스테이지를 재생한 뒤 Isaac Sim 카드의 스위치를 켭니다. 직접 연결에서 이미 로봇 결과를 보내고 있다면 그 스위치를 먼저 끕니다.",{"src":"assets/current/guide-163-teleop-isaac-settings-ko.png","alt":"Isaac Sim 리타게팅 결과 설정의 MQP2, OmniHand 왼손, 수신 주소","caption":"Isaac Sim과 Studio를 같은 PC에서 실행하는 주소 예시입니다.","wide":true,"displayWidth":420,"pixelWidth":420,"pixelHeight":410,"annotations":[{"x":2.857,"y":19.268,"width":35.952,"height":16.585,"label":"MQP2 · OmniHand 왼손","description":"제공된 Isaac Sim 확장의 수신 형식과 입력 손입니다."},{"x":3.333,"y":38.049,"width":93.333,"height":35.61,"label":"수신 IP와 포트","description":"Isaac Sim 확장에서 듣고 있는 주소를 입력합니다."},{"x":3.571,"y":76.829,"width":37.857,"height":7.561,"label":"수신기 설정 안내","description":"펼쳐서 Isaac Sim에서 준비할 항목을 확인합니다."},{"x":68.095,"y":87.561,"width":28.81,"height":9.756,"label":"적용","description":"송신을 시작하기 전에 수신 주소를 저장합니다."}]}]
+        ],
+        result: "선택한 장갑을 움직일 때 적용한 모델의 목표 자세가 바뀝니다. 외부 송신을 켰다면 수신기에서 선택한 형식의 데이터를 확인할 수 있습니다.",
+        note: "스위치가 비활성화되면 데이터 송신 패널에서 장갑 연결 상태와 수신 주소 아래 안내를 확인합니다. 모델을 바꾸거나 다시 불러올 때에는 해당 버전의 사용권을 다시 확인합니다. 오프라인에서는 같은 계정·등록 PC에 준비한 모델 파일과 유효한 오프라인 사용권이 필요합니다. Isaac Sim의 왼손 입력 대기는 OmniHand 왼손의 유효한 목표가 필요하다는 뜻입니다.",
+        stepGroups: [{"title":"모델과 입력 손","start":0,"end":4},{"title":"로봇 결과 송신","start":4,"end":7}]
+      },
+      {
+        id: "udp-reference",
+        title: "UDP 데이터 형식 (개발 참고)",
+        useCases: [],
+        summary: "수신 프로그램을 개발할 때 확인하는 기술 자료입니다. 손 트래킹 자세, MQP1 관절 배열, MQP2 이름별 관절 명령은 서로 다른 패킷이며 동일한 디코더로 읽을 수 없습니다.",
+        covers: ["손 트래킹 자세 패킷","MQP1·MQP2 필드와 크기","좌우 손 구분·CRC·관절 매핑","수신 확인 순서와 현재 codec 위치"],
+        prerequisites: ["사용할 출력 종류와 패킷 형식 결정","UDP datagram과 바이너리 수신기를 다룰 개발 환경"],
+        steps: [
+          ["출력 종류","데이터 송신에서 사람 손의 위치·회전은 트래킹 결과(MOTI Hand Pose), 로봇 목표 관절은 리타게팅 결과(MQP1 또는 MQP2), RAW 센서 데이터는 MOTIUDP1을 선택합니다. 트래킹 결과에 표시되는 MOTI Hand Pose의 전송 형식은 MHP2입니다. 손별 수신 포트로 좌우를 구분하고, MQP1·MQP2는 패킷 내부의 side도 읽습니다.<br><br>수신한 datagram의 길이와 아래 형식의 필드 범위를 확인합니다. CRC가 있는 형식은 CRC도 검증합니다. MQP1은 선택 모델의 추론 관절 순서를 맞추고, MQP2는 robot_name과 joint_name을 수신 측 로봇과 일치시킵니다."],
+          ["손 트래킹 자세 형식 (MHP2)","Studio 1.6.3의 트래킹 결과는 MHP2 데이터그램입니다. 다음 오프셋은 패킷 시작을 기준으로 한 바이트 위치이며 숫자는 little-endian입니다.<br><br><strong>헤더 · 25바이트</strong><br>0–3 · ASCII MHP2<br>4–7 · seq_id (uint32), 이 손의 송신 순번<br>8–15 · sample_time_utc_us (int64), PC가 해당 장갑 프레임을 받은 시각<br>16–23 · send_time_utc_us (int64), PC가 패킷을 보낸 시각<br>24 · count (uint8), 포함된 자세 수 (0–64)<br><br>두 시각은 Unix epoch 기준 UTC 마이크로초입니다. Studio는 장갑 프레임의 수신 시각을 알 수 있을 때부터 전송합니다.<br><br><strong>자세 목록과 CRC</strong><br>25바이트 헤더 뒤에 PoseEntry가 count개 이어집니다. 각 항목은 32바이트입니다. 항목 내부의 0–3은 body_id (int32), 4–15는 위치 x·y·z (float32 3개), 16–31은 쿼터니언 x·y·z·w (float32 4개)입니다. 마지막 4바이트는 앞의 모든 바이트로 계산한 CRC32 (uint32)입니다. 전체 길이는 <strong>29 + 32 × count</strong>바이트입니다.<br><br><strong>body_id</strong><br>0 손 기준 body(CSV 이름 palm), 1 Thumb_CMC, 2 Index_MCP, 3 Middle_MCP, 4 Ring_MCP, 5 Pinky_MCP, 6 Thumb_MCP, 7 Index_PIP, 8 Middle_PIP, 9 Ring_PIP, 10 Pinky_PIP, 11 Thumb_IP, 12 Index_DIP, 13 Middle_DIP, 14 Ring_DIP, 15 Pinky_DIP. 16~20은 Thumb·Index·Middle·Ring·Pinky의 합성 손끝 위치입니다. 항목은 body_id로 구분합니다.<br><br><strong>손별 포트와 Echo</strong><br>기본 수신 포트는 왼손 9000, 오른손 9002입니다. MHP2의 좌우는 손별 수신 포트로 구분합니다. 왕복 시간을 확인하려면 받은 데이터그램을 송신 출발 주소와 포트로 그대로 돌려보내세요. 기본 로컬 에코 포트는 왼손 9001, 오른손 9003입니다.",null,{"entry":"데이터 송신 → 직접 연결 → 트래킹 결과에 맞춰 수신기를 설정합니다.","action":"MHP2 식별자와 count를 읽고 전체 길이와 CRC32를 확인한 뒤 자세와 시각을 읽습니다.","result":"각 손의 수신 포트와 body_id로 위치·회전을 구분하고 장갑 프레임의 PC 수신 시각을 확인할 수 있습니다."}],
+          ["MQP1","<b>\"MQP1\"(4 bytes) | sequence_id(uint32) | count(uint32) | side(float32) | qpos[N](float32)</b>. 정수·float은 little-endian이고 count=N+1입니다. side는 left=0.0, right=1.0입니다. 전체 길이는 <b>12 + 4 × count</b> bytes이며 CRC·timestamp·관절 이름은 없습니다. qpos는 선택 모델의 추론 출력 관절 순서를 따르므로 수신기에서 동일한 모델·관절 순서와 radian 단위를 사용해야 합니다.",null,{"entry":"로봇 명령 출력의 MQP1을 받는 수신기.","action":"magic·sequence_id·count·side와 이어지는 qpos를 아래 형식으로 읽습니다.","result":"count는 관절 수+1이며 모델의 관절 순서와 라디안 단위를 맞춥니다. MQP1에 이름·타임스탬프·CRC가 있다고 가정하지 않습니다."}],
+          ["MQP2","little-endian 고정 헤더 20 bytes:<br>offset 0: \"MQP2\"(4 bytes)<br>offset 4: sequence_id(uint32)<br>offset 8: timestamp_ns(uint64)<br>offset 16: side(uint8, left=0/right=1)<br>offset 17: robot_name_length(uint8)<br>offset 18: joint_count(uint16).<br><br><strong>MQP2 가변 영역</strong><br>헤더 뒤에 robot_name의 UTF-8 bytes를 넣습니다. 각 관절은 <b>name_length(uint8) | joint_name(UTF-8) | position(float32)</b>이며 이름은 널 종료하지 않습니다. position은 radian 단위의 관절 위치 목표입니다. 마지막에 CRC32(uint32)를 붙입니다. robot_name 길이 R, 관절 이름 길이 Jᵢ일 때 전체 크기는 <b>24 + R + Σ(5 + Jᵢ)</b> bytes입니다.<br><br><strong>MQP2 검증</strong><br>전체 최대 1400 bytes, robot_name 1~63 bytes, joint_count 1~64, joint_name 1~127 bytes입니다. 관절 이름 중복·NaN·무한대 위치·0/1 이외 side·CRC 앞의 여분 bytes는 거부합니다. 길이는 UTF-8 byte 기준입니다. 배열 순서에 의존하지 않고 joint_name을 수신 측 DOF 이름과 대조합니다.",null,{"entry":"로봇 명령 출력의 MQP2를 받는 수신기.","action":"아래 헤더·UTF-8 길이·관절 항목·CRC32 순서와 각 제한을 검사합니다.","result":"robot_name·joint_name·side·position을 실제 데이터대로 읽습니다. 문자 수 대신 바이트 길이로 이동하며 잘못된 패킷은 거부합니다."}],
+          ["CRC·sequence·timestamp","손 트래킹과 MQP2의 CRC32는 CRC 필드를 제외한 앞의 모든 bytes에 계산한 IEEE CRC-32이며 결과 uint32를 little-endian으로 넣습니다. MQP1에는 CRC가 없습니다. 명령 UDP의 sequence_id는 손별로 증가하며 송신 시작 때 0으로 초기화됩니다. MHP2의 두 시각은 UTC 마이크로초이고, MQP2 timestamp_ns는 Unix epoch 기준 나노초입니다.",null,{"entry":"트래킹 UDP 또는 MQP2의 패킷 검증부.","action":"마지막 CRC 필드 이전 바이트로 CRC32를 계산합니다. 좌우별 sequence와 MQP2 timestamp도 해석합니다.","result":"CRC가 일치하고 출력별 순서·시각 의미를 구분합니다. MQP1에는 이 CRC 검사를 적용하지 않습니다."}],
+          ["Isaac Sim 연결","MQP2는 MOTI의 명령 형식이며 Isaac Sim 표준 형식이나 ROS 2 메시지가 아닙니다. MOTI Teleoperation Extension 등 이를 읽는 수신기가 필요합니다. 현재 OmniHand robot_name은 agibot_omnihand2025_left/right입니다. 다른 모델도 실제 패킷의 이름과 관절 목록을 기준으로 연결합니다.",null,{"entry":"Isaac Sim의 MOTI Teleoperation Extension 수신 설정.","action":"실제 robot_name·손 구분·관절 이름을 Articulation과 대조합니다.","result":"예시 이름이 아니라 현재 패킷과 일치하는 로봇·관절로 연결됩니다. MQP2를 Isaac Sim 기본 UDP 형식으로 간주하지 않습니다."}],
+          ["수신 문제 확인","패킷이 없으면 IP·포트·실제 송신 상태를 확인합니다. 패킷이 거부되면 형식·길이·CRC·로봇 이름·좌우를 확인합니다. 자세만 다르면 MQP1 관절 순서 또는 MQP2 관절 이름 매핑과 각도 단위를 확인합니다. Isaac Sim의 기본 예제 이름이 현재 선택 모델과 일치하는지도 확인합니다.",null,{"entry":"수신되지 않거나 자세가 잘못된 외부 수신기.","action":"패킷 도착 여부부터 확인하고 도착한다면 형식·길이·CRC, 이어서 로봇명·손·관절명·단위를 확인합니다.","result":"연결 문제와 해석·매핑 문제 중 어디에서 막히는지 구분했습니다. Studio의 송신 중 표시만으로 해결됐다고 판단하지 않습니다."}],
+          ["구현 근거","손 자세와 MHP2 직렬화·검증: moti_udp/include/hand_packet.hpp, moti_udp/include/udp_packet_validation.hpp, moti_udp/src/udp_sender.cpp<br>MQP1·MQP2 송신 codec: moti_ret/src/motiret_output.cpp<br>명령 송신·sequence: moti_gui/src/gui/teleoperation/teleoperation_output_controller.cpp<br>MQP2 수신 codec: integrations/isaac_sim/exts/moti.teleoperation/moti/teleoperation/protocol.py",null,{"entry":"이 문서의 소스 경로와 현재 사용하는 Studio·확장 버전.","action":"송신기·디코더 소스를 대조해 사용하는 형식과 제한값을 확인합니다.","result":"서로 맞는 버전의 송신·수신 규칙을 사용합니다. 문서 예시와 실제 장비·시뮬레이터 검증 결과를 구분합니다."}]
+        ],
+        result: "선택한 출력에 맞게 길이·형식·좌우와 모델 정보를 검증한 뒤 손 자세 또는 로봇 관절 목표를 읽을 수 있습니다.",
+        note: "앱 조작만 필요한 경우 <a href=\"index.html?page=udp-streaming\" data-page=\"udp-streaming\">트래킹·RAW 데이터 송신</a> 또는 <a href=\"index.html?page=teleoperation\" data-page=\"teleoperation\">로봇 손 미리보기와 명령 UDP</a>를 먼저 따르세요. 이 문서는 코드에 구현된 형식을 설명하며 실제 장비·수신 프로그램과의 연결 검증을 대신하지 않습니다.",
+        stepsTitle: "데이터 형식과 수신 확인",
+        stepGroups: [{"title":"출력과 설정 위치","start":0,"end":1},{"title":"패킷 레이아웃","start":1,"end":5},{"title":"수신 연동과 문제 확인","start":5,"end":8}]
+      }
+    ]
+  },
+  {
+    id: "maintenance",
+    title: "계정과 유지관리",
+    description: "계정·업데이트·복원과 문제 해결",
+    icon: "settings",
+    topics: [
+      {
+        id: "account-management",
+        useCases: [],
+        title: "내 정보와 계정 관리",
+        summary: "작업공간 오른쪽 위 계정 메뉴에서 로그인한 계정 정보를 확인합니다. 닉네임 수정, PC 관리, 작업공간 복귀와 로그아웃의 위치도 함께 안내합니다.",
+        covers: ["계정 메뉴에서 내 정보와 PC 관리 열기","닉네임 수정과 모델 구매 확인하기","작업공간으로 돌아가거나 로그아웃하기"],
+        prerequisites: ["MOTI Studio 로그인과 작업공간 진입","닉네임 저장이나 모델 구매에 필요한 인터넷 연결","로그아웃 전에 저장할 작업과 진행 중인 녹화·송신 확인"],
+        steps: [
+          ["계정 메뉴 열기","작업공간 오른쪽 위의 닉네임과 펼침 화살표를 누릅니다. 내 정보(My information)를 선택하면 계정 정보 화면이 열립니다.",{"src":"assets/current/pc-account-menu-ko.png","alt":"작업공간 계정 메뉴의 내 정보 항목","caption":"제품 UI 예시 · 계정 이름은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":280,"annotations":[{"x":56.07143,"y":2.08333,"width":43.92857,"height":9.72222,"label":"계정 메뉴","description":" — 작업공간 오른쪽 위의 닉네임과 화살표를 누르면 이 메뉴가 열립니다."},{"x":2.85714,"y":48.6111,"width":94.2857,"height":13.8889,"label":"내 정보","description":" — 계정 정보 화면으로 이동합니다."}],"pixelWidth":560,"pixelHeight":576},{"entry":"작업공간 오른쪽 위 계정 이름과 화살표를 누릅니다.","action":"내 정보를 선택합니다.","result":"계정 정보 화면이 열립니다."}],
+          ["로그인한 계정 확인하기","내 정보에서 닉네임, 로그인 아이디, 이메일과 이메일 인증 상태를 확인합니다. 닉네임은 화면에 표시되는 이름이며 로그인 아이디와 구분됩니다. 내 장비에 등록 기능 준비 중이 표시되면 동글 등록은 아직 실행할 수 없습니다.",{"src":"assets/current/guide-account-overview-ko.png","alt":"내 정보의 계정 정보·등록 PC·내 장비와 관리 영역","caption":"제품 UI 예시 · 가상의 계정과 PC 2대로 구성한 내 정보 전체 화면입니다.","wide":true,"displayWidth":856,"annotations":[{"x":0.935,"y":0,"width":25.701,"height":4.093,"label":"Studio로 돌아가기","description":"계정 화면을 닫고 작업공간으로 돌아갑니다. 로그아웃은 아닙니다."},{"x":0.935,"y":20.018,"width":97.196,"height":21.619,"label":"계정 정보","description":"닉네임·아이디·이메일·이메일 인증 상태를 확인합니다."},{"x":0.935,"y":44.484,"width":97.196,"height":18.416,"label":"등록 PC","description":"현재 등록 수를 확인하고 PC 관리 화면으로 들어갑니다."}],"pixelWidth":1712,"pixelHeight":2248},{"entry":"계정 메뉴에서 내 정보를 엽니다.","action":"닉네임·아이디·이메일·인증 상태를 읽습니다.","result":"현재 로그인한 계정을 확인할 수 있습니다."}],
+          ["닉네임 수정하기","닉네임 수정(Edit nickname)을 누르고 새 이름을 입력한 뒤 저장(Save)을 누릅니다. 저장이 완료되면 내 정보와 계정 메뉴의 이름을 확인합니다. 바꾸지 않으려면 취소(Cancel)를 누릅니다. 서버 확인에 실패하면 안내를 읽고 현재 저장된 이름과 입력한 이름을 비교한 뒤 다시 진행합니다.",{"src":"assets/current/guide-account-nickname-ko.png","alt":"닉네임 입력과 저장·취소 버튼","caption":"제품 UI 예시 · 닉네임을 편집하는 예시. 서버 저장은 실행하지 않았습니다.","wide":true,"displayWidth":832,"annotations":[{"x":22.957,"y":7.278,"width":74.159,"height":14.557,"label":"새 닉네임","description":"화면에 표시할 새 이름을 입력합니다."},{"x":22.957,"y":23.101,"width":74.159,"height":6.329,"label":"서버 확인 안내","description":"저장 요청 뒤 서버에서 확인한 결과가 반영됩니다."},{"x":22.957,"y":30.696,"width":14.543,"height":14.557,"label":"저장","description":"입력한 닉네임의 저장을 요청합니다."},{"x":38.822,"y":30.696,"width":14.543,"height":14.557,"label":"취소","description":"저장하지 않고 편집을 닫습니다."}],"pixelWidth":1664,"pixelHeight":632},{"entry":"내 정보의 닉네임 수정을 누릅니다.","action":"새 이름을 입력하고 저장하거나 취소합니다.","result":"서버 저장 완료 뒤 이름이 반영되며, 취소하면 편집을 닫습니다."}],
+          ["등록된 PC 관리하기","내 정보의 등록 PC에서 PC 관리(Manage PCs)를 누릅니다. 이 계정에 등록된 PC와 현재 PC를 확인하고, 이름 변경 또는 등록 해제를 진행할 수 있습니다. PC 추가와 다른 PC로 사용을 옮기는 순서는 <a href=\"index.html?page=pc-management\" data-page=\"pc-management\">PC 등록과 다른 PC로 전환</a>을 참고합니다. PC 등록은 내 장비의 동글 등록과 구분됩니다.",{"src":"assets/current/pc-entry-ko.png","alt":"내 정보 화면의 등록 PC 요약과 PC 관리 버튼","caption":"제품 UI 예시 · 계정 정보와 등록 수는 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":712,"annotations":[{"x":3.37079,"y":66.9903,"width":16.8539,"height":21.3592,"label":"PC 관리","description":" — 이 계정에 등록된 PC 목록을 엽니다."}],"pixelWidth":1424,"pixelHeight":412},{"entry":"내 정보의 등록 PC 카드입니다.","action":"PC 관리를 누릅니다.","result":"등록 목록에서 현재 PC·이름 변경·등록 해제를 확인할 수 있습니다."}],
+          ["리타게팅 모델 구매하기","로그인판에서 <a href=\"index.html?page=teleoperation\" data-page=\"teleoperation\">로봇 손 미리보기와 명령 UDP</a> 안내에 따라 카드를 고르고 「구매하기」를 누릅니다. 주식회사 퀘스터가 판매하는 모델별 일회 사용권이며 구매한 버전은 같은 모델의 여러 물리 기기에서 영구 사용할 수 있습니다. 국내는 세금 포함 2,000,000원입니다. 해외 결제가 제공되는 상품은 세금 포함 USD 1,500으로 표시됩니다. 주문서에서 모델명·버전과 통화를 확인한 뒤 「결제하기」를 눌러 토스페이먼츠에서 인증합니다. 창을 닫은 뒤 「결제 중」이면 갤러리의 「상태 확인」으로 같은 주문을 조회하세요. 「구매하기」가 다시 표시되면 모델과 금액부터 확인합니다.",[{"src":"assets/current/guide-163-teleop-order-ko.png","alt":"모델명과 버전, 사용권 범위, 총액을 보여주는 원화 주문 확인 화면","caption":"Sharpa Wave 테스트 주문의 확인 화면입니다.","wide":true,"displayWidth":912,"pixelWidth":912,"pixelHeight":434,"annotations":[{"x":5.154,"y":39.862,"width":41.228,"height":30.184,"label":"모델과 버전","description":"사용할 로봇 손과 모델 버전이 맞는지 확인합니다."},{"x":5.263,"y":74.424,"width":29.386,"height":15.207,"label":"사용권 범위","description":"구매한 버전의 사용 기간과 같은 모델의 여러 기기에서 사용할 수 있는지 확인합니다."},{"x":53.289,"y":39.862,"width":20.833,"height":20.737,"label":"결제 총액","description":"통화와 세금 포함 총액을 확인합니다."},{"x":53.509,"y":64.977,"width":41.228,"height":10.599,"label":"결제하기","description":"결제수단 선택과 인증으로 이동합니다."}]},{"src":"assets/current/guide-163-teleop-gallery-payment-ko.png","alt":"결제 중 모델의 하단에 표시된 상태 확인 버튼","caption":"결제창을 닫은 뒤에도 승인 여부를 조회할 수 있습니다. 테스트 주문 예시입니다.","wide":true,"displayWidth":1177,"pixelWidth":1177,"pixelHeight":160,"annotations":[{"x":87.086,"y":17.5,"width":10.28,"height":28.125,"label":"상태 확인","description":"같은 주문의 결제 결과를 다시 확인합니다."},{"x":2.549,"y":41.875,"width":3.993,"height":13.125,"label":"결제 중","description":"서버에서 결제 결과를 기다리는 주문입니다."}]}],{"entry":"텔레오퍼레이션 패널 → 갤러리 열기 → 사용할 모델 → 구매하기","action":"주문서의 모델·버전과 세금 포함 총액을 확인한 뒤 결제합니다.","result":"실제 결제가 승인되면 갤러리에서 보유 상태를 확인하고 모델을 적용합니다. 테스트 결제는 테스트 승인으로 표시됩니다."}],
+          ["작업공간으로 돌아가기","계정 화면의 Studio로 돌아가기(Back to Studio) 또는 닫기를 누르면 작업공간으로 돌아갑니다. 계정 화면을 닫는 동작으로 로그아웃되지는 않습니다.",{"src":"assets/current/guide-account-overview-ko.png","alt":"내 정보의 계정 정보·등록 PC·내 장비와 관리 영역","caption":"제품 UI 예시 · 왼쪽 위 Studio로 돌아가기를 누르면 계정 화면을 닫습니다. 이 동작은 로그아웃이 아닙니다.","wide":true,"displayWidth":856,"annotations":[{"x":0.935,"y":0,"width":25.701,"height":4.093,"label":"Studio로 돌아가기","description":"계정 화면을 닫고 작업공간으로 돌아갑니다. 로그아웃은 아닙니다."}],"pixelWidth":1712,"pixelHeight":2248},{"entry":"계정 화면 상단으로 이동합니다.","action":"Studio로 돌아가기 또는 닫기를 누릅니다.","result":"로그인을 유지한 채 작업공간으로 돌아갑니다."}],
+          ["계정 사용을 마치고 로그아웃하기","녹화와 송신을 정리하고 필요한 파일을 저장한 뒤 계정 메뉴의 로그아웃(Sign out)을 누릅니다. 작업 정리 순서는 <a href=\"index.html?page=state-restore\" data-page=\"state-restore\">종료·재실행 안내</a>를 참고합니다. 작업 종료가 끝나 로그인 화면으로 돌아오는지 확인합니다. 로그아웃이 완료되면 이 PC의 로그인 유지 정보가 해제됩니다.",{"src":"assets/current/pc-account-menu-ko.png","alt":"작업공간 계정 메뉴의 내 정보 항목","caption":"제품 UI 예시 · 계정 메뉴의 로그아웃 위치입니다. 로그아웃을 실행한 결과 캡처는 아닙니다.","wide":true,"displayWidth":280,"annotations":[{"x":2.8,"y":82.2,"width":93.5,"height":11.8,"label":"로그아웃","description":"작업과 저장을 마친 뒤 이 계정의 사용을 종료하고 로그인 화면으로 돌아갑니다."}],"pixelWidth":560,"pixelHeight":576},{"entry":"작업을 저장하고 녹화·송신을 정리합니다.","action":"계정 메뉴의 로그아웃을 선택합니다.","result":"작업 정리 뒤 로그인 화면으로 돌아오며 이 PC의 로그인 유지 정보가 해제됩니다."}]
+        ],
+        result: "내 정보에서 로그인한 계정을 확인하고, 수정한 닉네임은 저장 완료 후 반영됩니다. 계정 화면을 닫으면 작업공간으로 돌아가며 로그아웃을 선택하면 로그인 화면으로 돌아갑니다.",
+        note: "정보를 불러오지 못했거나 저장 중이면 화면의 연결 상태와 안내를 먼저 확인합니다. 로그아웃과 회원탈퇴는 다릅니다. 내 정보 하단의 회원탈퇴는 별도 계정 삭제 절차이므로 단순히 사용을 마치려는 경우에는 로그아웃을 이용합니다.",
+        noteTitle: "막힐 때 확인",
+        noteLabel: "확인할 사항"
+      },
+      {
+        id: "pc-management",
+        useCases: [],
+        title: "PC 등록과 다른 PC로 전환",
+        searchKeywords: ["PC등록","PC관리","동시사용","PC전환"],
+        summary: "서버 연결판에서는 한 계정에 PC를 최대 3대까지 등록하고, 온라인으로 Studio를 사용하는 PC는 한 번에 1대입니다. 등록 목록을 관리하거나 기존 PC에서 다른 PC로 사용을 옮기는 방법을 안내합니다.",
+        covers: ["등록된 PC 확인·이름 변경·등록 해제","기존 PC를 유지하면서 다른 PC로 사용 전환","등록 3대 한도에서 사용하지 않을 PC 교체"],
+        prerequisites: ["사용할 PC에 MOTI Studio 설치와 같은 계정의 로그인 정보","PC 등록·목록 조회·변경과 전환에 필요한 인터넷 연결","기존 PC에서 진행 중인 녹화·송신과 저장할 작업 확인"],
+        stepsTitle: "상황에 맞는 절차를 선택하세요",
+        steps: [
+          ["계정 메뉴에서 내 정보 열기","작업공간 오른쪽 위의 닉네임과 펼침 화살표를 누르고 내 정보(My information)를 선택합니다. 계정 정보를 확인하는 화면으로 이동합니다.",{"src":"assets/current/pc-account-menu-ko.png","alt":"작업공간 계정 메뉴의 내 정보 항목","caption":"제품 UI 예시 · 계정 이름은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":280,"annotations":[{"x":56.07143,"y":2.08333,"width":43.92857,"height":9.72222,"label":"계정 메뉴","description":" — 작업공간 오른쪽 위의 닉네임과 화살표를 누르면 이 메뉴가 열립니다."},{"x":2.85714,"y":48.6111,"width":94.2857,"height":13.8889,"label":"내 정보","description":" — 계정 정보 화면으로 이동합니다."}],"pixelWidth":560,"pixelHeight":576},{"entry":"작업공간 오른쪽 위 → 닉네임과 화살표","action":"계정 메뉴의 내 정보를 누릅니다.","result":"현재 계정의 내 정보 화면이 열립니다."}],
+          ["내 정보에서 PC 관리 열기","등록 PC 구역에서 PC 관리(Manage PCs)를 누릅니다. 이 계정에 등록된 PC 목록으로 이동합니다. 내 장비의 동글 등록과는 다른 기능입니다.",{"src":"assets/current/pc-entry-ko.png","alt":"내 정보 화면의 등록 PC 요약과 PC 관리 버튼","caption":"제품 UI 예시 · 계정 정보와 등록 수는 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":712,"annotations":[{"x":3.37079,"y":66.9903,"width":16.8539,"height":21.3592,"label":"PC 관리","description":" — 이 계정에 등록된 PC 목록을 엽니다."}],"pixelWidth":1424,"pixelHeight":412},{"entry":"내 정보 → 등록 PC","action":"PC 관리를 누릅니다.","result":"등록된 PC 목록과 등록 수가 표시됩니다."}],
+          ["현재 PC와 사용 상태 확인하기","목록에서 등록 수와 한도, PC 이름, 사용 상태, 운영체제와 마지막 확인 시각을 확인합니다. 이 PC는 지금 조작하는 PC를 뜻하며 사용 중 상태와는 별개입니다. 마지막 확인 시각만으로 해당 PC의 전원이나 인터넷 연결 상태를 판단하지 않습니다.",{"src":"assets/current/pc-management-ko.png","alt":"등록 수와 현재 PC 표식, 이름 변경과 등록 해제 버튼을 보여 주는 PC 관리 화면","caption":"제품 UI 예시 · PC 이름·상태·확인 시각은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":792,"annotations":[{"x":3.0303,"y":24.5997,"width":32.8283,"height":3.78457,"label":"등록 수와 한도","description":" — 현재 등록 수와 최대 3대 한도를 확인하는 정보입니다."},{"x":18.7299,"y":33.0422,"width":5.55556,"height":3.20233,"label":"이 PC","description":" — 지금 조작하는 PC를 가리킵니다. 사용 중 상태와는 별개입니다."},{"x":6.06061,"y":46.4338,"width":15.1515,"height":6.40466,"label":"이름 변경","description":" — 해당 PC의 표시 이름을 편집합니다."},{"x":22.7273,"y":46.4338,"width":15.1515,"height":6.40466,"label":"등록 해제","description":" — 대상과 영향을 확인하는 창을 엽니다. 다음 확인창에서 확정합니다."}],"pixelWidth":1584,"pixelHeight":1374},{"entry":"PC 관리 → 등록 PC 목록","action":"이 PC 표식, 사용 상태와 마지막 확인 시각을 구분해 읽습니다.","result":"현재 PC와 관리할 대상을 이름·상태로 구분할 수 있습니다."}],
+          ["PC 추가 방법 펼쳐 보기","목록 아래의 PC 추가 방법을 누르면 안내가 펼쳐집니다. 사용할 PC에서 같은 계정으로 로그인하면 빈 자리에 자동 등록되며, 이 화면에서 다른 컴퓨터를 직접 추가하지는 않습니다. 등록 3대가 찼다면 아래의 PC 교체 절차를 확인합니다.",{"src":"assets/current/pc-add-help-ko.png","alt":"PC 관리 목록 아래에서 PC 추가 방법 안내를 펼친 화면","caption":"제품 UI 예시 · PC 이름·상태는 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":736,"annotations":[{"x":0,"y":0,"width":100,"height":26.1905,"label":"PC 추가 방법","description":" — 추가 안내를 펼치거나 접습니다. 실제 등록은 사용할 PC에서 같은 계정으로 로그인해 진행합니다."}],"pixelWidth":1472,"pixelHeight":336},{"entry":"PC 관리 → 목록 아래 PC 추가 방법","action":"안내를 펼치고 새 PC에서 같은 계정으로 로그인합니다.","result":"등록 여유가 있으면 새 PC가 등록됩니다. 한도가 차면 교체 안내가 나타납니다."}],
+          ["구분하기 쉬운 PC 이름 저장하기","대상의 이름 변경을 누르면 입력란과 저장·취소가 나타납니다. 새 이름을 입력하고 저장하면 목록의 표시 이름이 바뀝니다. 취소하면 변경하지 않습니다. 운영체제의 컴퓨터 이름은 바뀌지 않으며, 저장 충돌 안내가 나오면 현재 저장된 이름과 입력을 비교한 뒤 다시 저장합니다.",{"src":"assets/current/pc-rename-ko.png","alt":"PC 이름 입력란과 저장 및 취소 버튼이 열린 화면","caption":"제품 UI 예시 · PC 이름은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":736,"annotations":[{"x":3.26087,"y":49.2857,"width":93.4783,"height":15.7143,"label":"PC 이름","description":" — 목록에서 구분하기 쉬운 이름을 입력합니다. 운영체제의 컴퓨터 이름은 바뀌지 않습니다."},{"x":3.26087,"y":75.7143,"width":16.3043,"height":15.7143,"label":"저장","description":" — 입력한 표시 이름을 저장합니다. 완료 후 목록에서 결과를 확인합니다."},{"x":21.1957,"y":75.7143,"width":16.3043,"height":15.7143,"label":"취소","description":" — 입력한 변경을 적용하지 않고 편집을 닫습니다."}],"pixelWidth":1472,"pixelHeight":560},{"entry":"PC 관리 → 대상 PC → 이름 변경","action":"이름을 입력하고 저장을 누릅니다. 변경하지 않으려면 취소합니다.","result":"저장이 끝난 뒤 목록의 표시 이름을 확인합니다."}],
+          ["다른 PC의 등록 해제하기","사용하지 않을 PC의 등록 해제를 누릅니다. 확인창에서 대상 이름과 영향을 확인하고 등록 해제를 눌러 확정하거나 취소로 돌아갑니다. 대상 PC가 사용 중이면 안전 종료를 요청하며 완료될 때까지 목록에 해제 중으로 남을 수 있습니다. 녹화와 작업 파일은 삭제하지 않습니다.",{"src":"assets/current/pc-remove-other-ko.png","alt":"다른 PC의 등록 해제를 확인하는 대화상자","caption":"제품 UI 예시 · 대상 PC 이름과 상태는 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":560,"annotations":[{"x":1.42857,"y":16.0221,"width":97.1429,"height":11.6022,"label":"해제 대상","description":" — 등록을 해제하려는 PC의 이름과 상태가 맞는지 확인합니다."},{"x":77.1429,"y":85.6354,"width":21.4286,"height":12.1547,"label":"등록 해제","description":" — 해제를 확정합니다. 대상이 사용 중이면 안전 종료를 요청하며 완료까지 시간이 걸릴 수 있습니다."},{"x":53.5714,"y":85.6354,"width":21.4286,"height":12.1547,"label":"취소","description":" — 해제를 요청하지 않고 목록으로 돌아갑니다."}],"pixelWidth":1120,"pixelHeight":724},{"entry":"PC 관리 → 다른 PC → 등록 해제","action":"확인창의 대상 이름을 읽고 등록 해제로 확정합니다.","result":"해제 중이면 완료를 기다린 뒤 새로고침합니다. 완료 후 목록에서 대상이 사라집니다."}],
+          ["현재 PC의 등록 해제하기","이 PC 표식이 있는 대상에서 등록 해제를 누릅니다. 확인창에서 확정하면 지금 진행 중인 작업을 안전하게 정리한 뒤 로그인 화면으로 돌아갑니다. 이 PC에서 계속 작업하려면 취소를 누릅니다. 녹화와 작업 파일은 삭제하지 않습니다.",{"src":"assets/current/pc-remove-current-ko.png","alt":"현재 PC의 작업 종료와 로그인 복귀를 안내하는 등록 해제 확인창","caption":"제품 UI 예시 · 대상 PC 이름은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":560,"annotations":[{"x":1.42857,"y":15.1042,"width":97.1429,"height":10.9375,"label":"이 PC 확인","description":" — 지금 작업 중인 PC가 대상인지 확인합니다."},{"x":77.1429,"y":86.4583,"width":21.4286,"height":11.4583,"label":"등록 해제","description":" — 현재 PC의 작업을 정리한 뒤 로그인 화면으로 돌아갑니다."},{"x":53.5714,"y":86.4583,"width":21.4286,"height":11.4583,"label":"취소","description":" — 등록을 유지하고 현재 PC에서 작업을 계속합니다."}],"pixelWidth":1120,"pixelHeight":768},{"entry":"PC 관리 → 이 PC → 등록 해제","action":"현재 PC가 대상인지 확인하고 해제를 확정합니다.","result":"현재 작업을 정리한 뒤 로그인 화면으로 돌아갑니다."}],
+          ["변경 결과 확인하기","해제 중은 요청을 받은 상태이며 완료와 다릅니다. 새로고침 또는 대상의 상태 확인으로 최신 결과를 확인합니다. 결과를 확인하지 못했다면 같은 변경을 반복하기 전에 목록을 다시 확인하세요. 이름 변경은 저장된 이름으로, 등록 해제는 완료 안내와 최신 목록에서 대상이 사라진 것으로 확인합니다.",{"src":"assets/current/pc-management-ko.png","alt":"등록 수와 현재 PC 표식, 이름 변경과 등록 해제 버튼을 보여 주는 PC 관리 화면","caption":"제품 UI 예시 · 변경 결과를 확인할 위치입니다. 표시된 2대 목록은 설명용이며 실제 이름 저장·등록 해제의 완료 결과가 아닙니다.","wide":true,"displayWidth":792,"annotations":[{"x":80.8,"y":20.0,"width":15.15,"height":6.4,"label":"새로고침","description":"변경 요청이 끝난 뒤 서버에서 최신 PC 목록을 다시 가져옵니다."},{"x":3.03,"y":25.4,"width":35,"height":3.1,"label":"등록 수","description":"등록 해제 후 대상이 목록에서 사라지고 수가 줄었는지 확인합니다."},{"x":10.35,"y":32.9,"width":8.1,"height":3.7,"label":"목록의 PC 이름","description":"이름 변경을 했다면 저장한 이름이 이 위치에 반영되는지 확인합니다."}],"pixelWidth":1584,"pixelHeight":1374},{"entry":"PC 관리 → 새로고침 또는 대상의 상태 확인","action":"최신 목록과 완료·실패 안내를 확인합니다.","result":"이름 변경은 저장된 이름으로, 해제는 완료 안내와 대상 제거로 확인합니다."}],
+          ["사용을 옮길 PC에서 로그인하기","기존 PC를 A, 이제 사용할 PC를 B라고 하겠습니다. B에서 같은 계정으로 로그인합니다. B가 이미 등록되어 있거나 등록 자리가 남아 있다면 실행 준비가 이어집니다. A에서 Studio를 사용 중이면 B에 다른 PC에서 사용 중입니다 안내가 나타납니다. B에 로그인한 것만으로 A의 작업이 종료되지는 않습니다.",{"src":"assets/current/pc-session-conflict-ko.png","alt":"다른 PC의 사용 정보를 보여 주고 다른 PC를 로그아웃하고 계속할지 선택하는 화면","caption":"제품 UI 예시 · PC 이름·상태·확인 시각은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":33.0661,"width":90,"height":16.4329,"label":"현재 사용 중인 PC","description":" — 어느 PC에서 Studio를 사용하고 있는지 확인합니다."},{"x":5,"y":74.3487,"width":90,"height":8.81764,"label":"다른 PC를 로그아웃하고 계속","description":" — 기존 PC의 작업 종료를 요청합니다. 종료가 완료되면 새 PC에서 시작하며 기존 PC 등록은 유지합니다."},{"x":5,"y":87.976,"width":90,"height":8.81764,"label":"로그인으로 돌아가기","description":" — 전환을 요청하지 않고 돌아갑니다. 기존 PC에서 계속 사용할 수 있습니다."}],"pixelWidth":960,"pixelHeight":998},{"entry":"새로 사용할 PC → MOTI Studio 로그인","action":"기존 PC와 같은 계정으로 로그인하고 실행 준비 안내를 확인합니다.","result":"다른 PC에서 사용 중이면 전환 여부를 선택하는 화면이 나타납니다."}],
+          ["다른 PC를 로그아웃하고 계속 선택하기","A의 진행 작업을 종료해도 되는지 확인하고 필요한 파일을 저장해 둡니다. B에서 다른 PC를 로그아웃하고 계속을 누르면 A의 작업 종료를 요청합니다. A에서 계속 작업하려면 B의 로그인으로 돌아가기를 선택합니다. 이 전환은 A의 PC 등록을 해제하는 동작이 아닙니다.",{"src":"assets/current/pc-session-conflict-ko.png","alt":"다른 PC의 사용 정보를 보여 주고 다른 PC를 로그아웃하고 계속할지 선택하는 화면","caption":"제품 UI 예시 · 전환을 요청하는 버튼입니다. 누른 뒤에는 다음 단계의 작업 정리 대기로 이동하며, 버튼 선택만으로 전환 완료가 되지는 않습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":74.3487,"width":90,"height":8.81764,"label":"다른 PC를 로그아웃하고 계속","description":" — 기존 PC의 작업 종료를 요청합니다. 종료가 완료되면 새 PC에서 시작하며 기존 PC 등록은 유지합니다."},{"x":5,"y":87.976,"width":90,"height":8.81764,"label":"로그인으로 돌아가기","description":" — 전환을 요청하지 않고 돌아갑니다. 기존 PC에서 계속 사용할 수 있습니다."}],"pixelWidth":960,"pixelHeight":998},{"entry":"새 PC → 다른 PC에서 사용 중입니다","action":"기존 PC의 작업을 종료해도 된다면 다른 PC를 로그아웃하고 계속을 누릅니다.","result":"종료 요청 후 대기 화면으로 넘어갑니다. 기존 PC의 등록은 유지됩니다."}],
+          ["기존 PC의 종료를 기다리고 새 PC에서 시작하기","B에서 전환 대기 안내를 확인하고 작업공간이 열릴 때까지 기다립니다. 기존 PC의 작업 정리와 연결 상태에 따라 시간이 걸릴 수 있습니다. 닫고 돌아가기를 눌러도 이미 요청한 기존 PC의 작업 정리는 계속될 수 있습니다. B의 작업공간이 열린 뒤 사용할 장비와 작업 상태를 확인하고 시작합니다. 전환을 완료할 수 없다는 안내가 나오면 기존 PC의 작업 종료·로그아웃과 인터넷 연결을 확인한 뒤 다시 로그인합니다.",{"src":"assets/current/pc-session-wait-ko.png","alt":"기존 PC의 작업 종료를 기다리는 PC 전환 대기 화면","caption":"제품 UI 예시 · PC 전환 대기 상태입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":7.36196,"width":90,"height":23.3129,"label":"작업 정리 중","description":" — 기존 PC의 작업 종료를 기다리는 상태입니다. 새 PC의 작업공간이 열려야 전환이 완료됩니다."},{"x":5,"y":81.5951,"width":90,"height":13.4969,"label":"닫고 돌아가기","description":" — 대기 화면을 닫습니다. 이미 요청한 기존 PC의 작업 정리는 계속될 수 있습니다."}],"pixelWidth":960,"pixelHeight":652},{"entry":"새 PC → 다른 PC의 작업 정리 대기","action":"작업공간이 열릴 때까지 기다립니다. 닫아도 이미 요청한 정리는 계속될 수 있습니다.","result":"새 PC의 작업공간이 열린 뒤 장비·작업 상태를 확인합니다."}],
+          ["등록 3대가 찼다면 교체 대상에서 먼저 로그아웃하기","새 PC를 등록할 자리가 없다면 더 이상 등록을 유지하지 않을 PC를 정합니다. 그 PC에서 녹화·송신을 마치고 필요한 파일을 저장한 뒤 계정 메뉴의 로그아웃을 완료합니다. 현재는 사용 중인 PC를 바로 교체하면 새 PC로의 전환이 완료되지 않을 수 있으므로, 교체 대상의 로그아웃을 먼저 확인하세요.",{"src":"assets/current/pc-account-menu-ko.png","alt":"작업공간 계정 메뉴의 내 정보 항목","caption":"제품 UI 예시 · 교체 대상 PC에서 먼저 로그아웃합니다. 단순 로그아웃은 PC 등록 자리를 삭제하는 동작이 아닙니다.","wide":true,"displayWidth":280,"annotations":[{"x":2.86,"y":81.6,"width":94.28,"height":14.6,"label":"로그아웃","description":"교체할 기존 PC에서 작업을 저장하고 녹화·송신을 끝낸 뒤 선택합니다."}],"pixelWidth":560,"pixelHeight":576},{"entry":"교체 대상 PC → 계정 메뉴 → 로그아웃","action":"녹화·송신을 마치고 필요한 파일을 저장한 뒤 로그아웃합니다.","result":"교체 대상 PC가 로그인 화면으로 돌아온 것을 확인합니다."}],
+          ["새 PC에서 교체할 PC 선택하기","새 PC로 로그인한 뒤 교체할 PC를 선택하세요 목록에서 앞서 로그아웃한 PC를 선택하고 선택한 PC 교체를 누릅니다. 선택한 PC의 등록 자리를 새 PC가 사용합니다. 이후 다른 PC 사용 안내가 이어지면 앞의 다른 PC로 사용 전환 절차를 따릅니다. 이 절차는 이미 등록된 PC끼리 사용만 옮기는 전환과 달리 등록 목록을 바꿉니다.",{"src":"assets/current/pc-limit-ko.png","alt":"등록 한도에 도달해 기존 PC 중 교체할 PC를 선택하는 화면","caption":"제품 UI 예시 · PC 이름·상태는 예시입니다. 실제 교체 전에는 대상 PC에서 작업을 마치고 로그아웃합니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":60.4361,"width":87.0833,"height":10.9034,"label":"교체할 PC","description":" — 기존 PC에서 작업을 마치고 로그아웃한 뒤 대상을 선택합니다."},{"x":5,"y":80.0623,"width":87.0833,"height":6.85358,"label":"선택한 PC 교체","description":" — 선택한 PC의 등록 자리를 새 PC로 바꿉니다."},{"x":5,"y":90.6542,"width":87.0833,"height":6.85358,"label":"로그인으로 돌아가기","description":" — 교체를 진행하지 않고 로그인 화면으로 돌아갑니다."}],"pixelWidth":960,"pixelHeight":1284},{"entry":"새 PC → 로그인 → 교체할 PC를 선택하세요","action":"앞서 로그아웃한 대상을 선택하고 선택한 PC 교체를 누릅니다.","result":"새 PC가 등록 자리를 사용합니다. 다른 PC 사용 안내가 이어지면 전환 절차를 진행합니다."}],
+          ["3대를 등록하면 동시에 사용할 수 있나요?","아니요. 3대는 계정에 등록해 둘 수 있는 PC 수입니다. 온라인으로 Studio를 사용할 수 있는 PC는 한 번에 1대이며, 다른 PC에서 계속하려면 사용 전환을 확인해야 합니다. 등록 3대가 동시 사용 3대 라이선스를 뜻하지는 않습니다.",null,{"entry":"PC 관리의 등록 수와 로그인 시 다른 PC 사용 안내","action":"등록 가능 대수와 온라인 동시 사용 대수를 구분합니다.","result":"최대 3대 등록, 온라인 사용은 한 번에 1대입니다."}],
+          ["로그아웃하거나 사용을 옮기면 PC 등록도 없어지나요?","로그아웃과 사용 전환은 PC 등록 해제와 다릅니다. 등록된 PC는 목록에 남아 다음에 다시 사용할 수 있습니다. 등록 자리를 비우려면 PC 관리에서 등록 해제하거나, 새 PC의 한도 안내에서 교체를 진행합니다. 해제한 PC도 이후 해당 PC에서 명시적으로 로그인하면 등록 절차를 다시 거칠 수 있습니다.",null,{"entry":"PC 관리 → 등록 PC 목록","action":"로그아웃·전환 후에도 남은 등록 목록을 확인합니다.","result":"등록 자리를 비우는 동작은 별도의 등록 해제 또는 교체입니다."}],
+          ["오프라인에서 PC 목록을 변경할 수 있나요?","오프라인에서는 마지막으로 확인한 목록이 보일 수 있습니다. 이름 변경과 등록 해제는 인터넷 연결이 필요합니다. 다시 연결한 뒤 새로고침으로 최신 목록을 확인하고 변경하세요. 목록을 불러오지 못했다는 안내는 등록된 PC가 없다는 뜻이 아닙니다.",null,{"entry":"인터넷 재연결 후 → 내 정보 → PC 관리","action":"새로고침으로 최신 정보를 받은 뒤 이름 변경·등록 해제를 진행합니다.","result":"조회 실패나 예전 목록을 최신 변경 결과로 판단하지 않습니다."}],
+          ["기존 PC가 오프라인이면 사용 전환은 어떻게 되나요?","이미 발급된 오프라인 이용 권한이 있으면 기존 PC에서 허용된 기능이 재접속하거나 유효기간이 끝날 때까지 남을 수 있습니다. 유료·조건부 기능의 기간은 발급 시점부터 최대 7일이며, 기능별 이용 기간에 따라 더 짧을 수 있습니다. 이 계정과 등록 PC에서 모델 파일을 준비했고 해당 버전의 오프라인 사용권이 유효하면 남은 기간 동안 리타게팅과 결과 송신을 사용할 수 있습니다. 이 예외는 여러 PC의 동시 사용 권한을 추가하는 것이 아닙니다.",null,{"entry":"기존 PC의 연결·오프라인 권한 상태와 새 PC의 전환 안내","action":"기존 PC의 연결과 작업 종료를 확인합니다.","result":"기존에 발급된 오프라인 권한이 즉시 회수되는 것은 아니며 기능별 만료 조건을 따릅니다."}]
+        ],
+        stepGroups: [{"title":"등록 PC 확인과 관리","start":0,"end":8},{"title":"다른 PC로 사용 전환","start":8,"end":11},{"title":"3대가 등록된 경우 PC 교체","start":11,"end":13},{"title":"자주 묻는 내용","start":13,"end":17}],
+        result: "목록 변경은 새로 확인한 PC 정보로 확인합니다. 사용 전환은 새 PC의 작업공간이 열린 뒤 완료된 것으로 확인하며, 기존 PC 등록을 유지한 전환과 등록 목록을 바꾼 교체를 구분합니다.",
+        noteTitle: "교체 전에 기존 PC를 확인하세요",
+        noteLabel: "사용 중인 PC 교체",
+        note: "등록 한도로 PC를 교체할 때는 대상 PC에서 녹화·송신을 마치고 로그아웃한 뒤 진행합니다. 사용 중인 PC를 바로 교체하면 현재는 전환이 완료되지 않을 수 있습니다. 전환이나 등록 변경 결과가 불명확하면 안내와 최신 상태를 먼저 확인하고, 계속 해결되지 않으면 <a href=\"index.html?page=diagnostics\" data-page=\"diagnostics\">문제 신고</a>에 화면 문구와 발생 순서를 남깁니다."
+      },
+      {
+        id: "state-restore",
+        title: "종료·재실행과 앱·동글 업데이트",
+        useCases: ["UC-021"],
+        summary: "작업을 저장하고 앱을 다시 여는 방법을 안내합니다. 서버 연결판에서는 업데이트 창에서 Studio와 USB 동글의 버전을 각각 확인할 수 있습니다. 독립판은 제공받은 새 설치 파일로 업데이트합니다.",
+        covers: ["진행 중인 작업을 마치고 앱 종료하기","앱을 다시 실행해 작업공간 열기","업데이트를 확인하고 설치·재시작하기"],
+        prerequisites: ["종료 전에 진행 중인 작업을 마치고 필요한 변경 내용 저장","업데이트 확인과 다운로드를 위한 인터넷 연결","업데이트에 필요한 저장 공간 확인"],
+        steps: [
+          ["종료 전 작업 마무리하기","진행 중인 작업을 중지하고 필요한 변경 내용을 저장합니다. 다른 작업이 처리 중이라면 완료 여부를 확인한 뒤 앱을 종료합니다.",null,{"entry":"앱을 종료하기 전에 현재 작업 상태를 확인합니다.","action":"진행 중인 작업을 마치고 필요한 변경 내용을 저장합니다.","result":"앱을 종료할 준비가 됩니다."}],
+          ["종료 확인에서 앱 닫기","앱 창의 닫기 버튼을 누릅니다. 종료 확인에서 종료(Exit)를 선택하면 앱이 닫힙니다. 작업으로 돌아가려면 취소(Cancel)를 선택합니다. 계정 사용도 마치려면 창을 닫기 전에 계정 메뉴에서 로그아웃합니다.",{"src":"assets/current/guide-exit-confirm-ko.png","alt":"MOTI Studio 종료 확인의 종료·취소 버튼","caption":"제품 UI 예시 · 종료 확인 창에서 종료 또는 취소를 선택하기 전 상태입니다.","wide":true,"displayWidth":360,"pixelWidth":720,"pixelHeight":312,"annotations":[{"x":2.778,"y":25.641,"width":94.444,"height":29.487,"label":"종료 확인","description":"현재 MOTI Studio 창을 닫을지 확인하는 창입니다."},{"x":25,"y":60.256,"width":35.556,"height":33.333,"label":"종료","description":"필요한 저장을 먼저 마친 뒤 누르면 현재 창을 닫습니다."},{"x":61.667,"y":60.256,"width":35.556,"height":33.333,"label":"취소","description":"종료하지 않고 작업으로 돌아갑니다."}]},{"entry":"앱 창의 닫기 버튼 → 종료 확인","action":"종료를 선택합니다. 계속 작업하려면 취소를 선택합니다.","result":"종료를 선택하면 앱이 닫히고, 취소를 선택하면 작업공간으로 돌아갑니다."}],
+          ["앱을 다시 실행하기","MOTI Studio를 실행합니다. 로그인 상태가 유지되어 있으면 실행 준비가 이어지고, 로그인 화면이 나타나면 로그인합니다. 시작 안내를 마치면 중앙에 손 메트릭 페이지가 열립니다. 오른쪽에는 장치 패널이 열리며, 장치 패널을 제거했다면 남은 패널 중 저장한 순서의 첫 패널이 열립니다. 모든 패널을 제거했다면 빈 패널에서 관리(Manage)를 눌러 필요한 도구를 추가할 수 있습니다.",null,{"entry":"MOTI Studio 앱 실행","action":"필요한 로그인과 시작 안내를 완료합니다.","result":"손 메트릭이 열리고 이전에 구성한 작업 패널과 탭 순서가 유지됩니다."}],
+          ["업데이트 확인하기","작업공간 오른쪽 위의 프로필에서 업데이트를 열고 MOTI Studio 행을 선택합니다. 현재 버전과 새 버전, 변경 내용을 확인합니다. 로그인 전에는 도움말 메뉴에서 앱 업데이트를 열 수 있습니다.",{"src":"assets/current/guide-163-updates-ko.png","alt":"업데이트 목록의 MOTI Studio와 USB 동글","caption":"앱과 동글에 각각 새 버전이 있는 예시입니다. 제공 버전은 설치 환경에 따라 달라집니다.","wide":true,"displayWidth":600,"pixelWidth":600,"pixelHeight":332,"annotations":[{"x":4.167,"y":21.988,"width":91.667,"height":25.0,"label":"MOTI Studio","description":"이 행을 열어 앱 버전과 변경 내용을 확인합니다."},{"x":4.167,"y":48.192,"width":91.667,"height":26.807,"label":"USB 동글","description":"연결된 동글의 버전과 상태는 이 행에 표시됩니다."}]},{"entry":"작업공간 → 프로필 → 업데이트 → MOTI Studio","action":"현재 버전과 제공 버전을 비교하고 변경 내용을 읽습니다.","result":"새 버전이 있으면 다운로드를 시작할 수 있습니다."}],
+          ["업데이트 다운로드하기","새 버전이 있으면 업데이트 다운로드(Download update)를 누릅니다. 진행률과 용량을 확인하고 준비 완료까지 기다립니다. 작업 계속을 누르거나 창을 닫아도 다운로드는 백그라운드에서 이어집니다. 내려받기를 멈추려면 다운로드 중단을 선택합니다.",{"src":"assets/current/guide-update-downloading-ko.png","alt":"다운로드 진행률과 중단·작업 계속 버튼","caption":"제품 UI 예시 · 25% 다운로드 진행 상태 예시. 설치나 재시작을 실행한 화면은 아닙니다.","wide":true,"displayWidth":600,"annotations":[{"x":4,"y":47.321,"width":92,"height":11.905,"label":"다운로드 진행","description":"진행률과 내려받은 용량을 확인합니다."},{"x":54,"y":79.464,"width":20.167,"height":13.69,"label":"다운로드 중단","description":"다운로드를 중단합니다."},{"x":76,"y":79.464,"width":20.167,"height":13.69,"label":"작업 계속","description":"창을 닫고 작업을 계속합니다. 다운로드는 백그라운드에서 계속됩니다."}],"pixelWidth":1200,"pixelHeight":672},{"entry":"새 버전이 표시된 앱 업데이트 창","action":"업데이트 다운로드를 누릅니다.","result":"다운로드가 끝나면 업데이트 준비 완료로 바뀝니다. 이때는 아직 설치 전입니다."}],
+          ["설치하고 다시 시작하기","작업을 마친 뒤 업데이트하고 다시 시작(Update and restart)을 누릅니다. 앱이 종료되고 설치가 정상적으로 완료되면 자동으로 다시 실행됩니다. 선택적 업데이트는 나중에(Later)로 미룰 수 있습니다. 시작 화면에서 필수 업데이트를 안내하면 업데이트하고 시작을 진행해야 작업공간을 열 수 있습니다.",{"src":"assets/current/guide-update-ready-ko.png","alt":"업데이트 준비 완료와 업데이트하고 다시 시작·나중에 버튼","caption":"제품 UI 예시 · 다운로드 뒤 준비 완료 상태 예시. 아직 새 버전 적용 완료가 아닙니다.","wide":true,"displayWidth":600,"annotations":[{"x":4,"y":20.567,"width":92,"height":17.73,"label":"업데이트 준비 완료","description":"설치와 재시작을 진행할 수 있는 상태입니다. 적용 완료와 구분합니다."},{"x":40.167,"y":75.532,"width":27.167,"height":16.312,"label":"업데이트하고 다시 시작","description":"작업을 저장한 뒤 설치와 재시작을 진행합니다."},{"x":69,"y":75.532,"width":27.167,"height":16.312,"label":"나중에","description":"선택적 업데이트 적용을 미루고 작업을 계속합니다."}],"pixelWidth":1200,"pixelHeight":564},{"entry":"업데이트 준비 완료 안내","action":"필요한 작업을 저장하고 업데이트하고 다시 시작을 선택합니다.","result":"앱이 종료되어 새 버전을 설치합니다. 정상 완료되면 자동으로 다시 실행됩니다."}],
+          ["재시작 후 버전 확인하기","업데이트를 마친 앱이 다시 열리면 필요한 시작 안내를 완료합니다. 앱 업데이트 화면을 다시 열어 현재 버전이 안내받은 새 버전으로 바뀌었는지 확인합니다. 다운로드 완료만으로 업데이트가 끝난 것은 아닙니다.",null,{"entry":"자동 재시작 완료 → 앱 업데이트","action":"현재 버전이 업데이트 대상 버전과 일치하는지 확인합니다.","result":"새 버전이 표시되고 작업공간이 열리면 업데이트가 완료된 것입니다."}],
+          ["USB 동글 업데이트 확인하기","동글 한 개를 연결하고 프로필 → 업데이트 → USB 동글을 엽니다. 현재 버전과 새 버전을 확인한 뒤, 녹화·보정·송신을 마칩니다. 설치를 지원하고 호환되는 배포본이 있으면 지금 업데이트를 선택합니다. 동글이 재연결되고 완료 안내가 뜰 때까지 USB 연결을 유지합니다.",{"src":"assets/current/guide-163-dongle-update-ko.png","alt":"USB 동글 버전과 설치를 지원하지 않는 경우의 안내","caption":"동글 버전을 확인할 수 있지만 설치 버튼은 비활성인 화면 예시입니다.","wide":true,"displayWidth":600,"pixelWidth":600,"pixelHeight":322,"annotations":[{"x":3.333,"y":41.926,"width":62.5,"height":15.218,"label":"현재 버전과 새 버전","description":"이 동글에 표시된 설치 전후 버전을 확인합니다."},{"x":3.333,"y":64.286,"width":38.334,"height":6.833,"label":"설치 가능 여부","description":"설치할 수 없는 구성에서는 여기에 이유가 나타납니다."},{"x":75.666,"y":78.572,"width":20.499,"height":14.597,"label":"지금 업데이트","description":"설치할 수 있을 때 활성화됩니다."}]},{"entry":"작업공간 → 프로필 → 업데이트 → USB 동글","action":"안내된 버전과 설치 가능 여부를 확인합니다.","result":"설치한 경우 재연결 후 표시된 현재 버전과 완료 상태를 확인합니다."}]
+        ],
+        stepGroups: [{"title":"앱 종료","start":0,"end":2},{"title":"앱 재실행","start":2,"end":3},{"title":"앱 업데이트","start":3,"end":7},{"title":"USB 동글 업데이트","start":7,"end":8}],
+        result: "종료하면 앱 창이 닫히고, 다시 실행하면 시작 안내를 거쳐 작업공간이 열립니다. 업데이트한 경우 재시작 후 현재 버전이 새 버전으로 표시됩니다.",
+        note: "업데이트 확인이나 다운로드가 실패하면 연결 상태와 표시된 오류를 확인한 뒤 다시 시도합니다. 저장 공간·권한·설치 환경에 대한 안내가 나타나면 해당 원인을 먼저 해결합니다. 시작 과정의 필수 업데이트는 완료해야 작업공간을 사용할 수 있으며, 선택적 업데이트는 나중에 진행할 수 있습니다.",
+        noteTitle: "진행이 멈췄을 때",
+        noteLabel: "업데이트 안내 확인"
+      },
+      {
+        id: "troubleshooting",
+        title: "증상별 문제 해결",
+        useCases: [],
+        summary: "연결되지 않음, 손이 움직이지 않음, 녹화·송신 실패 등 현재 증상에 맞는 확인 순서를 찾습니다.",
+        covers: ["장비·자세·위치 문제 구분","비활성 도구·녹화·UDP 확인 순서","계정 복구와 오류 보고로 이어가기"],
+        prerequisites: ["문제가 발생한 화면과 표시된 메시지 확인","실시간 입력인지 저장된 TAKE 재생인지 확인"],
+        stepsTitle: "해당하는 증상부터 확인하세요",
+        steps: [
+          ["장치 목록에 글러브가 보이지 않을 때","글러브 전원과 USB 동글 연결을 확인합니다. 장치(Devices) 패널의 동글 / 장갑에서 동글 연결 상태와 좌우 글러브 표시를 각각 확인합니다. 한쪽 글러브만 보이지 않으면 해당 글러브의 전원 상태를 다시 확인하세요. 자세한 연결 순서는 <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>에 있습니다.",{"src":"assets/current/guide-163-workspace-devices-ko.png","alt":"동글·장갑·트래커 상태를 보여 주는 장치 패널","caption":"장비 이름·배터리·준비 수는 예시입니다.","wide":true,"displayWidth":380,"pixelWidth":760,"pixelHeight":2160,"annotations":[{"x":5.116,"y":12.623,"width":89.767,"height":16.23,"label":"동글 / 장갑","description":"동글의 연결 상태와 각 손의 데이터 수신을 확인합니다."},{"x":5.581,"y":19.508,"width":88.837,"height":9.18,"label":"왼손·오른손","description":"사용할 손이 데이터 수신 중인지 확인합니다."}]},{"entry":"오른쪽 작업 패널 → 장치","action":"글러브 전원·USB 동글 연결을 확인하고 Dongle / Glove의 연결 상태와 좌우 글러브 표시를 확인합니다.","result":"사용할 장갑이 목록에 나타나는지와 연결 상태를 확인합니다."}],
+          ["손가락이 움직이지 않거나 자세가 어긋날 때","저장된 TAKE를 보고 있다면 라이브로 돌아가세요. <a href=\"index.html?page=device-discovery\" data-page=\"device-discovery\">장비 연결과 상태 확인</a>에서 해당 장갑이 연결되어 데이터를 보내는지 확인합니다. 데이터가 들어오는데 자세가 어긋나면 장갑 착용 상태를 바로잡고 보정 → 장갑 준비에서 착용자 프로필을 적용하세요. 새 보정이 필요하면 <a href=\"index.html?page=glove-calibration\" data-page=\"glove-calibration\">글러브 캘리브레이션과 프로필</a>의 장갑별 절차를 따르세요.",{"src":"assets/current/guide-163-calibration-panel-ko.png","alt":"보정 패널의 장갑 준비와 프로필 관리 버튼","caption":"보정 패널에서 준비와 관리를 여는 위치입니다.","wide":true,"displayWidth":364,"pixelWidth":364,"pixelHeight":199,"annotations":[{"x":3.297,"y":74.874,"width":93.407,"height":17.588,"label":"장갑 준비","description":"연결된 손의 프로필을 선택하거나 새 보정을 시작합니다."},{"x":3.297,"y":6.03,"width":93.407,"height":18.593,"label":"프로필 관리","description":"이 PC에 저장된 프로필 목록을 엽니다."}]},{"entry":"손 메트릭 → 장치 → 보정 → 장갑 준비","action":"동글과 장갑 수신 상태, 손별 프로필이 맞는지 차례로 확인하세요.","result":"라이브 손 메트릭에서 실제 손가락 움직임이 표시 자세에 반영되는지 확인합니다."}],
+          ["손가락은 움직이지만 손의 위치·방향이 맞지 않을 때","손의 공간 위치에 외부 트래커·컨트롤러를 사용한다면 장비가 추적 중인지, <a href=\"index.html?page=binding\" data-page=\"binding\">바인딩</a>이 올바른 손으로 연결되어 있는지 확인합니다. 장비는 움직이는데 손의 부착 위치나 방향만 어긋난다면 <a href=\"index.html?page=glove-attachment\" data-page=\"glove-attachment\">부착 설정</a>을 조정합니다. 화면을 보는 시점 문제는 <a href=\"index.html?page=live-view\" data-page=\"live-view\">라이브 뷰</a>와 <a href=\"index.html?page=settings\" data-page=\"settings\">뷰포트 설정</a>에서 따로 확인합니다.",{"src":"assets/current/guide-binding-unbound-ko.png","alt":"바인딩 전 예시 글러브와 추적 장비 노드","caption":"제품 UI 예시 · 장비 이름·연결 관계는 예시입니다.","wide":true,"displayWidth":1366,"annotations":[{"x":16.252,"y":42.778,"width":11.274,"height":6.556,"label":"글러브 노드","description":"연결할 글러브를 먼저 클릭합니다."},{"x":50.659,"y":43.111,"width":11.274,"height":6.556,"label":"추적 장비 노드","description":"글러브를 선택한 뒤 연결할 트래커 또는 컨트롤러를 클릭합니다."},{"x":65.886,"y":47,"width":32.064,"height":3.333,"label":"저장","description":"연결 관계를 확인한 뒤 저장하고 이전 페이지로 돌아갑니다."}],"pixelWidth":2732,"pixelHeight":1800},{"entry":"장치 패널 → 바인딩 설정 또는 장비 부착 설정","action":"잘못 연결된 대상을 바로잡고, 부착 위치 문제라면 위치·방향을 조정합니다.","result":"라이브 뷰에서 실제 장비 움직임과 손의 위치·방향을 함께 확인합니다."}],
+          ["메뉴가 없거나 버튼이 비활성일 때","패널이 보이지 않으면 <a href=\"index.html?page=interface-modes\" data-page=\"interface-modes\">패널 관리</a>에서 추가 여부를 확인합니다. 녹화·불러오기·연결 처리 중이면 해당 작업 상태를 먼저 확인하고 끝난 뒤 다시 조작합니다. 기능이 제공되지 않는다는 안내가 있으면 설치 구성·장치·사용 권한 조건을 확인하세요. 카메라 모드처럼 현재 선택할 수 없는 항목은 클릭을 반복해도 활성화되지 않습니다.",{"src":"assets/current/guide-panel-manager-ko.png","alt":"도구 검색과 추가 버튼 및 내 작업 패널 순서 조작","caption":"제품 UI 예시 · 표시 도구와 사용 가능 여부는 구성·권한에 따라 달라집니다.","wide":true,"displayWidth":1016,"annotations":[{"x":3.937,"y":14.865,"width":52.657,"height":4.054,"label":"도구 이름으로 검색","description":"필요한 도구 이름을 입력해 목록을 좁힙니다."},{"x":48.819,"y":71.892,"width":7.874,"height":4.054,"label":"MOVIN + 추가","description":"이 예시에서는 MOVIN을 작업 패널에 추가합니다. 장비 연결이나 수신을 시작하지는 않습니다."},{"x":89.37,"y":21.892,"width":6.791,"height":18.649,"label":"순서 화살표","description":"내 작업 패널의 표시 순서를 위아래로 조정합니다."},{"x":88.681,"y":92.703,"width":9.35,"height":4.865,"label":"완료","description":"패널 관리를 닫고 작업공간으로 돌아갑니다. 변경은 이 PC에 자동 저장됩니다."}],"pixelWidth":2032,"pixelHeight":1480},{"entry":"작업 패널 헤더 → 패널 관리 / 해당 버튼 옆 안내","action":"숨긴 패널을 추가하거나 처리·권한·입력 상태 안내를 읽습니다.","result":"작업 조건이 맞아야 해당 행동이 활성화됩니다. 패널 추가만으로 실행되지는 않습니다."}],
+          ["UDP 수신 프로그램에 데이터가 없을 때","데이터 송신에서 수신 프로그램과 데이터 종류를 확인하고, 톱니바퀴에서 IP·포트·패킷 형식을 확인합니다. 트래킹 결과는 손 메트릭의 장갑 입력을, 리타게팅 결과는 텔레오퍼레이션의 로봇 목표를 확인합니다. RAW 녹화 대기 중에는 실제 RAW 녹화가 시작되어야 데이터가 전송됩니다. 송신 중이라면 수신 프로그램의 바인드 주소·포트와 네트워크 경로를 확인하세요."],
+          ["녹화 파일이나 내보낸 파일을 찾을 수 없을 때","먼저 <a href=\"index.html?page=recording\" data-page=\"recording\">녹화 정지와 저장 결과</a>를 확인합니다. <a href=\"index.html?page=takes\" data-page=\"takes\">녹화 보관함</a>에서 현재 폴더·검색·분류 필터와 TAKE·RAW 탭을 확인하고, 타임라인 → 더 보기 → <a href=\"index.html?page=export\" data-page=\"export\">저장 경로 설정</a>의 실제 폴더를 살펴봅니다. CSV 내보내기는 .csv.zip 묶음을 생성하므로 <a href=\"index.html?page=export\" data-page=\"export\">내보내기 결과</a>의 경로와 확장자를 확인하세요. RAW 탭은 지원 구성에서 표시되며 목록에는 저장된 RAW 원본 세션이 나타납니다.",{"src":"assets/current/library-search-detail-ko.png","alt":"이름 검색과 이름순 정렬을 적용한 녹화 보관함","caption":"이전 배치의 제품 화면입니다. 손 동작이라는 검색어로 2개가 표시되는 예시 목록입니다. 파일을 읽거나 변경하지 않았습니다.","wide":true,"displayWidth":1320,"annotations":[{"x":1,"y":34,"width":14.8,"height":51.7,"label":"찾아볼 분류","description":"모든 녹화·최근 녹화·즐겨찾기·미분류 또는 만든 카테고리를 선택합니다."},{"x":16.3,"y":27.3,"width":67.3,"height":5.5,"label":"이름·메모 검색","description":"현재 분류 안에서 검색합니다. 결과가 없으면 검색어를 지우고 모든 녹화를 선택합니다."},{"x":84.2,"y":27.3,"width":8.4,"height":5.5,"label":"정렬","description":"최신순·오래된순·이름순·녹화 길이순 중에서 선택합니다."}],"pixelWidth":2640,"pixelHeight":1060},{"entry":"하단 타임라인 → 녹화 보관함 / 더 보기 → 저장 경로 설정","action":"현재 폴더·검색·분류와 TAKE·RAW 탭을 확인합니다.","result":"저장된 녹화나 내보내기 결과 경로에서 실제 파일을 확인합니다."}],
+          ["아이디나 비밀번호를 잊었을 때","로그인 화면에서 아이디 찾기 또는 비밀번호 찾기를 선택하세요. 아이디를 찾으려면 가입 이메일을, 비밀번호를 바꾸려면 로그인 아이디를 입력합니다. 등록 이메일로 받은 인증번호를 Studio에서 확인하면 아이디를 보거나 새 비밀번호를 설정할 수 있습니다. 이전 버전과 소셜 로그인은 <a href=\"index.html?page=account-recovery\" data-page=\"account-recovery\">계정 찾기와 비밀번호 재설정</a>을 참고하세요.",{"src":"assets/current/guide-recovery-verified-id-ko.png","alt":"이메일 인증 다음에 Studio 계정 찾기에 표시된 예시 아이디와 로그인 버튼","caption":"이메일 인증을 마치면 앱에 로그인 아이디가 표시됩니다.","wide":true,"displayWidth":480,"pixelWidth":960,"pixelHeight":1184,"annotations":[{"x":4.17,"y":36.9,"width":91.67,"height":9.46,"label":"확인된 로그인 아이디","description":"이메일로 인증한 계정의 아이디를 확인합니다."},{"x":4.17,"y":49.16,"width":91.67,"height":6.76,"label":"이 아이디로 로그인","description":"확인한 아이디를 채운 로그인 화면으로 이동합니다."}]},{"entry":"로그인 화면 → 아이디 찾기 또는 비밀번호 찾기","action":"등록 이메일로 받은 인증번호를 Studio에 입력합니다.","result":"아이디 또는 비밀번호 변경 완료 안내를 확인한 뒤 로그인합니다."}],
+          ["다른 PC를 사용 중이거나 PC 교체 뒤 전환이 끝나지 않을 때","이미 등록된 PC끼리 사용을 옮길 때는 새 PC에서 다른 PC를 로그아웃하고 계속을 선택한 뒤 기존 작업의 종료를 기다립니다. 등록 한도로 기존 PC를 교체할 때는 교체 대상 PC의 녹화·송신을 마치고 로그아웃한 뒤 새 PC에서 진행합니다. 사용 중인 PC를 바로 교체하면 전환이 완료되지 않을 수 있습니다. <a href=\"index.html?page=pc-management\" data-page=\"pc-management\">PC 등록과 다른 PC로 전환</a>의 전환·교체 절차를 구분해 확인하세요.",{"src":"assets/current/pc-session-conflict-ko.png","alt":"다른 PC의 사용 정보를 보여 주고 다른 PC를 로그아웃하고 계속할지 선택하는 화면","caption":"제품 UI 예시 · PC 이름·상태·확인 시각은 예시입니다. 이미지를 누르면 크게 볼 수 있습니다.","wide":true,"displayWidth":480,"annotations":[{"x":5,"y":33.0661,"width":90,"height":16.4329,"label":"현재 사용 중인 PC","description":" — 어느 PC에서 Studio를 사용하고 있는지 확인합니다."},{"x":5,"y":74.3487,"width":90,"height":8.81764,"label":"다른 PC를 로그아웃하고 계속","description":" — 기존 PC의 작업 종료를 요청합니다. 종료가 완료되면 새 PC에서 시작하며 기존 PC 등록은 유지합니다."},{"x":5,"y":87.976,"width":90,"height":8.81764,"label":"로그인으로 돌아가기","description":" — 전환을 요청하지 않고 돌아갑니다. 기존 PC에서 계속 사용할 수 있습니다."}],"pixelWidth":960,"pixelHeight":998},{"entry":"새 PC의 로그인 후 → 다른 PC 사용 또는 등록 한도 안내","action":"일반 전환은 종료를 요청하고, 등록 교체는 대상 PC에서 먼저 로그아웃한 뒤 진행합니다.","result":"새 PC의 작업공간이 열려야 전환이 완료된 것입니다."}],
+          ["확인 후에도 같은 문제가 반복될 때","발생 화면, 문제 직전 조작, 기대한 결과와 실제 결과를 정리해 <a href=\"index.html?page=diagnostics\" data-page=\"diagnostics\">오류 보고</a>에서 초안을 저장합니다. 첨부 내용과 전송 결과를 확인하세요. PC에 초안이 저장된 상태와 서버에 접수된 상태는 다릅니다. 비밀번호·인증번호처럼 보고에 필요하지 않은 정보는 입력하지 않습니다. 관련 화면에는 처음 연 화면이 선택되므로, 문제가 발생한 화면이 다르면 목록에서 바꾼 뒤 저장합니다.",{"src":"assets/current/report-compose-ko.png","alt":"제목과 문제 설명을 작성하고 관련 화면을 선택하는 문제 신고 화면","caption":"처음 열면 현재 화면이 선택됩니다. 다른 화면에서 발생한 문제라면 관련 화면을 바꾼 뒤 PC에 저장합니다.","wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240,"annotations":[{"x":3.243,"y":28.065,"width":91.486,"height":7.097,"label":"제목","description":"문제를 짧게 요약합니다."},{"x":3.243,"y":45.806,"width":91.486,"height":17.742,"label":"문제 설명","description":"발생 화면과 순서, 기대한 결과·실제 결과를 적습니다."},{"x":3.243,"y":74.194,"width":40.541,"height":7.097,"label":"관련 화면 선택","description":"목록을 열어 문제가 발생한 화면을 선택합니다. 해당하는 항목이 없다면 기타를 선택합니다."},{"x":3.243,"y":83.226,"width":16.216,"height":7.097,"label":"PC에 저장","description":"작성한 내용과 선택한 관련 화면을 이 PC에 저장합니다. 보내기는 별도입니다."}]},{"entry":"로그인 도움말 / 작업공간 오류 보고 메뉴 → 문제 신고하기","action":"발생 화면·직전 조작·기대 결과·실제 결과를 적고 관련 화면을 선택해 PC에 저장합니다.","result":"저장된 보고서에서 초안을 다시 열 수 있습니다. 서버 접수는 검토·전송 후 별도 확인합니다."}]
+        ],
+        resultTitle: "해결 확인",
+        resultLabel: "같은 작업을 다시 확인",
+        result: "원래 실패했던 작업을 다시 수행해 정상 결과를 확인합니다. 해결되지 않았다면 발생 조건과 표시 메시지를 정리해 오류 보고로 이어갑니다.",
+        noteTitle: "화면 상태를 구분하세요",
+        noteLabel: "서로 다른 결과",
+        note: "장치 인식은 보정 완료를, 트래킹 실행은 UDP 수신을, 파일 저장은 서버 접수를 뜻하지 않습니다. 문제가 발생한 단계의 완료 상태를 확인하면 점검 범위를 좁힐 수 있습니다."
+      },
+      {
+        id: "diagnostics",
+        title: "문제 신고와 오류 보고서",
+        useCases: ["UC-020","UC-032"],
+        summary: "문제 내용을 PC에 저장하고 서버 연결판에서 선택한 보고서를 보낼 수 있습니다.",
+        covers: ["문제 신고를 작성하고 PC에 저장하기","내용과 전송 조건을 확인해 보고서 보내기","접수 확인, 보낸 보고서 삭제 요청과 PC 삭제 구분하기"],
+        prerequisites: ["문제가 발생한 화면과 다시 발생시키는 순서","예상한 결과와 실제 결과, 가능하면 발생 시각","서버 전송 시 인터넷 연결과 화면에 표시되는 전송 조건 확인"],
+        steps: [
+          ["문제 신고 열기","로그인 화면의 도움말 또는 작업공간의 오류 보고 메뉴에서 문제 신고하기를 선택합니다. 로그인하거나 장갑을 연결하지 않은 상태에서도 신고를 작성할 수 있습니다. 로그인 전에는 작성·PC 저장까지 할 수 있고, 새 서버 전송은 로그인 후 진행합니다.",{"src":"assets/current/help-menu-ko.png","alt":"로그인 화면 도움말 메뉴의 시작 가이드와 오류 보고 및 앱 업데이트 항목","caption":"제품 UI 예시 · 로그인 화면 도움말의 문제 신고하기를 누르면 작성창이 열립니다. 로그인이나 장갑 연결 없이 이용할 수 있습니다.","compact":true,"annotations":[{"x":6.977,"y":34.872,"width":83.721,"height":13.846,"label":"문제 신고하기","description":"문제 제목과 설명을 작성하는 창을 엽니다."}],"wide":true,"displayWidth":172,"pixelWidth":172,"pixelHeight":195},{"entry":"로그인 화면 도움말 또는 작업공간 오류 보고 메뉴를 엽니다.","action":"문제 신고하기를 선택합니다.","result":"문제 제목과 설명을 적는 창이 열립니다."}],
+          ["문제 내용을 적고 PC에 저장하기","제목에 문제를 짧게 적고, 설명에는 어느 화면에서 무엇을 했는지, 기대한 결과와 실제 결과를 순서대로 적습니다. 관련 화면에는 처음 연 화면이 선택됩니다. 문제가 다른 화면에서 발생했다면 목록에서 바꾸고, 해당하는 항목이 없다면 기타를 선택합니다. PC에 저장을 눌러 저장 완료 안내를 확인합니다.",[{"src":"assets/current/report-compose-ko.png","alt":"제목과 문제 설명을 작성하고 관련 화면을 선택하는 문제 신고 화면","caption":"처음 열면 현재 화면이 선택됩니다. 다른 화면에서 발생한 문제라면 관련 화면을 바꾼 뒤 PC에 저장합니다.","wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240,"annotations":[{"x":3.243,"y":28.065,"width":91.486,"height":7.097,"label":"제목","description":"문제를 짧게 요약합니다."},{"x":3.243,"y":45.806,"width":91.486,"height":17.742,"label":"문제 설명","description":"발생 화면과 순서, 기대한 결과·실제 결과를 적습니다."},{"x":3.243,"y":74.194,"width":40.541,"height":7.097,"label":"관련 화면 선택","description":"목록을 열어 문제가 발생한 화면을 선택합니다. 해당하는 항목이 없다면 기타를 선택합니다."},{"x":3.243,"y":83.226,"width":16.216,"height":7.097,"label":"PC에 저장","description":"작성한 내용과 선택한 관련 화면을 이 PC에 저장합니다. 보내기는 별도입니다."}]},{"src":"assets/current/guide-report-page-choice-ko.png","alt":"관련 화면 목록을 펼쳐 문제가 발생한 화면을 고르는 상태","caption":"목록에서 문제가 발생한 화면을 고릅니다. 보이지 않는 항목은 목록을 스크롤해 찾을 수 있습니다.","wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240,"annotations":[{"x":3.243,"y":74.194,"width":40.541,"height":7.097,"label":"관련 화면 목록 열기","description":"선택된 화면 이름이나 오른쪽 화살표를 누르면 목록이 열립니다."},{"x":3.243,"y":32.258,"width":40.541,"height":41.935,"label":"문제가 발생한 화면 고르기","description":"손 메트릭·라이브 뷰·설정 등 해당 화면을 선택합니다. 모르는 경우에는 기타를 선택합니다."}]}],{"entry":"오류 보고 창의 문제 신고 탭입니다.","action":"문제와 재현 순서를 적고 관련 화면을 선택한 뒤 PC에 저장을 누릅니다.","result":"작성한 내용과 선택한 관련 화면이 저장되고 보고서 상세가 열립니다."}],
+          ["저장된 보고서 다시 열기","저장된 보고서 탭에서 제목·상태·저장 시각을 확인하고 항목을 선택합니다. 직접 작성한 신고와 앱 오류로 종료돼 수집된 기록이 같은 목록에 표시됩니다. 미전송은 이 PC에만 저장되어 있다는 뜻이며, 접수 완료와 구분합니다.",{"src":"assets/current/report-list-ko.png","alt":"제목과 저장 시각, 미전송·접수 완료 상태가 구분된 보고서 목록","caption":"미전송은 이 PC에만 저장된 상태입니다. 서버에 접수된 보고서는 접수 완료로 표시됩니다.","annotations":[{"x":12.568,"y":8.387,"width":12.432,"height":7.097,"label":"저장된 보고서","description":"이 PC에 저장한 보고서 목록을 엽니다."},{"x":3.243,"y":24.839,"width":91.622,"height":10.968,"label":"보고서 선택","description":"제목과 저장 시각을 확인하고 항목을 눌러 상세 내용을 엽니다."},{"x":85.946,"y":29.677,"width":8.649,"height":29.677,"label":"전송 상태","description":"미전송과 접수 완료를 구분합니다. PC에 저장한 것만으로 서버에 접수되지는 않습니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240},{"entry":"오류 보고의 저장된 보고서 탭입니다.","action":"확인할 제목을 선택합니다.","result":"해당 보고서의 내용과 PC 저장·서버 접수 상태를 읽을 수 있습니다."}],
+          ["계정의 오류 보고 설정 확인하기","보고서를 보내려면 로그인과 계정의 오류 보고 수집·전송 동의가 필요합니다. 가입 화면의 동의는 기본 미선택이며, 동의하지 않아도 가입과 앱 이용을 계속할 수 있습니다. 동의 상태를 확인하거나 바꾸려면 오류 보고 → 수집과 전송 → 계정의 오류 보고 설정을 직접 엽니다. 안내문을 읽고 선택 저장을 누릅니다. 나중에는 변경을 저장하지 않고 닫습니다.",{"src":"assets/current/guide-account-report-consent-ko.png","alt":"계정의 오류 보고 설정을 직접 열어 저장된 미동의 상태와 선택 저장·나중에 버튼을 확인하는 화면","caption":"계정의 오류 보고 설정을 직접 연 예시입니다. 현재 저장된 선택을 확인한 뒤 동의 여부를 바꾸고 저장할 수 있습니다.","wide":true,"displayWidth":620,"pixelWidth":1240,"pixelHeight":1240,"annotations":[{"x":3.871,"y":8.387,"width":92.258,"height":8.71,"label":"선택 안내와 현재 상태","description":"계정에 저장된 현재 선택을 확인합니다. 이 예시는 동의하지 않음이며, 동의는 선택 사항입니다."},{"x":3.871,"y":18.71,"width":92.258,"height":5.161,"label":"수집·전송 동의 (선택)","description":"동의하려면 직접 선택합니다. 선택하지 않고 저장하면 동의하지 않음으로 기록됩니다."},{"x":3.871,"y":29.032,"width":92.258,"height":4.516,"label":"수집·전송 안내 전문","description":"서버에서 제공하는 현재 안내문을 펼쳐 읽습니다. 열람만으로 동의하지 않습니다."},{"x":3.871,"y":88.387,"width":19.355,"height":7.097,"label":"나중에","description":"변경을 저장하지 않고 설정을 닫습니다. 앱을 계속 사용할 수 있습니다."},{"x":25.161,"y":88.387,"width":19.355,"height":7.097,"label":"선택 저장","description":"현재 선택을 계정에 저장합니다. 기본 동의는 보고서를 보낼 때마다 반복하지 않습니다."}]},{"entry":"오류 보고 → 수집과 전송 → 계정의 오류 보고 설정","action":"설정을 직접 열어 안내문과 저장된 선택을 확인하고, 필요하면 동의 여부를 바꿔 저장합니다.","result":"선택 저장은 현재 선택을 계정에 반영하고 나중에는 변경 없이 닫습니다. 미동의 상태에서도 앱을 계속 사용할 수 있으며 새 보고서 전송만 제한됩니다."}],
+          ["저장한 내용 확인하기","저장한 제목과 설명을 다시 읽습니다. 관련 화면·앱 버전은 앱 정보 자세히를 펼쳐 확인합니다. 내용 확인 후 보내기를 눌러 보낼 내용을 확인합니다. 로그인이나 오류 보고 설정 안내가 나오면 안내에 따라 진행합니다.",{"src":"assets/current/guide-report-detail-ko.png","alt":"저장된 보고서의 내용, 앱 정보 자세히와 내용 확인 후 보내기 버튼","caption":"저장한 내용을 다시 읽고 앱 정보를 확인한 뒤 내용 확인 후 보내기를 엽니다.","annotations":[{"x":3.243,"y":19.355,"width":16.216,"height":7.097,"label":"목록으로","description":"저장된 보고서 목록으로 돌아갑니다."},{"x":3.243,"y":30.323,"width":91.622,"height":21.935,"label":"저장된 내용","description":"제목·저장 시각·상태·설명을 확인합니다."},{"x":3.243,"y":55.484,"width":91.622,"height":4.516,"label":"앱 정보 자세히","description":"관련 화면·앱 버전·빌드·운영체제 정보를 펼쳐 확인합니다."},{"x":3.243,"y":63.871,"width":19.054,"height":7.097,"label":"내용 확인 후 보내기","description":"보낼 내용과 첨부를 확인하는 화면으로 이동합니다."},{"x":23.919,"y":63.871,"width":19.054,"height":7.097,"label":"PC에서 삭제","description":"PC 사본을 삭제할지 확인합니다. 보낸 보고서 삭제 요청과 다른 동작입니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240},{"entry":"저장된 보고서 → 확인할 보고서의 상세 화면","action":"제목·설명을 확인하고 내용 확인 후 보내기를 누릅니다.","result":"전송할 내용 확인 화면이 열립니다. 보고서로 버튼을 누르면 상세로 돌아갑니다."}],
+          ["보낼 내용과 선택 첨부 확인하기","보낼 내용과 보관 기간을 확인합니다. 보낼 정보 자세히를 펼치면 실제로 보낼 내용을 읽을 수 있습니다. 상세 오류 정보 첨부 (선택)는 주의사항을 읽고 필요한 경우에만 선택합니다. 선택하지 않아도 기본 보고서를 보낼 수 있습니다. 보내지 않으려면 나중에를 누릅니다.",[{"src":"assets/current/guide-age14-report-review-ko.png","alt":"수동 신고의 전송 범위·보관 기간과 이 보고서 전송 버튼","caption":"보낼 내용을 확인한 뒤 이 보고서 전송을 누릅니다.","wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240,"annotations":[{"x":3.243,"y":19.355,"width":16.216,"height":7.097,"label":"보고서로","description":"전송하지 않고 저장된 보고서 상세로 돌아갑니다."},{"x":3.243,"y":40.645,"width":91.622,"height":9.677,"label":"보낼 내용과 보관 기간","description":"작성한 내용·관련 화면 이름·앱 정보와 접수 완료일부터 30일의 서버 보관 기간을 확인합니다."},{"x":3.243,"y":52.581,"width":91.622,"height":4.516,"label":"보낼 정보 자세히","description":"실제로 보낼 내용과 앱 정보를 펼쳐 확인합니다."},{"x":60.811,"y":64.839,"width":16.216,"height":7.097,"label":"이 보고서 전송","description":"확인한 보고서 한 건을 보냅니다."},{"x":78.649,"y":64.839,"width":16.216,"height":7.097,"label":"나중에","description":"전송하지 않고 보고서 상세로 돌아갑니다."}]},{"src":"assets/current/guide-report-review-ko.png","alt":"예기치 않은 종료 보고서의 전송 요약과 선택 가능한 상세 오류 정보 첨부","caption":"종료 보고서에 상세 오류 정보가 있는 경우입니다. 첨부는 기본 미선택이며, 기본 정보만 전송할 수도 있습니다.","annotations":[{"x":3.243,"y":19.355,"width":16.216,"height":7.097,"label":"보고서로","description":"전송하지 않고 보고서 상세로 돌아갑니다."},{"x":3.243,"y":40.645,"width":91.622,"height":9.677,"label":"종료 보고서의 전송 범위","description":"종료 시각·오류·앱 정보와 보고서 30일·상세 오류 정보 7일의 서버 보관 기간을 확인합니다."},{"x":3.243,"y":52.581,"width":91.622,"height":4.516,"label":"보낼 정보 자세히","description":"전송할 오류·앱 정보를 펼쳐 확인합니다."},{"x":3.243,"y":64.839,"width":40.541,"height":8.71,"label":"상세 오류 정보 첨부 (선택)","description":"기본 미선택입니다. 주의사항과 용량을 확인한 뒤 필요한 경우에만 선택합니다."},{"x":3.243,"y":75.484,"width":91.622,"height":3.871,"label":"첨부 전 주의사항","description":"작업 내용이나 개인정보가 포함될 수 있습니다. 내용을 모두 미리 보거나 개인정보를 모두 지운 뒤 보낼 수는 없습니다."},{"x":60.811,"y":85.484,"width":34.054,"height":7.097,"label":"전송 또는 나중에","description":"선택한 범위로 이 보고서 한 건을 전송하거나 전송하지 않고 돌아갑니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240}],{"entry":"보고서 상세 → 내용 확인 후 보내기","action":"보낼 정보·보관 기간을 확인하고 상세 오류 정보 첨부가 필요한 경우에만 선택합니다.","result":"이 보고서 전송을 누를 준비가 됩니다. 나중에는 전송하지 않고 상세로 돌아갑니다."}],
+          ["전송하고 접수 결과 확인하기","이 보고서 전송을 누른 뒤 상세 화면에서 접수 완료 상태와 접수 번호를 확인합니다. 응답을 받지 못해 완료 여부가 불확실하면 같은 보고서의 접수 다시 확인을 이용합니다. 연결이 돌아왔다고 미전송 보고서가 자동으로 보내지지는 않습니다.",{"src":"assets/current/guide-report-received-ko.png","alt":"서버 접수 완료 안내와 예시 접수 번호, PC 삭제·보낸 보고서 삭제 요청 버튼","caption":"접수 완료 상태와 접수 번호를 확인합니다. 서버 접수가 문제 분석·수정 완료를 뜻하지는 않습니다.","annotations":[{"x":3.243,"y":63.548,"width":91.622,"height":7.742,"label":"접수 안내와 번호","description":"접수 완료 안내와 접수 번호를 확인합니다. 문제 분석·수정 완료와 구분합니다."},{"x":25.541,"y":72.903,"width":20.676,"height":7.097,"label":"보낸 보고서 삭제 요청","description":"보낸 보고서와 첨부 자료를 삭제해 달라고 요청하는 확인 화면을 엽니다."},{"x":3.243,"y":72.903,"width":20.676,"height":7.097,"label":"PC에서 삭제","description":"이 PC에 저장한 보고서를 삭제합니다. 이미 보낸 자료는 그대로 남습니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240},{"entry":"보고서의 내용 확인 화면","action":"이 보고서 전송을 누르고 결과를 확인합니다.","result":"접수 성공 시 접수 완료 상태와 접수 번호가 표시됩니다. 분석·수정 완료를 뜻하지 않습니다."}],
+          ["보낸 보고서와 PC 사본 삭제하기","보낸 자료를 삭제하려면 보낸 보고서 삭제 요청을 누르고 안내를 확인합니다. 결과가 불확실하면 삭제 결과 확인을 이용합니다. PC에서 삭제는 이 PC의 사본만 지우며 이미 보낸 자료는 그대로 남습니다. PC 사본을 지우면 이곳에서 접수 확인이나 보낸 보고서 삭제 요청을 할 수 없으므로 필요한 확인을 먼저 마칩니다.",[{"src":"assets/current/guide-report-withdraw-ko.png","alt":"보낸 보고서와 첨부 자료를 삭제하도록 요청하는 확인 화면","caption":"삭제 요청은 보낸 보고서와 첨부 자료에 적용됩니다. PC의 사본은 남습니다.","annotations":[{"x":3.243,"y":84.194,"width":91.622,"height":3.871,"label":"삭제 요청 범위","description":"보낸 보고서와 첨부 자료를 삭제하도록 요청합니다. PC 사본은 남습니다."},{"x":60.811,"y":89.032,"width":16.216,"height":7.097,"label":"취소","description":"삭제를 요청하지 않고 보고서로 돌아갑니다."},{"x":78.649,"y":89.032,"width":16.216,"height":7.097,"label":"삭제 요청","description":"삭제를 요청합니다. 완료를 확인할 때까지 PC의 보고서를 보관합니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240},{"src":"assets/current/guide-report-delete-ko.png","alt":"PC에 저장한 보고서를 삭제하기 전 결과를 확인하는 화면","caption":"PC에서 삭제하면 이곳에서 접수 확인이나 보낸 보고서 삭제 요청을 할 수 없습니다. 필요한 확인을 먼저 마칩니다.","annotations":[{"x":3.243,"y":30.323,"width":91.622,"height":21.935,"label":"삭제할 보고서","description":"삭제할 대상의 제목과 내용을 먼저 확인합니다."},{"x":3.243,"y":74.839,"width":91.622,"height":5.161,"label":"PC 삭제의 범위","description":"PC 사본을 지우면 되돌릴 수 없습니다. 접수 확인과 보낸 보고서 삭제 요청이 필요하다면 먼저 진행합니다."},{"x":60.811,"y":81.935,"width":16.216,"height":7.097,"label":"취소","description":"삭제하지 않고 PC에 보고서를 보관합니다."},{"x":78.649,"y":81.935,"width":16.216,"height":7.097,"label":"삭제","description":"이 PC의 사본 삭제를 확정합니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240}],{"entry":"접수된 보고서 상세","action":"보낸 자료를 지우려면 삭제를 요청하고, PC 사본을 지우려면 PC에서 삭제를 누릅니다.","result":"보낸 자료 삭제 완료를 확인해도 PC의 사본은 남습니다. PC 사본은 따로 삭제합니다."}],
+          ["오류 보고 설정 확인하기","수집과 전송 탭에서 이 PC에 자동 기록을 선택하거나 해제합니다. 켜면 앱 오류로 종료될 때 오류 정보를 이 PC에 기록합니다. 끄면 새 종료 기록을 만들지 않으며, 저장된 보고서와 직접 작성한 신고는 계속 이용할 수 있습니다. 이번 실행에서 사용 불가라면 설정을 바꿀 수 없습니다. 어떤 정보가 저장되나요?를 펼쳐 저장 항목과 PC 보관 기준을 확인하고 저장된 보고서 보기로 목록을 엽니다. 로그인 후 계정의 오류 보고 설정에서 수집·전송 동의도 바꿀 수 있으며, 선택을 바꿔도 이미 보낸 자료가 삭제되지는 않습니다.",{"src":"assets/current/report-settings-ko.png","alt":"이 PC에 자동 기록 선택, 자동 기록 켜짐 상태, PC 보관 기준과 계정의 오류 보고 설정","caption":"이 PC에 자동 기록을 켜면 앱 오류로 종료될 때 기록합니다. 꺼도 기존 보고서와 직접 작성한 신고는 유지되며, 전송은 내용을 확인한 뒤 직접 실행합니다.","annotations":[{"x":25.135,"y":8.387,"width":10.946,"height":7.097,"label":"수집과 전송","description":"오류 기록 수집과 보고서 전송·보관 기준을 확인합니다."},{"x":3.243,"y":25.161,"width":3.784,"height":4.516,"label":"이 PC에 자동 기록","description":"선택하면 앱 오류로 종료될 때 오류 정보를 이 PC에 기록하고, 해제하면 중지합니다. 아래 상태에서 켜짐·꺼짐·이번 실행에서 사용 불가를 확인합니다. 기존 보고서와 직접 작성한 신고는 유지됩니다."},{"x":3.243,"y":46.129,"width":91.622,"height":10.323,"label":"전송과 PC 보관","description":"보고서별로 확인 후 직접 전송합니다. PC의 상세 오류 정보는 최대 7일·총 100 MiB 범위에서 보관합니다."},{"x":3.243,"y":60.323,"width":91.622,"height":4.516,"label":"어떤 정보가 저장되나요?","description":"종료 기록과 직접 작성한 신고의 수집 항목을 펼쳐 확인합니다."},{"x":3.243,"y":68.71,"width":18.514,"height":7.097,"label":"저장된 보고서 보기","description":"이 PC에 저장된 보고서 목록으로 이동합니다."},{"x":3.243,"y":79.677,"width":20.676,"height":7.097,"label":"계정의 오류 보고 설정","description":"현재 계정의 수집·전송 동의를 확인하거나 변경합니다. 로그인 후 표시됩니다."}],"wide":true,"displayWidth":740,"pixelWidth":1480,"pixelHeight":1240},{"entry":"오류 보고 창 → 수집과 전송 탭","action":"이 PC에 자동 기록을 켜거나 끄고, 전송·보관 기준과 저장된 보고서를 확인합니다.","result":"자동 기록 켜짐 또는 꺼짐이 표시되고 이후 새 종료 기록에 적용됩니다. 사용 불가 상태에서는 설정을 바꿀 수 없습니다."}]
+        ],
+        result: "PC에 저장한 보고서를 목록에서 다시 열 수 있습니다. 전송을 선택했다면 해당 보고서의 서버 접수 완료와 접수 번호로 결과를 확인합니다. 서버 접수는 문제의 분석이나 수정이 끝났다는 뜻은 아닙니다.",
+        note: "상세 오류 정보에는 작업 내용이나 개인정보가 포함될 수 있습니다. 내용을 모두 미리 보거나 개인정보를 모두 지운 뒤 보낼 수는 없습니다. 첨부는 필요한 경우에만 선택합니다.",
+        noteTitle: "첨부 전 확인",
+        noteLabel: "확인할 사항"
+      }
+    ]
+  },
+  {
+    id: "legal",
+    title: "안전·라이선스",
+    description: "장비 사용과 소프트웨어 안내",
+    icon: "info",
     topics: [
       {
         id: "safety-guidelines",
@@ -42,445 +625,19 @@ const categories = [
         criticalWarningLabel: "이상이 있으면 즉시 사용을 중단하십시오",
         criticalWarning: "제품이 비정상적으로 뜨겁거나 부풀고, 연기·이상한 냄새·액체 누출·소음이 발생하거나 제품과 충전 포트가 물에 젖은 경우 즉시 사용과 충전을 중단하고 전원을 끄십시오. 손상된 제품을 다시 충전하거나 임의로 분해하지 마십시오.",
         stepsTitle: "안전 수칙",
-        covers: ["사용 전 제품과 작업 공간 점검", "안전한 착용과 사용 방법", "충전·보관·폐기 및 이상 발생 시 조치"],
-        prerequisites: ["제품을 사용하거나 충전하기 전에 본 지침 전체 읽기", "제품 본체, 글러브 원단, 손목 고정부와 USB Type-C 포트 상태 확인", "주변 사람이나 물체와 충돌하지 않는 작업 공간 확보"],
+        covers: ["사용 전 제품과 작업 공간 점검","안전한 착용과 사용 방법","충전·보관·폐기 및 이상 발생 시 조치"],
+        prerequisites: ["제품을 사용하거나 충전하기 전에 본 지침 전체 읽기","제품 본체, 글러브 원단, 손목 고정부와 USB Type-C 포트 상태 확인","주변 사람이나 물체와 충돌하지 않는 작업 공간 확보"],
         steps: [
-          ["사용 전 점검", "제품 본체, 글러브 원단, 손목 고정부와 USB Type-C 포트에 손상이 없는지 확인합니다. 포트와 연결 단자에 이물질이나 습기가 없어야 하며, 지정된 글러브·동글·트래커와 부속품만 사용하십시오. 연결 장치를 탈착할 때는 먼저 제품 전원을 끄십시오."],
-          ["착용 및 사용", "손목 고정부를 지나치게 조이지 마십시오. 손 저림, 통증 또는 피부색 변화가 나타나면 즉시 제품을 벗으십시오. 제품을 물, 습기, 직사광선, 화기 또는 고온 환경에 노출시키지 말고, 착용 중 불편함이나 어지러움이 발생하면 사용을 중단하고 휴식을 취하십시오."],
-          ["사용 공간과 충돌 예방", "사용하기 전에 주변 사람, 장애물과 케이블을 정리하고 손과 팔을 움직일 수 있는 충분한 공간을 확보하십시오. 트래킹 중에는 주변 물체와 충돌하거나 케이블에 걸리지 않도록 주의하고, 장비 상태를 확인할 때는 움직임을 멈춘 뒤 화면을 확인하십시오."],
-          ["충전과 배터리", "상태가 양호한 일반 USB Type-C 케이블과 MOTI 제품의 정격에 맞는 전원 공급 장치를 사용하십시오. 별도의 전용 충전 케이블은 필요하지 않습니다. 충전 중인 제품을 장시간 방치하거나 불에 타기 쉬운 물체 위와 밀폐된 공간에서 충전하지 마십시오. 제품이 젖었거나 손상된 상태에서는 충전하지 말고, 충전이 끝나면 케이블을 분리하십시오."],
-          ["보관 및 폐기", "직사광선과 고온·다습한 장소를 피해 어린이나 반려동물이 만질 수 없는 곳에 보관하십시오. 장기간 사용하지 않을 때는 배터리가 완전히 방전되지 않도록 정기적으로 상태를 확인하고, 제품과 배터리는 지역 전자제품 및 배터리 수거 규정에 따라 지정된 장소에 폐기하십시오."]
+          ["사용 전 점검","제품 본체, 글러브 원단, 손목 고정부와 USB Type-C 포트에 손상이 없는지 확인합니다. 포트와 연결 단자에 이물질이나 습기가 없어야 하며, 지정된 글러브·동글·트래커와 부속품만 사용하십시오. 연결 장치를 탈착할 때는 먼저 제품 전원을 끄십시오.",null,{"entry":"제품 본체·글러브 원단·손목 고정부·USB Type-C 포트","action":"손상·이물질·습기를 확인하고 연결 장치를 탈착하기 전에 전원을 끕니다.","result":"이상이 있으면 사용하지 않습니다. 제품 라벨과 공식 설명서도 함께 확인합니다."}],
+          ["착용 및 사용","손목 고정부를 지나치게 조이지 마십시오. 손 저림, 통증 또는 피부색 변화가 나타나면 즉시 제품을 벗으십시오. 제품을 물, 습기, 직사광선, 화기 또는 고온 환경에 노출시키지 말고, 착용 중 불편함이나 어지러움이 발생하면 사용을 중단하고 휴식을 취하십시오.",null,{"entry":"착용한 손과 손목 고정부","action":"과도하게 조이지 않고 불편함이나 피부 변화를 확인합니다.","result":"손 저림·통증·피부색 변화가 있으면 즉시 벗고 사용을 중단합니다."}],
+          ["사용 공간과 충돌 예방","사용하기 전에 주변 사람, 장애물과 케이블을 정리하고 손과 팔을 움직일 수 있는 충분한 공간을 확보하십시오. 트래킹 중에는 주변 물체와 충돌하거나 케이블에 걸리지 않도록 주의하고, 장비 상태를 확인할 때는 움직임을 멈춘 뒤 화면을 확인하십시오.",null,{"entry":"사용자 주변의 사람·물체·케이블","action":"손과 팔을 움직일 공간을 확보하고 상태를 확인할 때는 움직임을 멈춥니다.","result":"동작 범위 안의 장애물과 케이블 걸림을 줄인 뒤 사용합니다."}],
+          ["충전과 배터리","상태가 양호한 일반 USB Type-C 케이블과 MOTI 제품의 정격에 맞는 전원 공급 장치를 사용하십시오. 별도의 전용 충전 케이블은 필요하지 않습니다. 충전 중인 제품을 장시간 방치하거나 불에 타기 쉬운 물체 위와 밀폐된 공간에서 충전하지 마십시오. 제품이 젖었거나 손상된 상태에서는 충전하지 말고, 충전이 끝나면 케이블을 분리하십시오.",null,{"entry":"충전 케이블·포트·전원 공급 장치·충전 장소","action":"제품 정격과 케이블 상태를 확인하고 젖거나 손상된 제품은 충전하지 않습니다.","result":"충전 중 상태를 확인하고 끝나면 케이블을 분리합니다."}],
+          ["보관 및 폐기","직사광선과 고온·다습한 장소를 피해 어린이나 반려동물이 만질 수 없는 곳에 보관하십시오. 장기간 사용하지 않을 때는 배터리가 완전히 방전되지 않도록 정기적으로 상태를 확인하고, 제품과 배터리는 지역 전자제품 및 배터리 수거 규정에 따라 지정된 장소에 폐기하십시오.",null,{"entry":"보관 장소 / 지역 전자제품·배터리 수거 안내","action":"직사광선·고온다습한 곳을 피하고 폐기 시 지역 수거 규정을 확인합니다.","result":"사용·보관 조건은 제품 라벨과 공식 설명서 기준으로 확인합니다."}]
         ],
         result: "사용 전 점검이 완료되고 제품과 작업 공간에 손상, 습기, 과열 또는 충돌 위험이 없어야 합니다. 하나라도 이상이 있으면 제품을 사용하지 마십시오.",
-        note: "제품 라벨과 함께 제공된 MOTI 공식 설명서의 정격 전압, 사용·충전 온도 및 보관 조건을 우선하십시오. 이상이 발견되면 제품을 임의로 수리하거나 분해하지 말고 Quester 지원팀에 문의하십시오."
-      }
-    ]
-  },
-  {
-    id: "getting-started",
-    title: "시작하기",
-    description: "설치부터 화면 이해까지",
-    icon: "rocket",
-    topics: [
-      {
-        id: "installation",
-        title: "설치와 앱 실행",
-        useCases: ["UC-001"],
-        summary: "MOTI Studio를 사용할 PC 환경을 확인하고 프로그램을 설치한 뒤 Hand Metrics 기본 화면까지 정상적으로 실행합니다.",
-        covers: ["지원 운영체제와 필수 하드웨어", "설치 파일 실행과 설치 위치", "Hand Metrics 기본 화면과 정상 실행 확인"],
-        prerequisites: ["MOTI Studio 설치 파일", "관리자 권한을 사용할 수 있는 PC", "연결할 장비와 사용 가능한 USB 포트"],
-        steps: [
-          ["시스템 요구사항 확인", "운영체제, 그래픽 환경과 연결할 장비가 요구사항을 만족하는지 확인합니다."],
-          ["프로그램 설치", "설치 파일을 실행하고 안내에 따라 설치를 완료합니다.", { src: "assets/1.%20download.png", alt: "MOTI Studio 설치 프로그램의 추가 작업 선택 화면" }],
-          ["첫 실행 확인", "MOTI Studio를 실행해 Hand Metrics 기본 화면과 상단의 Hand Metrics, Live View, Teleoperation 탭이 표시되는지 확인합니다.", { src: "assets/2.%20hand_matrics.png", alt: "MOTI Studio 첫 실행 시 표시되는 Hand Metrics 화면" }]
-        ],
-        result: "MOTI Studio가 오류 없이 실행되고 Hand Metrics 기본 화면이 표시됩니다.",
-        note: "실행 직후 오류가 발생하면 Quester 팀에 문의바랍니다."
+        note: "제품 라벨과 함께 제공된 MOTI 공식 설명서의 정격 전압, 사용·충전 온도 및 보관 조건을 우선하십시오. 이상이 발견되면 제품을 임의로 수리하거나 분해하지 말고 Quester 지원팀에 문의하십시오.",
+        stepDetailLabels: {"entry":"확인 위치","action":"확인할 내용","result":"판단 기준"}
       },
-      {
-        id: "interface-modes",
-        title: "화면 구성과 동작 모드",
-        useCases: ["UC-002"],
-        summary: "주요 페이지를 이해하고 현재 지원되는 Tracker mode에서 작업을 시작합니다.",
-        hideOverview: true,
-        hidePrerequisites: true,
-        hideResult: true,
-        stepsTitle: "화면 및 동작 모드",
-        noteTitle: "지원 상태",
-        noteLabel: "현재 제공 범위",
-        covers: ["상단 페이지 탭과 Live View Inspector", "Live View 하단 Timeline", "Tracker mode 작업 흐름"],
-        prerequisites: ["MOTI Studio 실행", "Tracker mode 확인", "사용할 추적 장비 준비"],
-        steps: [
-          ["Live View 열기", "상단 탭에서 Live View로 이동해 3D View, Inspector와 하단 Timeline의 위치를 확인합니다.", [
-            { src: "assets/3.%20live_view.png", alt: "MOTI Studio Live View 화면", caption: "Live View에서는 추적 장비와 손 모델을 3D 공간에서 확인하고 화면 구도를 조작할 수 있습니다." },
-            { src: "assets/5.%20timeline.png", alt: "Live View 하단 Timeline", caption: "하단 Timeline에서 동작을 녹화하고 프레임 탐색, 재생, 저장과 CSV Export를 실행합니다." }
-          ]],
-          ["모드 확인", "현재 지원되는 동작 모드는 Tracker mode입니다. Camera mode는 아직 구현되지 않았으므로 사용하지 않습니다."],
-          ["Tracker mode 선택", "Live View의 Operation Mode가 Tracker mode인지 확인합니다.", { src: "assets/6.%20tracker_mode.png", alt: "Tracker mode 선택 영역", caption: "Tracker mode에서는 Binding과 Calibration을 사용해 추적 장비 바인딩과 글러브 캘리브레이션을 진행합니다. Camera mode는 현재 미구현 기능입니다." }]
-        ],
-        result: "Tracker mode에서 바인딩, 캘리브레이션, 트래킹과 Timeline 작업을 진행할 수 있습니다.",
-        note: "Camera mode는 현재 미구현 기능입니다. 정식 지원 전까지 기본값인 Tracker mode를 사용하세요."
-      }
-    ]
-  },
-  {
-    id: "devices",
-    title: "장비 연결",
-    description: "추적 장비 준비와 상태 확인",
-    icon: "cable",
-    topics: [
-      {
-        id: "device-discovery",
-        title: "장비 연결과 상태 확인",
-        useCases: ["UC-006", "UC-007", "UC-023"],
-        summary: "연결된 글러브와 OpenVR 추적 장비가 자동으로 인식되는지 확인합니다.",
-        covers: ["OpenVR 장비 자동 갱신", "글러브 자동 연결·재시도", "장비별 연결·추적 상태 확인"],
-        prerequisites: ["사용할 장비의 전원 켜기", "USB 동글과 유선 장비 연결", "트래커 Runtime 실행"],
-        steps: [
-          ["장비 연결", "글러브 동글을 연결하고 OpenVR Runtime과 사용할 추적 장비를 준비합니다.", [
-            { src: "assets/7.%20connect_dongle.png?v=20260716-2", alt: "PC USB 포트에 글러브 동글을 연결하는 모습", caption: "글러브 동글을 PC의 사용 가능한 USB 포트에 끝까지 연결합니다." },
-            { src: "assets/8.%20wear_glove.png", alt: "MOTI 글러브를 손에 착용한 모습", caption: "손가락 부분과 손목 고정부가 느슨하지 않도록 글러브를 밀착해 착용하고 센서 모듈이 안정적으로 고정되었는지 확인합니다." }
-          ]],
-          ["자동 인식 확인", "트래커, 베이스 스테이션, HMD, 컨트롤러와 글러브가 자동으로 목록에 나타나는지 확인합니다.", { src: "assets/9.%20check_device.png", alt: "Task Panel의 Devices 탭에 인식된 장비 목록", caption: "Devices 탭에서 장비 종류별 인식 수, ready·pose 상태와 배터리 잔량을 확인합니다. 사용할 글러브와 추적 장비가 모두 목록에 표시되어야 합니다." }],
-          ["장비 상태 확인", "Devices 탭에서 사용할 글러브와 추적 장비의 연결·추적 상태를 확인합니다."]
-        ],
-        result: "사용할 모든 장비가 목록에 나타나고 준비 상태를 확인할 수 있습니다.",
-        note: "모든 장비를 한 번에 갱신하는 공통 버튼은 없습니다. OpenVR 장비와 글러브는 자동 갱신됩니다. Camera mode는 현재 미구현입니다."
-      },
-      {
-        id: "camera",
-        title: "카메라 연결과 Preview (미구현)",
-        useCases: ["UC-003", "UC-004", "UC-005"],
-        summary: "Camera mode와 카메라 연결·Preview 기능은 현재 제공되지 않습니다.",
-        covers: ["Camera mode 구현 상태", "카메라 목록 갱신", "카메라 연결과 Preview"],
-        prerequisites: ["현재 사용할 수 없음"],
-        steps: [
-          ["구현 상태 확인", "Camera mode, 카메라 목록 갱신, 연결·해제와 영상 Preview는 현재 미구현 기능입니다."]
-        ],
-        result: "현재 배포판에서는 Camera mode를 사용할 수 없습니다.",
-        note: "기능이 정식으로 제공된 이후 실제 연결 절차와 Preview 화면을 업데이트할 예정입니다."
-      }
-    ]
-  },
-  {
-    id: "calibration",
-    title: "손 설정과 캘리브레이션",
-    description: "트래킹 전 필수 설정",
-    icon: "crosshair",
-    topics: [
-      {
-        id: "binding",
-        title: "추적 장비–글러브 바인딩",
-        useCases: ["UC-008", "UC-009"],
-        summary: "자동으로 좌우가 구분된 글러브에 Binding Workbench에서 트래커 또는 컨트롤러를 pose source로 연결합니다.",
-        covers: ["글러브 좌우 자동 인식", "트래커·컨트롤러 바인딩", "저장·해제와 Undo/Redo"],
-        prerequisites: ["글러브와 동글 연결", "트래커 또는 컨트롤러 인식 완료"],
-        steps: [
-          ["Workbench 열기", "Devices 탭에서 Binding Setup을 눌러 Binding Workbench를 엽니다.", { src: "assets/10.%20binding_button.png", alt: "Devices 탭의 Binding Setup 버튼", caption: "Task Panel의 Devices 탭에서 Binding Setup을 선택해 장비 관계 설정 화면을 엽니다." }],
-          ["추적 장비 연결", "자동 인식된 글러브와 사용할 트래커 또는 컨트롤러를 선택해 연결합니다.", [
-            { src: "assets/11.%20binding_setup.png", alt: "바인딩 전 글러브와 트래커가 표시된 Binding Setup 화면", caption: "왼쪽의 글러브와 오른쪽의 추적 장비가 Unbound 상태로 표시됩니다. 연결할 글러브와 트래커 또는 컨트롤러를 차례로 선택합니다." },
-            { src: "assets/12.%20binding_complete.png", alt: "글러브와 트래커 연결이 완료된 Binding Setup 화면", caption: "바인딩이 완료되면 글러브와 추적 장비 사이에 연결선이 나타나고 글러브 카드에 연결된 장비 이름이 표시됩니다." }
-          ]],
-          ["바인딩 저장", "연결 결과를 저장하고 필요하면 Undo, Redo 또는 해제를 사용합니다.", { src: "assets/13.%20save_button.png", alt: "Binding Setup의 Save 버튼", caption: "연결 관계를 확인한 뒤 Save를 눌러 바인딩 결과를 저장하고 작업 화면으로 돌아갑니다." }]
-        ],
-        result: "글러브에 선택한 추적 장비가 pose source로 저장되어 바인딩 상태로 표시됩니다.",
-        note: "글러브 Left/Right는 동글 장치 정보로 자동 구분됩니다. 사용자가 side를 지정하거나 별도로 확인할 필요가 없습니다."
-      },
-      {
-        id: "glove-attachment",
-        title: "글러브 부착 설정",
-        useCases: ["UC-024"],
-        summary: "트래커나 컨트롤러가 손에 부착된 위치와 회전을 3D Preview에서 조정합니다.",
-        covers: ["손과 장비 종류 선택", "장착 Preset 적용", "위치·회전 미세 조정과 저장"],
-        prerequisites: ["트래커–글러브 바인딩 완료", "실제 장비 부착 완료", "3D View에서 손과 장비 확인"],
-        steps: [
-          ["대상 선택", "Devices 탭에서 Attachment Setup을 연 뒤 설정할 손과 부착된 장비 종류를 선택합니다.", [
-            { src: "assets/14.%20attachment_setup_button.png", alt: "Devices 탭의 Attachment Setup 버튼", caption: "Task Panel의 Devices 탭에서 Attachment Setup을 눌러 부착 설정 Workbench를 엽니다." },
-            { src: "assets/15.%20select_hand%26device.png", alt: "부착 설정의 손 방향과 장비 종류 선택 항목", caption: "Side에서 설정할 손을 선택하고 Device Type에서 실제로 부착한 Tracker, Controller 또는 Generic 장비를 선택합니다." }
-          ]],
-          ["Preset 적용", "3D Preview에서 트래커나 컨트롤러를 더블클릭해 장비를 집어 든 뒤, 실제 부착 방식과 가장 가까운 Mount Preset으로 옮겨 클릭해 부착합니다.", { src: "assets/16.%20select_preset.png", alt: "Mount Preset이 적용된 Attachment Workbench", caption: "트래커나 컨트롤러를 더블클릭하면 장비를 집어 든 배치 상태가 됩니다. 원하는 Mount Preset으로 옮겨 클릭해 부착한 뒤 손과 장비의 기준 위치를 확인합니다." }],
-          ["미세 조정", "3D Preview를 보며 위치와 회전을 조정한 뒤 저장합니다.", { src: "assets/17.%20gizmo_control.png", alt: "Attachment Workbench의 회전 Gizmo", caption: "장비에 표시된 Gizmo의 축과 회전 링을 조작해 위치와 각도를 실제 부착 상태에 맞춘 뒤 결과를 저장합니다." }]
-        ],
-        result: "3D 손 모델과 실제 부착 장비의 기준 위치가 자연스럽게 일치합니다.",
-        note: "큰 오차는 Preset을 다시 선택하고, 작은 오차만 위치·회전 값으로 조정하는 것이 좋습니다."
-      },
-      {
-        id: "glove-calibration",
-        title: "캘리브레이션 5단계와 핀치 보정",
-        useCases: ["UC-010", "UC-026"],
-        summary: "대상 글러브에서 Hinge Optimization, Fist Calibration, Thumb Range, Flat, Tracking Start를 순서대로 진행하고, 필요한 경우 핀치 동작을 추가로 보정한 뒤 결과를 프로필로 저장합니다.",
-        covers: ["캘리브레이션 5단계", "단계별 자세와 동작", "선택 핀치 보정", "프로필 생성·선택·갱신·이름 변경·삭제"],
-        prerequisites: ["글러브 연결과 자동 인식", "센서 데이터 정상 수신", "안내 자세를 취할 수 있는 공간"],
-        steps: [
-          ["캘리브레이션 시작", "Calibration 탭에서 대상 글러브를 선택하고 New profile을 누릅니다. Workflow에 표시되는 5단계를 위에서부터 순서대로 진행합니다.", { src: "assets/18.%20calibration_panel.png", alt: "최신 Calibration 패널의 5단계 Workflow", caption: "최신 Workflow는 Hinge Optimization, Fist Calibration, Thumb Range, Flat, Tracking Start의 5단계로 구성됩니다." }],
-          ["1. Hinge Optimization", "Start Hinge Optimization을 누른 뒤 손가락을 끝까지 쥐었다가 펴는 동작을 일정한 속도로 반복합니다. 손목과 팔은 가능한 한 고정하고 손가락 관절만 움직이세요. 1단계가 done으로 표시되고 2단계가 next로 바뀌면 다음 단계로 이동합니다.", { src: "assets/23.%20hinge_motion.png", alt: "손가락을 쥐었다 펴는 Hinge Optimization 동작", caption: "손가락을 충분히 쥐고 펴는 동작을 반복합니다. 진행 조건을 충족하면 다음 단계가 활성화됩니다." }],
-          ["2. Fist Calibration", "Start Fist Capture를 누르고 주먹을 계속 쥔 상태에서 아래팔을 천천히 회전합니다. 손등이 위를 향하는 자세와 손바닥이 위를 향하는 자세를 번갈아 반복하세요. 손목을 꺾거나 주먹으로 원을 그리지 말고, 팔꿈치에서 주먹까지 이어지는 축을 중심으로 아래팔 전체를 돌립니다. 유효한 동작이 충분히 수집되면 계산과 적용이 자동으로 진행됩니다.", [
-            { src: "assets/19.%20fist_calivration_panel.png", alt: "Fist Calibration 단계의 Start Fist Capture 버튼", caption: "Hinge Optimization이 done으로 표시되고 Fist Calibration이 next 상태가 되면 Start Fist Capture를 누릅니다." },
-            { src: "assets/62.%20fist_motion.png", alt: "주먹을 쥐고 손등과 손바닥이 번갈아 위를 향하도록 아래팔을 회전하는 동작", caption: "주먹을 펴지 않은 채 손등이 위인 자세와 손바닥이 위인 자세 사이를 천천히 왕복합니다." }
-          ]],
-          ["3. Thumb Range", "Start Thumb Range를 누른 뒤 나머지 네 손가락은 편 상태로 유지합니다. 엄지를 손바닥 안쪽으로 최대한 구부렸다가 바깥쪽으로 충분히 펴는 동작을 천천히 반복하세요. 손목을 돌리거나 다른 손가락을 함께 움직이지 말고 엄지만 움직입니다. 진행 표시의 movement와 coverage가 충분히 채워지면 Finish Thumb Range를 눌러 범위를 계산합니다.", [
-            { src: "assets/63.%20thumb_range_panel.png", alt: "Thumb Range 단계의 Start Thumb Range 버튼과 진행 표시", caption: "Fist Calibration이 done으로 표시되고 Thumb Range가 next 상태가 되면 Start Thumb Range를 누릅니다. movement와 coverage에서 수집 진행 상황을 확인할 수 있습니다." },
-            { src: "assets/64.%20thumb_range_motion.png", alt: "엄지를 손바닥 안쪽으로 구부렸다가 바깥쪽으로 펴는 Thumb Range 동작", caption: "나머지 손가락을 편 채 엄지를 손바닥 안쪽으로 구부렸다가 다시 바깥쪽으로 펴는 동작을 반복합니다." }
-          ]],
-          ["4. Flat", "Start Flat을 누른 뒤 손가락을 모아 편 상태로 손바닥 전체를 평평한 면에 댑니다. 화면의 유지 시간이 완료될 때까지 손을 움직이지 마세요.", [
-            { src: "assets/20.%20flat_pose.png", alt: "Flat 단계의 Start Flat 버튼", caption: "Thumb Range가 done으로 표시되고 Flat이 next 상태가 되면 Start Flat을 누릅니다." },
-            { src: "assets/24.%20flat_motion.png", alt: "손바닥 전체를 평평한 면에 대고 유지하는 Flat 자세", caption: "손가락을 모아 펴고 손바닥 전체가 바닥에 닿은 상태를 안정적으로 유지합니다." }
-          ]],
-          ["5. Tracking Start", "Flat 단계가 완료되면 Start Tracking을 누릅니다. Tracking Start가 done 또는 Ready to track으로 표시되는지 확인한 뒤 손가락을 자연스럽게 움직여 3D 손 모델이 같은 동작을 따라가는지 확인합니다."],
-          ["선택: Pinch Adjustment", "엄지와 다른 손가락을 맞댔을 때 3D 손 모델의 손끝 위치가 어긋나는 경우에만 사용합니다. Enable pinch adjustment를 켠 뒤 엄지와 검지, 중지, 약지, 소지를 차례로 가볍게 맞댑니다. 손끝끼리 세게 누르지 말고 자연스럽게 닿은 자세를 유지한 채 해당 Capture 버튼을 누르세요. 네 조합이 모두 수집되어 4/4가 되면 Calculate를 누르고, Preview로 결과를 확인한 다음 Apply를 누릅니다. 다시 진행하려면 Reset Pinch Adjustment를 사용합니다.", [
-            { src: "assets/65.%20pinch_adjust_panel.png", alt: "엄지와 네 손가락의 핀치 위치를 수집하는 Optional Pinch Adjustment 패널", caption: "T-I는 엄지-검지, T-M은 엄지-중지, T-R은 엄지-약지, T-L은 엄지-소지를 뜻합니다. 네 조합을 각각 한 번씩 수집합니다." },
-            { src: "assets/66.%20pinch1.png", alt: "엄지와 검지 끝을 맞대는 T-I 핀치 자세", caption: "T-I: 엄지와 검지 끝을 자연스럽게 맞대고 Capture T-I를 누릅니다. 나머지 손가락은 편안하게 펴세요." },
-            { src: "assets/67.%20pinch2.png", alt: "엄지와 중지 끝을 맞대는 T-M 핀치 자세", caption: "T-M: 엄지와 중지 끝을 자연스럽게 맞대고 Capture T-M을 누릅니다." },
-            { src: "assets/68.%20pinch3.png", alt: "엄지와 약지 끝을 맞대는 T-R 핀치 자세", caption: "T-R: 엄지와 약지 끝을 자연스럽게 맞대고 Capture T-R을 누릅니다." },
-            { src: "assets/69.%20pinch4.png", alt: "엄지와 소지 끝을 맞대는 T-L 핀치 자세", caption: "T-L: 엄지와 소지 끝을 자연스럽게 맞대고 Capture T-L을 누릅니다." }
-          ]],
-          ["프로필 저장", "5단계가 모두 done이고 Ready to track이 표시되는지 확인합니다. 선택 핀치 보정을 사용했다면 Apply까지 완료한 뒤 Profile name에 구분하기 쉬운 이름을 입력하고 Save를 누릅니다. 기존 프로필을 다시 보정한 경우에는 같은 위치에서 변경 결과를 저장합니다.", { src: "assets/22.%20save_profile.png", alt: "캘리브레이션 완료 상태와 프로필 이름 및 Save 버튼이 표시된 최신 패널", caption: "Calibration status에서 Fist calibration, Thumb range, Flat hand hold, Tracking start 상태를 확인한 뒤 Profile name을 입력하고 Save를 눌러 결과를 저장합니다. 선택 핀치 보정은 필요한 경우에만 수행합니다." }]
-        ],
-        result: "글러브 Pose가 정상적으로 계산되고 저장된 프로필을 다음 실행에서 다시 적용할 수 있습니다.",
-        note: "단계가 진행되지 않거나 결과가 잘못되면 대상 글러브를 다시 확인하고 해당 단계를 다시 실행하세요. Fist Calibration 중에는 주먹을 펴지 말고 손목을 위아래 또는 좌우로 꺾지 마세요."
-      }
-    ]
-  },
-  {
-    id: "workflows",
-    title: "트래킹과 주요 작업",
-    description: "실시간 모션 확인과 활용",
-    icon: "activity",
-    topics: [
-      {
-        id: "tracking",
-        title: "트래킹 시작과 상태 확인",
-        useCases: ["UC-011"],
-        summary: "바인딩과 캘리브레이션을 완료한 뒤 트래킹을 시작하고 실시간 손 움직임을 확인합니다.",
-        covers: ["트래킹 시작 전 준비 상태", "Running·Error 상태 확인", "실시간 손 움직임 확인"],
-        prerequisites: ["추적 장비 바인딩 완료", "필요한 캘리브레이션 완료"],
-        steps: [
-          ["준비 상태 확인", "Binding과 Calibration 설정을 완료했는지 확인합니다.", { src: "assets/26.%20check_bind%26cal.png", alt: "Tracker mode와 Binding 및 Calibration 준비 배지", caption: "상단에서 Tracker mode가 선택되어 있고 Binding과 Calibration 배지가 준비 상태로 표시되는지 확인합니다." }],
-          ["트래킹 준비", "Calibration Workflow가 완료되어 Tracking ready 상태인지 확인합니다.", { src: "assets/27.%20tracking_start.png", alt: "Calibration Workflow의 Tracking ready 상태", caption: "대상 글러브와 적용할 프로필을 선택한 뒤 Hinge, Flat pose 단계가 done이고 Tracking ready가 ready로 표시되는지 확인합니다. 다시 진행해야 할 때는 Retry tracking을 사용합니다." }],
-          ["상태 확인", "Live View에서 손 움직임이 실시간으로 반영되는지 점검합니다.", { src: "assets/28.%20check_liveview.png", alt: "트래킹된 손과 부착 장비가 표시된 Live View", caption: "Live View로 이동해 실제 손의 위치와 손가락 움직임이 3D 손 모델에 자연스럽게 반영되는지 확인합니다." }]
-        ],
-        result: "손 움직임이 Live View에 실시간으로 반영되고 상태가 Running으로 표시됩니다.",
-        note: "Error 상태가 표시되면 장비 바인딩과 GHOST 상태를 확인한 뒤 앱을 다시 실행하세요."
-      },
-      {
-        id: "live-view",
-        title: "3D View와 객체 관리",
-        useCases: ["UC-014", "UC-027"],
-        summary: "3D View를 이동·회전·확대하고 장면 객체를 선택해 이름과 표시 상태를 관리합니다.",
-        covers: ["카메라 이동·회전·확대", "장면 객체 선택", "객체 이름과 종류별 표시 설정"],
-        prerequisites: ["Live View 페이지 열기", "하나 이상의 장비 인식", "필요하면 트래킹 시작"],
-        steps: [
-          ["View 조작", "마우스와 키보드로 장면을 회전, 이동, 확대해 원하는 구도를 만듭니다.", { src: "assets/29.%20adjust_view.png", alt: "장비와 손이 함께 표시된 MOTI Studio Live View", caption: "Live View에서 마우스로 장면을 회전·이동하고 휠로 확대·축소해 확인할 손과 장비가 잘 보이는 구도를 만듭니다." }],
-          ["객체 선택", "확인할 글러브, 트래커 또는 다른 장면 객체를 선택합니다.", { src: "assets/30.%20select_hand.png", alt: "Live View에서 선택된 손과 Object Properties", caption: "Live View의 손이나 장비를 클릭합니다. 선택되면 노란색 경계 상자가 나타나고 오른쪽 Object Properties에 종류, 식별자, 상태와 이름이 표시됩니다." }],
-          ["이름과 표시 관리", "객체 이름과 종류별 표시 옵션을 작업 목적에 맞게 조정합니다.", { src: "assets/31.%20device_rename.png", alt: "선택한 손의 Edit Object Name 팝업", caption: "Object Properties의 이름 편집 버튼을 누르고 새 이름을 입력한 뒤 Save를 선택합니다. 장비 목록의 Visible 옵션으로 필요한 객체만 화면에 표시할 수 있습니다." }]
-        ],
-        result: "필요한 장비와 손 모델이 구분 가능한 이름과 원하는 구도로 표시됩니다.",
-        note: "객체가 너무 많으면 사용하지 않는 종류를 숨겨 장면을 단순하게 유지하세요."
-      },
-      {
-        id: "hand-metrics",
-        title: "Hand Metrics 확인",
-        useCases: ["UC-015"],
-        summary: "왼손과 오른손의 데이터 상태와 3D 손 움직임을 확인해 트래킹 품질을 점검합니다.",
-        covers: ["좌우 손 데이터 상태", "기본 스켈레톤의 움직임", "실험용 손 메쉬 표시"],
-        prerequisites: ["글러브 연결과 자동 인식", "트래킹 또는 유효한 손 Pose"],
-        steps: [
-          ["페이지 열기", "Hand Metrics 페이지로 이동해 좌우 손 Pane을 확인합니다.", { src: "assets/32.%20hand_metrics_overview.png", alt: "좌우 손 Pane이 표시된 Hand Metrics 전체 화면", caption: "상단에서 Hand Metrics 탭을 선택하면 왼쪽과 오른쪽 손을 각각 확인할 수 있는 Pane과 손 데이터 상태가 표시됩니다. 손은 기본적으로 스켈레톤으로 표시되며, 이 이미지의 메쉬 표시는 실험 기능을 선택한 예시입니다." }],
-          ["상태 확인", "각 손의 Tracking 또는 Waiting 상태를 확인합니다.", [
-            { src: "assets/33.%20Tracking.png", alt: "초록색 점과 Tracking 상태 표시", caption: "초록색 Tracking은 해당 손의 유효한 Pose 데이터가 수신되고 있음을 의미합니다.", compact: true },
-            { src: "assets/34.%20wating.png", alt: "노란색 점과 Waiting 상태 표시", caption: "노란색 Waiting은 해당 손의 유효한 Pose 데이터를 기다리는 상태입니다. 글러브 연결, 프로필과 트래킹 준비 상태를 확인하세요.", compact: true }
-          ]],
-          ["손 움직임 확인", "좌우 손가락을 움직여 기본 스켈레톤의 자세가 실제 움직임과 자연스럽게 일치하는지 확인합니다.", { src: "assets/35.%20check_hand_metrics.png", alt: "손가락 움직임이 스켈레톤으로 표시된 Hand Metrics 화면", caption: "실제 손가락을 천천히 움직이며 해당 손 Pane의 스켈레톤이 같은 방향과 자세로 자연스럽게 반응하는지 확인합니다." }]
-        ],
-        result: "좌우 손의 데이터 상태와 3D 모델 움직임을 통해 트래킹 품질을 판단할 수 있습니다.",
-        note: "손 메쉬는 아직 개발 중인 실험 기능입니다. 일반적인 트래킹 확인에는 기본 스켈레톤을 사용하세요. Viewport Settings의 Glove Render에서 Mesh 또는 Both를 선택할 수 있지만 형태가 부정확하게 표시될 수 있습니다."
-      },
-      {
-        id: "teleoperation",
-        title: "Teleoperation 설정과 송신",
-        useCases: ["UC-028"],
-        summary: "한 손 또는 두 손의 트래킹 데이터를 로봇 핸드 동작으로 변환해 확인하고, 손별로 설정한 Command UDP Endpoint 또는 Isaac Sim으로 송신합니다.",
-        covers: ["한 손·두 손 입력 선택과 상태 확인", "OmniHand 모델 선택과 동작 확인", "좌우 Command UDP Endpoint 저장", "MQP1·MQP2 패킷 이해", "Isaac Sim 수신 시험"],
-        prerequisites: ["글러브 연결과 유효한 손 트래킹", "UDP 수신 프로그램 또는 Isaac Sim 실행", "사용할 UDP IP와 Port 확인"],
-        steps: [
-          ["입력 모드 선택", "상단의 Teleoperation 페이지를 열고 오른쪽 Teleop 탭에서 Mode를 선택합니다. One Hand에서는 Input Hand의 Left 또는 Right를 선택하고 Input이 LIVE인지 확인합니다. Two Hands에서는 Left Hand와 Right Hand가 모두 LIVE인지 확인합니다. 양손 모드에서는 입력 스켈레톤 대신 좌우 로봇 핸드가 표시됩니다.", [
-            { src: "assets/56.%20teleop_onehand.png", alt: "One Hand 모드에서 왼손 입력과 로봇 핸드가 표시된 Teleoperation 화면", caption: "One Hand를 선택한 뒤 Input Hand에서 Left 또는 Right를 지정합니다. 선택한 Input이 LIVE이고 Robot Hand가 TARGET으로 표시되는지 확인한 다음, 실제 손 움직임에 맞춰 로봇 핸드가 반응하는지 확인합니다." },
-            { src: "assets/57.%20teleop_twohand.png", alt: "Two Hands 모드에서 좌우 로봇 핸드와 양손 LIVE 상태가 표시된 Teleoperation 화면", caption: "Two Hands를 선택하면 Input 아래에 Left Hand와 Right Hand 상태가 표시됩니다. 두 손이 모두 LIVE인지 확인하고, 화면의 좌우 로봇 핸드가 각 손의 움직임을 따라가는지 확인합니다." }
-          ]],
-          ["로봇 핸드 선택", "Robot Mesh 영역에서 Open Gallery를 눌러 Robot Hand Gallery를 엽니다. 사용할 모델 카드를 선택해 Preview와 DOF 정보를 확인한 뒤 Apply Selection을 누릅니다. 실제 손을 천천히 움직여 선택한 로봇 핸드가 자연스럽게 반응하는지 확인합니다.", { src: "assets/58.%20hand_gallery.png", alt: "OmniHand와 DG5F-S 및 XHand1을 선택할 수 있는 Robot Hand Gallery", caption: "Robot Hand Gallery에서 OmniHand, DG5F-S 20·15 또는 XHand1 카드를 선택합니다. 오른쪽 Selected details에서 상태와 DOF를 확인하고 Apply Selection을 눌러 적용합니다. None을 선택하면 로봇 핸드 모델이 숨겨집니다." }],
-          ["송신 대상 입력", "Robot Command Output의 Destination에서 왼손과 오른손에 사용할 UDP host와 UDP port를 각각 입력합니다. UDP host에는 IPv4 주소를, UDP port에는 1~65535 범위의 포트를 입력한 뒤 아래의 저장 아이콘을 누릅니다.", { src: "assets/59.%20teleop_save_endpoint.png", alt: "Robot Command Output의 좌우 UDP host와 UDP port 입력 영역", caption: "Left hand와 Right hand에 사용할 UDP host와 UDP port를 각각 입력합니다. One Hand에서는 선택한 손의 Endpoint를 사용하고, Two Hands에서는 양쪽 Endpoint를 모두 사용합니다. 입력을 마치면 하단의 저장 아이콘을 누릅니다.", compact: true }],
-          ["Endpoint 저장 확인", "저장 아이콘을 누른 뒤 Teleoperation Endpoints Saved 팝업이 표시되면 설정이 정상적으로 저장된 것입니다. OK를 눌러 팝업을 닫습니다. 패널 상단의 상태가 Teleoperation output endpoints saved.로 바뀌는지도 확인합니다.", { src: "assets/60.%20teleop_save_popup.png", alt: "Teleoperation Endpoints Saved 저장 완료 팝업이 표시된 화면", caption: "Teleoperation endpoints were saved. 메시지가 표시되면 좌우 Command UDP Endpoint 저장이 완료된 것입니다. OK를 눌러 Teleoperation 화면으로 돌아갑니다." }],
-          ["송신 시작과 중지", "로봇 핸드 동작과 UDP 수신 프로그램 준비를 확인한 뒤 Start Command UDP를 누릅니다. Command UDP 상태가 Sending으로 바뀌고 설정한 수신 대상에 데이터가 도착하는지 확인합니다. 작업을 마칠 때는 Stop Command UDP를 눌러 송신을 종료합니다.", { src: "assets/61.%20send_teleop_udp.png", alt: "저장된 설정으로 Command UDP 송신을 시작하는 버튼과 상태 영역", caption: "Endpoint를 저장하면 Using saved teleoperation output config. 메시지와 Start Command UDP 버튼이 표시됩니다. 버튼을 눌러 송신을 시작한 뒤 Command UDP 상태와 수신 프로그램의 데이터 도착 여부를 확인합니다.", compact: true }],
-          ["Isaac Sim에서 OmniHand 시험", "Isaac Sim에서 MQP2 수신 기능을 준비하고 OmniHand articulation의 Prim Path와 수신 Port(기본 5000)를 설정한 뒤 시뮬레이션을 Play합니다. MOTI Studio의 Robot Command Output에서 MQP2 (Isaac Sim)와 127.0.0.1:5000을 선택·저장한 뒤 Start Command UDP를 누르면 실시간 리타게팅 결과가 전송됩니다."]
-        ],
-        result: "선택한 한 손 또는 두 손의 움직임이 로봇 핸드에 시각화되고, 변환된 데이터가 저장된 Command UDP Endpoint로 전송됩니다.",
-        packetFormatTitle: "데이터 패킷 형식",
-        packetFormatBody: `<strong><br>기본 형식</strong><br>UDP 송신 데이터는 little-endian 바이너리 패킷이며,<br><b>"MQP1" | sequence_id | count | side | qpos[0] ... qpos[N-1]</b> 순서로 구성됩니다.<br><br><strong>필드 의미</strong><br>"MQP1"은 4바이트 헤더입니다.<br>sequence_id와 count는 uint32, side와 qpos는 float32입니다.<br>count는 side를 포함한 전체 float 개수이므로 qpos 개수 + 1 값을 사용합니다.<br>side는 <b>left=0.0, right=1.0</b>입니다.<br>qpos 순서는 선택한 로봇 핸드 모델의 <b>URDF</b>에서 <b>mimic이 아닌 revolute joint 순서</b>를 따릅니다.<br><br><strong>OmniHand 예시</strong><br>OmniHand는 qpos가 10개이므로 count는 11이고 총 패킷 크기는 56 bytes입니다.<br><br>q0 = L_thumb_roll_joint<br>q1 = L_thumb_abad_joint<br>q2 = L_thumb_mcp_joint<br><br>q3 = L_index_abad_joint<br>q4 = L_index_pip_joint<br><br>q5 = L_middle_pip_joint<br><br>q6 = L_ring_abad_joint<br>q7 = L_ring_pip_joint<br><br>q8 = L_pinky_abad_joint<br>q9 = L_pinky_pip_joint<br><br>왼손은 L_, 오른손은 R_ 접두사를 붙여 같은 순서를 사용합니다.<br><br><strong>MQP2 (Isaac Sim)</strong><br>MQP2는 관절 이름과 목표 각도를 함께 보내는 UDP 형식입니다. Robot Command Output에서 <b>MQP2 (Isaac Sim)</b>를 선택할 때 사용하며, Isaac Sim 표준 포맷이나 ROS 2 메시지는 아닙니다.<br><br>
-<strong>사용 전 확인</strong><br>수신 측 Port와 MOTI Studio의 Command UDP Port가 같아야 합니다. 기본값은 양손 모두 <b>127.0.0.1:5000</b>입니다. One Hand에서는 선택한 손의 패킷만, Two Hands에서는 왼손과 오른손 패킷을 각각 전송합니다.<br><br>
-<strong>MQP2 패킷 구조</strong><br>모든 정수와 float은 <b>little-endian</b>입니다.<br><b>"MQP2" | sequence_id | timestamp_ns | side | robot_name_length | joint_count | robot_name | joint[0..N-1] | CRC32</b><br><br>
-<strong>고정 헤더: 20 bytes</strong><br>
-offset 0, size 4: magic ASCII <b>MQP2</b> (4D 51 50 32)<br>
-offset 4, size 4: <b>sequence_id</b> uint32<br>
-offset 8, size 8: <b>timestamp_ns</b> uint64<br>
-offset 16, size 1: <b>side</b> uint8, left=0, right=1<br>
-offset 17, size 1: <b>robot_name_length</b> uint8<br>
-offset 18, size 2: <b>joint_count</b> uint16<br><br>
-<strong>가변 영역</strong><br>헤더 다음에는 robot_name_length만큼 UTF-8 robot_name bytes가 이어지며 널 종료 문자는 포함하지 않습니다.<br>각 joint record는 <b>name_length(uint8) | joint_name(UTF-8) | position(float32)</b> 순서입니다. position은 radian 단위의 절대 관절 위치 목표입니다.<br>마지막 4 bytes는 <b>CRC32(uint32)</b>입니다.<br><br>
-<strong>패킷 크기와 유효 범위</strong><br>robot_name byte 길이를 R, 각 joint_name byte 길이를 Jᵢ라고 하면 전체 datagram 크기는 <b>24 + R + Σ(5 + Jᵢ)</b> bytes입니다.<br>
-전체 datagram: 최대 <b>1400 bytes</b><br>
-robot_name: UTF-8 기준 1~63 bytes<br>
-joint_count: 1~64<br>
-joint_name: UTF-8 기준 1~127 bytes, 패킷 안에서 중복 금지<br>
-position: NaN·±Inf가 아닌 유한 float32<br>
-side: 0 또는 1만 허용<br>
-마지막 joint 뒤 CRC 앞에 여분 bytes가 있으면 거부<br><br>
-<strong>CRC32</strong><br>magic의 첫 byte부터 마지막 joint position까지, CRC 필드 자체를 제외한 모든 bytes에 <b>CRC-32/ISO-HDLC(IEEE)</b>를 계산합니다. 결과 uint32는 little-endian으로 저장합니다.<br><br>
-<strong>sequence와 timestamp</strong><br>sequence_id는 패킷 순서와 유실 확인용 uint32이며 최댓값 이후 0으로 돌아갈 수 있습니다. timestamp_ns는 Unix epoch 기준 nanoseconds입니다.<br><br>
-<strong>OmniHand 관절 정보</strong><br>왼손은 robot_name=<b>omnihand_left</b>, side=0, 오른손은 robot_name=<b>omnihand_right</b>, side=1입니다. 각 패킷에는 독립 관절 10개와 mimic 규칙으로 계산된 관절 6개를 합쳐 총 16개 관절이 들어갑니다.<br><br>
-1 thumb_roll_joint<br>2 thumb_abad_joint<br>3 thumb_mcp_joint<br>4 thumb_pip_joint<br>5 thumb_dip_joint<br>
-6 index_abad_joint<br>7 index_pip_joint<br>8 index_dip_joint<br>
-9 middle_pip_joint<br>10 middle_dip_joint<br>
-11 ring_abad_joint<br>12 ring_pip_joint<br>13 ring_dip_joint<br>
-14 pinky_abad_joint<br>15 pinky_pip_joint<br>16 pinky_dip_joint<br><br>
-실제 이름에는 왼손 L_ 또는 오른손 R_ 접두사가 붙습니다. 수신 측에서는 배열 순서가 아니라 <b>joint_name과 articulation DOF name</b>을 정확히 비교해 관절을 연결해야 합니다.`,
-        note: "현재 지원 범위는 OmniHand입니다. Isaac Sim 연동 시 Robot Command Output에서 MQP2 (Isaac Sim)를 선택하고 Endpoint를 적용한 뒤 Start Command UDP를 누릅니다. 기본 Command UDP Endpoint는 양손 모두 127.0.0.1:5000이며 Hand Tracking UDP 설정과는 별도로 저장됩니다."
-      }
-    ]
-  },
-  {
-    id: "data",
-    title: "녹화와 데이터 출력",
-    description: "Timeline, Take와 외부 연동",
-    icon: "timeline",
-    topics: [
-      {
-        id: "udp-streaming",
-        title: "Hand Tracking UDP 설정과 송신",
-        useCases: ["UC-013"],
-        summary: "Tracking Output에서 왼손과 오른손의 UDP 송신 대상을 설정하고 핸드 트래킹 데이터 송신을 시작하거나 중지합니다.",
-        covers: ["좌우 손 IP와 Send·Echo Port 설정", "설정 저장과 재시작 조건", "UDP 송신 시작·중지와 상태 확인"],
-        prerequisites: ["글러브 연결과 손 트래킹 시작", "UDP 수신 프로그램 실행", "수신 대상 IP와 사용할 Port 확인"],
-        steps: [
-          ["UDP 패널과 Endpoint 입력", "Tracking Output 탭에서 왼손과 오른손의 수신 대상 IP, Send Port와 Echo Port를 입력합니다. Send Port는 트래킹 데이터를 보낼 포트이고, Echo Port는 응답을 받을 로컬 포트입니다.", { src: "assets/36.%20udp_streaming.png", alt: "좌우 손 IP와 Send 및 Echo Port를 설정하는 Hand Tracking UDP 패널", caption: "UDP가 정지된 상태에서는 ready와 UDP idle.이 표시됩니다. 좌우 손의 IP와 send·echo 포트를 수신 프로그램 구성에 맞게 입력합니다." }],
-          ["Endpoint 저장", "입력값을 변경한 뒤 패널 아래의 저장 아이콘을 누릅니다. UDP Endpoints Saved 팝업이 표시되면 저장이 완료된 것입니다. OK를 눌러 패널로 돌아갑니다.", { src: "assets/37.%20udp_endpoint_save.png", alt: "UDP Endpoints Saved 저장 완료 팝업", caption: "UDP endpoints were saved. 메시지가 표시되면 설정이 저장된 것입니다. UDP 송신 중에 저장했다면 중지한 뒤 다시 시작해야 새 설정이 적용됩니다." }],
-          ["UDP 송신 시작", "글러브 트래킹과 수신 프로그램이 준비되었는지 확인한 뒤 재생 모양의 Start Tracking UDP 버튼을 누릅니다. 상태 배지가 초록색 streaming으로 바뀌고 UDP streaming.이 표시되는지 확인한 다음, 수신 프로그램에서 왼손과 오른손 데이터가 각각 설정한 Send Port로 들어오는지 확인합니다.", { src: "assets/38.%20udp_send.png", alt: "Hand Tracking UDP가 streaming 상태로 실행 중인 패널", caption: "송신이 시작되면 상태가 streaming으로 바뀝니다. 실행 중에는 붉은색 연결 해제 모양의 Stop Tracking UDP 버튼으로 송신을 중지할 수 있습니다." }],
-          ["변경 적용과 송신 중지", "송신 중 Endpoint를 변경했다면 저장 후 Stop Tracking UDP를 누르고 다시 Start Tracking UDP를 눌러야 새 설정이 적용됩니다. 작업을 마칠 때도 Stop Tracking UDP를 눌러 상태가 ready와 UDP idle.로 돌아오는지 확인합니다."]
-        ],
-        result: "좌우 손 트래킹 데이터가 각 Send Port로 전송되고 Hand Tracking UDP 상태가 streaming으로 표시됩니다.",
-        packetFormatTitle: "데이터 패킷 형식",
-        packetFormatBody: "<br><strong>기본 형식</strong><br>UDP 송신 데이터는 little-endian 바이너리이며 <b>sequence_id(uint32) | count(uint8) | body(32 bytes × count) | CRC32(uint32)</b> 순서입니다. 이 원시 트래킹 패킷은 MQP1·MQP2 로봇 명령 패킷과 다른 형식이며 magic 문자열이 없습니다.<br><br><strong>검증 규칙</strong><br>sequence_id는 패킷 순서와 유실 확인에 사용합니다. count는 body 개수이며 최대 16입니다. 수신기는 예상 크기 <b>5 + count × 32 + 4</b> bytes와 마지막 CRC32를 확인한 뒤 데이터를 사용해야 합니다. 정상 패킷을 보낸 주소로 그대로 되돌려 보내면 MOTI Studio가 Echo Port에서 왕복 상태를 확인할 수 있습니다.<br><br><strong>Body 데이터 구성</strong><br>body 시작 + 0 : body_id (int32)<br>body 시작 + 4 : position.x (float32)<br>body 시작 + 8 : position.y (float32)<br>body 시작 + 12 : position.z (float32)<br>body 시작 + 16 : quaternion.x (float32)<br>body 시작 + 20 : quaternion.y (float32)<br>body 시작 + 24 : quaternion.z (float32)<br>body 시작 + 28 : quaternion.w (float32)<br><br><strong>Body Index / 명칭</strong><br>0: Wrist<br>1: Thumb_CMC<br>2: Index_MCP<br>3: Middle_MCP<br>4: Ring_MCP<br>5: Pinky_MCP<br>6: Thumb_MCP<br>7: Index_PIP<br>8: Middle_PIP<br>9: Ring_PIP<br>10: Pinky_PIP<br>11: Thumb_IP<br>12: Index_DIP<br>13: Middle_DIP<br>14: Ring_DIP<br>15: Pinky_DIP<br><br><strong>좌우 구분과 기본 포트</strong><br>패킷 안에는 side 값이 없으므로 포트로 구분합니다. 기본 Send Port는 왼손 <b>9000</b>, 오른손 <b>9002</b>이고 기본 Echo Port는 왼손 <b>9001</b>, 오른손 <b>9003</b>입니다.<br><br><strong>구현 위치</strong><br>패킷 정의: moti_udp/include/hand_packet.hpp<br>송신·Echo 처리: moti_udp/src/udp_sender.cpp",
-        note: "왼손과 오른손의 Send Port 및 Echo Port는 서로 겹치지 않게 설정하세요. CRC32 오류, 잘못된 count 또는 예상 크기와 다른 패킷은 사용하지 마세요. 포트가 다른 프로그램에서 사용 중이면 UDP 송신을 시작하지 못할 수 있습니다."
-      },
-      {
-        id: "recording",
-        title: "Timeline Take 녹화",
-        useCases: ["UC-016"],
-        summary: "현재 트래킹 데이터를 Timeline Take로 녹화하고 종료해 검토 가능한 결과를 만듭니다.",
-        covers: ["녹화 전 트래킹 상태", "Record·Stop 조작", "강제 종료된 녹화 자동 복구", "녹화된 프레임과 Take 이름"],
-        prerequisites: ["트래킹 실행", "Take 저장 폴더 확인", "녹화할 동작 준비"],
-        steps: [
-          ["녹화 준비", "Timeline이 Live 상태이고 저장 위치에 접근 가능한지 확인합니다.", { src: "assets/39.%20timeline_live.png", alt: "Live 상태의 Timeline과 녹화 준비 화면", caption: "Live View 하단 Timeline의 시간이 0에서 대기하고 Record 버튼을 사용할 수 있는지 확인합니다. 필요하면 Paths 버튼에서 Take와 Export 저장 폴더를 먼저 점검합니다." }],
-          ["Take 녹화", "Record를 실행한 뒤 필요한 동작을 수행합니다.", { src: "assets/40.%20timeline_record.png", alt: "Timeline Take 녹화가 진행 중인 화면", caption: "빨간 Record 버튼을 누른 뒤 프레임과 시간이 증가하는 동안 기록할 손 동작을 수행합니다. 녹화 중에는 빨간 Stop 버튼으로 기록을 종료할 수 있습니다." }],
-          ["녹화 종료", "Stop을 실행하고 Take 이름, 길이와 Frame 수를 확인합니다.", { src: "assets/41.%20timeline_check.png", alt: "녹화가 종료된 Timeline의 시간과 Frame 수", caption: "Stop을 누른 뒤 Timeline에 전체 시간과 마지막 Frame 수가 표시되는지 확인합니다. Return to Live를 누르기 전에 녹화 길이와 프레임이 예상한 범위인지 점검하세요." }],
-          ["강제 종료 후 복구", "녹화 중 앱이 강제 종료되어도 완료된 기록 구간은 임시 저장됩니다. MOTI Studio를 다시 실행하면 중단된 녹화가 자동으로 복구되어 Saved Takes 목록에 나타납니다.", { src: "assets/46.%20load_record.png", alt: "강제 종료 후 자동 복구된 Take가 Recovered 상태로 표시된 Saved Takes 목록", caption: "자동 복구된 녹화는 원래 Take 이름 뒤에 Recovered가 붙고 목록에도 Recovered 상태로 표시됩니다. Load를 눌러 복구된 길이와 Frame 수를 확인하세요." }]
-        ],
-        result: "수행한 동작이 Timeline Take로 생성되며, 녹화 중 강제 종료된 경우에도 재실행 시 완료된 기록 구간이 자동 복구됩니다.",
-        note: "강제 종료 직전에 아직 기록이 완료되지 않은 일부 프레임은 복구되지 않아 Take가 예상보다 짧을 수 있습니다. 복구된 Take는 길이와 Frame 수를 확인한 뒤 사용하세요."
-      },
-      {
-        id: "playback",
-        title: "재생, Marker와 Loop",
-        useCases: ["UC-017", "UC-030"],
-        summary: "Timeline을 탐색·재생하고 Marker와 Loop 구간을 사용해 필요한 동작을 반복 검토합니다.",
-        covers: ["재생, 정지와 Frame 이동", "Marker 추가·삭제", "Loop 시작·끝 구간 설정"],
-        prerequisites: ["녹화되거나 불러온 Take", "Timeline Frame 표시", "검토할 동작 구간 파악"],
-        steps: [
-          ["Take 탐색", "Play, Pause, Step과 Seek를 사용해 확인할 Frame을 찾습니다.", { src: "assets/42.%20check_frame.png", alt: "Timeline에서 재생 중인 Frame을 탐색하는 화면", caption: "Play 또는 Pause와 이전·다음 Frame 버튼을 사용하거나 Timeline의 원하는 지점을 선택해 검토할 Frame으로 이동합니다. 현재 시간과 Frame 번호를 함께 확인하세요." }],
-          ["Marker 추가·삭제", "중요한 동작 지점에 Marker를 추가하고, 필요 없는 Marker는 우클릭해 삭제합니다.", { src: "assets/43.%20add_marker.png", alt: "Timeline에 여러 Marker가 추가된 화면", caption: "중요한 자세나 이벤트가 나타나는 Frame으로 이동한 뒤 Marker 버튼을 누릅니다. 추가된 지점은 Timeline에 M1, M2와 같은 표식으로 표시되며, 필요 없는 표식은 그 위에서 우클릭해 삭제할 수 있습니다." }],
-          ["Loop 설정", "반복 확인할 시작과 끝 Frame을 지정하고 Loop 재생을 켭니다.", { src: "assets/44.%20add_loop.png", alt: "Timeline에 Loop 구간과 In/Out Repeat가 설정된 화면", caption: "Timeline 양쪽의 Loop 핸들을 반복할 시작과 끝 Frame으로 옮긴 뒤 In/Out Repeat 버튼을 켭니다. 활성화된 구간만 반복 재생되는지 확인하세요." }]
-        ],
-        result: "필요한 구간을 빠르게 찾고 반복 재생하면서 동작을 비교할 수 있습니다.",
-        note: "Loop 시작 Frame은 끝 Frame보다 앞에 위치하도록 설정하세요."
-      },
-      {
-        id: "takes",
-        title: "저장/불러오기와 Take 관리",
-        useCases: ["UC-018", "UC-029"],
-        summary: "Timeline Capture에 이름을 지정해 저장하고 Takes 목록에서 불러오거나 삭제합니다.",
-        covers: ["저장할 때 Take 이름 지정", "Take 목록 갱신과 불러오기", "저장 파일 삭제"],
-        prerequisites: ["저장할 Capture 또는 기존 Take", "Take 폴더 쓰기 권한", "구분 가능한 Take 이름"],
-        steps: [
-          ["현재 Take 저장", "현재 Capture에 이름을 지정하고 Take 폴더에 저장합니다.", { src: "assets/45.%20save_record.png", alt: "Save Recording 창에서 Take 이름을 입력하는 화면", caption: "Timeline의 저장 버튼을 누르고 Save Recording 창에 구분 가능한 Take 이름을 입력한 뒤 Save를 선택합니다. 저장이 끝나면 Take 목록에서 새 항목을 확인할 수 있습니다." }],
-          ["목록에서 불러오기", "Take 목록을 갱신하고 검토할 항목의 Load를 누릅니다. 강제 종료 후 자동 복구된 항목은 Recovered 상태로 구분됩니다.", { src: "assets/46.%20load_record.png", alt: "일반 Take와 Recovered Take가 함께 표시된 Saved Takes 목록", caption: "Saved Takes에서 이름, Frame 수와 FPS를 확인한 뒤 Load를 누릅니다. 자동 복구된 항목에는 Recovered가 표시됩니다. 목록에 방금 저장하거나 복구한 Take가 보이지 않으면 Refresh를 누르세요." }],
-          ["목록 정리", "불필요한 항목은 해당 Take의 Delete 버튼으로 삭제합니다. 기존에 저장된 Take의 이름은 목록에서 변경할 수 없습니다.", { src: "assets/47.%20delete_record.png", alt: "Saved Takes의 Take 항목에 표시된 Load와 Delete 버튼", caption: "삭제할 Take의 이름과 Frame 수를 확인한 뒤 Delete를 누릅니다. 삭제한 Take 파일은 화면에서 복원할 수 없으므로 대상을 다시 확인한 뒤 진행하세요." }]
-        ],
-        result: "저장된 Take를 목록에서 다시 불러오거나 불필요한 파일을 삭제할 수 있습니다.",
-        note: "삭제한 Take는 화면에서 복원할 수 없으므로 Export나 백업 여부를 먼저 확인하세요."
-      },
-      {
-        id: "export",
-        title: "Export와 저장 위치 관리",
-        useCases: ["UC-019", "UC-031"],
-        summary: "Take와 CSV Export 폴더를 지정하고 하단 Timeline에서 녹화 결과를 CSV로 내보냅니다.",
-        covers: ["Take와 Export 폴더 선택", "하단 Timeline CSV Export", "CSV 폴더 열기와 경로 기본값 복원"],
-        prerequisites: ["저장된 Timeline Take", "Export 폴더 쓰기 권한", "충분한 저장 공간"],
-        steps: [
-          ["저장 위치 설정", "Take 폴더와 Export 폴더를 선택하거나 기본 경로를 확인합니다.", { src: "assets/48.%20record_path.png", alt: "Timeline의 Take directory와 Export directory 설정 화면", caption: "Timeline의 Paths 버튼을 열어 Take directory와 Export directory를 확인합니다. 경로를 변경했다면 Browse로 폴더를 선택하고 Apply Paths를 누르며, 기본 저장 위치로 돌아가려면 Reset Paths를 사용합니다." }],
-          ["대상 Take 선택", "목록에서 외부로 내보낼 Take를 불러옵니다.", { src: "assets/46.%20load_record.png", alt: "Timeline Take 목록에서 Export 대상을 선택하는 화면", caption: "Take 목록 버튼을 열고 이름, Frame 수와 FPS를 비교해 Export할 항목을 선택합니다. 선택한 Take가 Timeline에 불러와졌는지 이름과 전체 Frame 수를 확인하세요." }],
-          ["CSV Export 확인", "Live View 하단 Timeline의 CSV Export 버튼을 실행하고 Open CSV Folder로 생성 파일을 확인합니다.", { src: "assets/49.%20export_popup.png", alt: "화면 중앙에 표시된 CSV Export 확인 팝업", caption: "CSV Export 버튼을 누르면 화면 중앙에 확인 팝업이 표시됩니다. Take 이름과 저장 폴더가 맞는지 확인한 뒤 Export를 누르고, 완료 후 Open CSV Folder 버튼으로 생성된 CSV 파일을 확인합니다. Cancel 또는 Esc를 누르면 추출하지 않습니다." }]
-        ],
-        result: "불러온 Take가 설정한 Export 폴더에 CSV 파일로 생성됩니다.",
-        note: "Setup workflow의 Export 단계는 현재 예약 상태이며 사용할 수 없습니다. Take 폴더는 선택·적용·초기화할 수 있지만 화면에서 직접 여는 버튼은 없습니다."
-      }
-    ]
-  },
-  {
-    id: "maintenance",
-    title: "설정과 문제 해결",
-    description: "환경 설정, 복원과 진단",
-    icon: "settings",
-    topics: [
-      {
-        id: "settings",
-        title: "View Settings와 성능 설정",
-        useCases: ["UC-022"],
-        summary: "Viewport Settings에서 화면과 언어를 조정하고 Task Panel의 View 탭에서 렌더링 성능을 설정합니다.",
-        covers: ["Grid·Actor와 장비 표시", "글러브 스켈레톤과 실험용 메쉬", "이동·회전·확대 감도와 성능 설정"],
-        prerequisites: ["MOTI Studio 실행", "조정할 View 또는 성능 문제 파악", "현재 설정값 확인"],
-        steps: [
-          ["Settings 열기", "화면 상단의 Settings 버튼을 눌러 Scene, View Controls, Glove Render와 Language 설정 창을 엽니다.", { src: "assets/50.%20setting.png", alt: "MOTI Studio의 Viewport Settings 창", caption: "상단의 톱니바퀴 버튼을 누르면 Viewport Settings가 열립니다. 이 창에서 장면 표시, 카메라 조작 감도, 글러브 표현 방식과 언어를 설정할 수 있습니다." }],
-          ["화면과 조작 조정", "장면 표시와 키보드·마우스 감도를 작업 환경에 맞춥니다. Glove Render는 기본 Skeleton을 사용하며 Mesh와 Both는 실험용 표시 옵션입니다.", [
-            { src: "assets/51.%20view_control.png", alt: "Viewport Settings의 View Controls 설정", caption: "Keyboard Move, Mouse Pan, Mouse Rotate와 Mouse Zoom 값을 조정해 3D 화면의 이동·회전·확대 감도를 맞춥니다. 아래 초기화 버튼을 누르면 기본값으로 되돌릴 수 있습니다." },
-            { src: "assets/52.%20glove_render_setting.png", alt: "Viewport Settings의 Glove Render 설정", caption: "Glove Render에서 Skeleton, Mesh 또는 Both를 선택합니다. 일반 사용에는 기본값인 Skeleton을 권장하며 Mesh와 Both는 미완성 실험 기능입니다." }
-          ]],
-          ["언어 설정", "Viewport Settings의 Language에서 English 또는 한국어를 선택합니다.", { src: "assets/53.%20language_setting.png", alt: "Viewport Settings의 Language 선택 항목", caption: "Language 목록에서 사용할 UI 언어를 선택합니다. 현재 적용된 언어는 아래 Current UI language에서 확인할 수 있습니다." }],
-          ["성능 설정", "Task Panel의 View 탭에서 Performance 영역을 찾아 VSync와 Max FPS를 조정합니다.", { src: "assets/54.%20perf_setting.png", alt: "Task Panel View 탭의 Performance 설정", caption: "우측 Task Panel에서 View 탭을 열고 아래 Performance 영역에서 VSync를 켜거나 끄고 Max FPS 제한값을 설정합니다." }]
-        ],
-        result: "화면 표시와 조작 반응이 작업 환경에 맞게 적용되고 선택한 언어로 UI가 표시됩니다.",
-        note: "손 메쉬는 미완성 실험 기능이므로 일반 사용에서는 Skeleton을 유지하세요. 언어는 앱을 다시 실행하면 English로 초기화됩니다. FPS/Tracking Overlay와 Performance log는 개발 빌드 전용이며 배포판에는 표시되지 않습니다."
-      },
-      {
-        id: "state-restore",
-        title: "프로그램 종료와 재실행",
-        useCases: ["UC-021"],
-        summary: "진행 중인 작업을 정리하고 프로그램을 정상 종료한 뒤 재실행 상태를 확인합니다.",
-        covers: ["진행 작업 정리", "정상 종료와 확인 창", "재실행 후 주요 설정 확인"],
-        prerequisites: ["저장할 설정과 바인딩 확인", "진행 중인 녹화 정리", "Streaming과 트래킹 상태 확인"],
-        steps: [
-          ["진행 작업 정리", "녹화와 Streaming을 먼저 종료한 뒤 앱을 닫습니다."],
-          ["프로그램 종료", "창의 닫기 버튼을 누른 뒤 종료 확인 창에서 Exit를 선택해 MOTI Studio를 정상적으로 닫습니다.", { src: "assets/55.%20exit_popup.png", alt: "MOTI Studio 종료 확인 팝업", caption: "종료 확인 팝업이 화면 중앙에 표시되면 Tracking과 Capture 화면이 함께 닫히는지 확인하고 Exit를 누릅니다. 작업을 계속하려면 Cancel 또는 우측 상단의 닫기 버튼을 선택합니다." }],
-          ["재실행 확인", "MOTI Studio를 다시 실행해 창, View 설정, 바인딩과 저장 경로가 유지되는지 확인합니다. 현재 페이지, 동작 모드와 언어 등의 session 상태는 기본값으로 시작합니다."]
-        ],
-        result: "프로그램이 정상 종료되고, 재실행 후 저장된 주요 설정을 다시 사용할 수 있습니다.",
-        note: "현재 페이지, Camera/Tracker 모드, 언어와 Settings 열림 상태는 복원 대상이 아닙니다."
-      },
-      {
-        id: "diagnostics",
-        title: "로그, 진단과 오류 보고 (미구현)",
-        useCases: ["UC-020", "UC-032"],
-        summary: "이 항목은 향후 제공 예정인 진단 및 오류 보고 기능으로, 현재 배포판에서는 사용할 수 없습니다.",
-        hideOverview: true,
-        hidePrerequisites: true,
-        hideResult: true,
-        stepsTitle: "현재 지원 상태",
-        noteTitle: "업데이트 안내",
-        noteLabel: "향후 제공 예정",
-        covers: ["향후 제공 예정인 진단 정보", "오류 보고서 생성과 확인", "기술 지원용 자료 준비"],
-        prerequisites: ["현재 미구현 기능으로 별도의 사전 준비가 필요하지 않습니다."],
-        steps: [
-          ["구현 상태 확인", "로그 수집, 진단 정보 확인과 오류 보고서 생성 기능은 현재 배포판에서 제공되지 않습니다. 내부 진단용 Debug 탭은 개발 빌드에만 포함됩니다."]
-        ],
-        result: "현재 버전에서는 진단 보고서나 오류 보고서 파일이 생성되지 않습니다.",
-        note: "배포판 기준 미구현 기능입니다. 기능이 정식으로 제공된 이후 실제 사용 절차와 화면을 업데이트할 예정입니다."
-      }
-    ]
-  },
-  {
-    id: "legal",
-    title: "법적 고지",
-    description: "사용권과 제3자 소프트웨어",
-    icon: "info",
-    topics: [
       {
         id: "software-license",
         title: "소프트웨어 라이선스",
@@ -492,17 +649,18 @@ side: 0 또는 1만 허용<br>
         stepsTitle: "라이선스 안내",
         noteTitle: "적용 기준",
         noteLabel: "문서 우선순위",
-        covers: ["MOTI Studio의 저작권과 소유권", "허용된 사용 범위와 제한되는 행위", "제3자 소프트웨어 고지와 라이선스 문의"],
-        prerequisites: ["MOTI Studio와 함께 제공된 계약서, 주문서 또는 사용권 증서 확인", "설치본과 함께 제공된 LICENSE와 구성요소별 고지 확인"],
+        covers: ["MOTI Studio의 저작권과 소유권","허용된 사용 범위와 제한되는 행위","제3자 소프트웨어 고지와 라이선스 문의"],
+        prerequisites: ["MOTI Studio와 함께 제공된 계약서, 주문서 또는 사용권 증서 확인","설치본과 함께 제공된 LICENSE와 구성요소별 고지 확인"],
         steps: [
-          ["소유권", "MOTI Studio와 이에 포함된 주식회사 퀘스터의 소프트웨어, 문서, 디자인 및 기타 자료는 주식회사 퀘스터의 독점 자산입니다. 저작권과 기타 지식재산권은 주식회사 퀘스터 또는 정당한 권리자에게 귀속됩니다."],
-          ["허용된 사용", "사용자는 주식회사 퀘스터가 제공한 서면 계약서, 주문서 또는 사용권 증서에 명시된 목적과 범위 안에서만 MOTI Studio를 사용할 수 있습니다. 해당 문서에서 정한 사용자, 장치, 사업장 및 사용 기간 등의 조건이 적용됩니다."],
-          ["사용 제한", "주식회사 퀘스터의 사전 서면 동의 없이 MOTI Studio를 복제, 수정, 판매, 대여, 배포, 재사용권 설정하거나 제3자에게 제공할 수 없습니다. 다만 이 제한은 제3자 라이선스가 별도로 부여하는 권리를 축소하지 않으며, BodyParts3D 손 뼈 메쉬에는 적용되지 않습니다. 사용권 인증이나 기술적 보호조치를 회피하거나 소스 코드를 알아내기 위한 역설계, 디컴파일 및 역어셈블도 제한됩니다."],
-          ["법령상 허용되는 이용", "관련 법령에서 특정 이용을 명시적으로 허용하고 계약으로 제한할 수 없는 경우에는 해당 법령이 정한 범위가 우선합니다."],
-          ["제3자 소프트웨어 및 콘텐츠", "MOTI Studio에 포함된 제3자 소프트웨어와 콘텐츠에는 각 권리자가 정한 별도의 라이선스가 적용됩니다. BodyParts3D 손 뼈 메쉬는 CC BY-SA 2.1 Japan에 따라 상업적으로 이용할 수 있고, 사용자는 해당 라이선스가 허용하는 범위에서 메쉬를 복제·공유·변경할 수 있습니다. 공유할 때에는 저작자 표시, 라이선스 링크, 변경 사항 표시 및 동일조건변경허락 의무를 준수해야 합니다. 구성요소별 용도와 고지 위치는 <a href='index.html?page=third-party-software' data-page='third-party-software'>오픈소스와 외부 SDK 라이선스</a>에서 확인하세요."]
+          ["소유권","MOTI Studio와 이에 포함된 주식회사 퀘스터의 소프트웨어, 문서, 디자인 및 기타 자료는 주식회사 퀘스터의 독점 자산입니다. 저작권과 기타 지식재산권은 주식회사 퀘스터 또는 정당한 권리자에게 귀속됩니다.",null,{"entry":"제품과 함께 제공된 계약·사용권 문서 및 설치 패키지의 라이선스 문서","action":"MOTI Studio와 포함된 제3자 소프트웨어·콘텐츠의 권리자를 구분해 읽습니다.","result":"이 페이지는 요약이며 실제 제공 문서의 조건을 확인합니다."}],
+          ["허용된 사용","사용자는 주식회사 퀘스터가 제공한 서면 계약서, 주문서 또는 사용권 증서에 명시된 목적과 범위 안에서만 MOTI Studio를 사용할 수 있습니다. 해당 문서에서 정한 사용자, 장치, 사업장 및 사용 기간 등의 조건이 적용됩니다.",null,{"entry":"서면 계약서·주문서·사용권 증서","action":"허용된 목적, 사용자, 장치, 사업장과 기간을 확인합니다.","result":"실제 이용하려는 범위가 제공 문서의 조건에 맞는지 확인합니다."}],
+          ["사용 제한","주식회사 퀘스터의 사전 서면 동의 없이 MOTI Studio를 복제, 수정, 판매, 대여, 배포, 재사용권 설정하거나 제3자에게 제공할 수 없습니다. 다만 이 제한은 제3자 라이선스가 별도로 부여하는 권리를 축소하지 않으며, BodyParts3D 손 뼈 메쉬에는 적용되지 않습니다. 사용권 인증이나 기술적 보호조치를 회피하거나 소스 코드를 알아내기 위한 역설계, 디컴파일 및 역어셈블도 제한됩니다.",null,{"entry":"계약·라이선스 문서의 이용 제한 및 별도로 적용되는 제3자 조건","action":"복제·수정·배포 등 계획한 이용에 해당하는 조건을 확인합니다.","result":"MOTI Studio 자체 조건과 제3자 콘텐츠의 별도 조건을 구분합니다."}],
+          ["법령상 허용되는 이용","관련 법령에서 특정 이용을 명시적으로 허용하고 계약으로 제한할 수 없는 경우에는 해당 법령이 정한 범위가 우선합니다.",null,{"entry":"실제 이용에 적용되는 계약·라이선스 문서","action":"구체적인 이용 범위가 불명확하면 안내된 문의처로 확인합니다.","result":"이 요약 페이지를 개별 이용에 대한 승인으로 해석하지 않습니다."}],
+          ["제3자 소프트웨어 및 콘텐츠","MOTI Studio에 포함된 제3자 소프트웨어와 콘텐츠에는 각 권리자가 정한 별도의 라이선스가 적용됩니다. BodyParts3D 손 뼈 메쉬는 CC BY-SA 2.1 Japan에 따라 상업적으로 이용할 수 있고, 사용자는 해당 라이선스가 허용하는 범위에서 메쉬를 복제·공유·변경할 수 있습니다. 공유할 때에는 저작자 표시, 라이선스 링크, 변경 사항 표시 및 동일조건변경허락 의무를 준수해야 합니다. 구성요소별 용도와 고지 위치는 <a href='index.html?page=third-party-software' data-page='third-party-software'>오픈소스와 외부 SDK 라이선스</a>에서 확인하세요.",null,{"entry":"설치 폴더의 licenses/ 및 제공되는 경우 documents/THIRD-PARTY-LICENSE","action":"해당 구성요소의 고지와 라이선스 조건을 확인합니다.","result":"제품과 함께 제공된 원문을 보관하고 해당 조건을 확인할 수 있습니다."}]
         ],
         result: "MOTI Studio는 사용권 문서에 명시된 범위에서 이용하고, 제품과 함께 제공된 라이선스 문서와 구성요소별 고지를 보관하세요.",
-        note: "이 페이지는 라이선스 조건의 요약입니다. 별도의 계약서, 주문서, 사용권 증서 또는 설치 패키지에 포함된 라이선스 문서와 내용이 다른 경우 해당 문서의 조건이 우선합니다. 문의: redruka1@quester.kr"
+        note: "이 페이지는 라이선스 조건의 요약입니다. 별도의 계약서, 주문서, 사용권 증서 또는 설치 패키지에 포함된 라이선스 문서와 내용이 다른 경우 해당 문서의 조건이 우선합니다. 문의: redruka1@quester.kr",
+        stepDetailLabels: {"entry":"확인 위치","action":"확인할 내용","result":"판단 기준"}
       },
       {
         id: "third-party-software",
@@ -580,9 +738,8 @@ const searchEntries = topics.map((topic) => {
   const content = document.createElement("template");
   const notices = (topic.licenseGroups || []).flatMap((group) =>
     group.notices.flatMap((notice) => [group.title, notice.name, notice.license, notice.detail]));
-  content.innerHTML = [topic.title, topic.summary, topic.category.title, ...topic.useCases,
-    ...(topic.searchKeywords || []), ...notices].join(" ");
-  return { topic, text: content.content.textContent.toLowerCase() };
+  content.innerHTML = [topic.title, ...notices, topic.summary, topic.category.title, ...(topic.searchKeywords || []), ...topic.covers, ...topic.prerequisites, ...topic.steps.flatMap((step) => [...step.slice(0, 2), ...Object.values(step[3] || {}), ...(Array.isArray(step[2]) ? step[2] : step[2] ? [step[2]] : []).flatMap((image) => (image.annotations || []).flatMap((annotation) => [annotation.label, annotation.description]))]), topic.result, topic.note, topic.packetFormatBody || ""].join(" ");
+  return { topic, text: content.content.textContent.replace(/\s+/g, " ").toLowerCase() };
 });
 const main = document.getElementById("main-content");
 const sidebarNavigation = document.getElementById("sidebar-navigation");
@@ -593,6 +750,7 @@ const topicHref = (id) => `index.html?page=${encodeURIComponent(id)}`;
 
 function renderSidebar() {
   let topicNumber = 0;
+  document.getElementById("guide-count").textContent = `${topics.length}개 가이드 · ${categories.length}개 분류`;
   sidebarNavigation.innerHTML = `
     <a class="sidebar-home" href="index.html" data-home>${icon("home")}<span>가이드 홈</span></a>
     ${categories.map((category) => `
@@ -613,31 +771,31 @@ function renderHome() {
     <div class="view-container">
       <section class="home-hero">
         <div class="hero-copy">
-          <span class="eyebrow">MOTI Studio Documentation</span>
-          <h1>Everything You Need to Get Started</h1>
-          <p>장비 설정부터 캘리브레이션, 실시간 트래킹과 데이터 출력까지 전체 사용 과정을 담고 있습니다.</p>
+          <span class="eyebrow">MOTI Studio 1.6.3</span>
+          <h1>첫 연결부터<br>동작 데이터 활용까지</h1>
+          <p>처음이라면 설치한 에디션의 시작 방법을 확인하세요. 작업공간이 열려 있다면 장비 연결부터 시작하세요.</p>
           <div class="hero-actions">
-            <a class="button primary" href="${topicHref("safety-guidelines")}" data-page="safety-guidelines">안전 지침부터 보기 ${icon("arrow")}</a>
-            <a class="button" href="${topicHref("diagnostics")}" data-page="diagnostics">문제 해결</a>
+            <a class="button primary" href="${topicHref("installation")}" data-page="installation">설치와 로그인 보기 ${icon("arrow")}</a>
+            <a class="button" href="${topicHref("troubleshooting")}" data-page="troubleshooting">증상별 문제 해결</a>
           </div>
         </div>
         <aside class="hero-checklist" aria-label="시작 전 준비물">
           <h2>시작 전 준비</h2>
           <p>첫 트래킹 전에 확인하세요.</p>
-          ${["MOTI Studio가 설치된 PC", "MOTI Glove와 USB 동글", "지원 트래커", "장비를 움직일 수 있는 작업 공간"].map((item) => `<div class="check-item"><span class="check-icon">${icon("check")}</span>${item}</div>`).join("")}
+          ${["MOTI Studio가 설치된 PC", "MOTI Glove와 USB 동글", "필요한 경우 외부 추적 장비", `<a href="${topicHref("safety-guidelines")}" data-page="safety-guidelines">장비 사용 전 안전 지침 확인</a>`].map((item) => `<div class="check-item"><span class="check-icon">${icon("check")}</span>${item}</div>`).join("")}
         </aside>
       </section>
 
       <section aria-labelledby="quick-start-heading">
         <div class="section-heading">
-          <div><h2 id="quick-start-heading">빠른 시작</h2><p>첫 트래킹과 녹화까지 핵심 흐름을 따라갑니다.</p></div>
+          <div><h2 id="quick-start-heading">핵심 작업 순서</h2><p>장비를 연결하고, 손에 맞게 보정한 뒤 움직임을 기록합니다.</p></div>
         </div>
         <div class="quick-grid">
           ${[
-            ["installation", "설치 및 실행", "프로그램을 설치하고 첫 화면을 확인합니다."],
-            ["binding", "장비와 손 연결", "자동 인식된 글러브에 추적 장비를 연결합니다."],
-            ["tracking", "트래킹 시작", "준비 상태를 확인하고 트래킹을 시작합니다."],
-            ["recording", "첫 Take 녹화", "Timeline에서 동작을 녹화합니다."]
+            ["device-discovery", "장비 연결", "장치 패널에서 사용할 글러브와 장비를 확인합니다."],
+            ["glove-calibration", "손에 맞게 보정", "연결된 글러브에 표시되는 보정 절차를 따릅니다."],
+            ["tracking", "움직임 확인", "트래킹 상태와 화면에 나타나는 손 동작을 확인합니다."],
+            ["recording", "녹화와 저장", "타임라인에서 녹화하고 저장된 TAKE를 확인합니다."]
           ].map((item, index) => `<article class="quick-step"><span class="quick-number">${String(index + 1).padStart(2, "0")}</span><h3>${item[1]}</h3><p>${item[2]}</p><a class="text-link" href="${topicHref(item[0])}" data-page="${item[0]}">자세히 보기 ${icon("arrow")}</a></article>`).join("")}
         </div>
       </section>
@@ -658,6 +816,32 @@ function renderHome() {
     </div>
   `;
   updateActiveNavigation(null);
+}
+
+function renderStepDetails(details, labels = {}) {
+  if (!details) return "";
+  return `<dl class="step-details">${[["entry", "진입 경로"], ["action", "할 일"], ["result", "결과 확인"]].filter(([key]) => details[key]).map(([key, label]) => `<div><dt>${labels[key] || label}</dt><dd>${details[key]}</dd></div>`).join("")}</dl>`;
+}
+
+function renderStepImage(image, figureId) {
+  const annotations = image.annotations || [];
+  const wide = image.wide || annotations.length > 0;
+  const imageMarkup = `<img class="step-image${image.compact ? " step-image-compact" : ""}" src="${image.src}" alt="${image.alt}"${image.pixelWidth && image.pixelHeight ? ` width="${image.pixelWidth}" height="${image.pixelHeight}"` : ""} loading="lazy">`;
+  const markers = annotations.map((annotation, index) => `<span class="image-annotation${index === 0 ? " is-active" : ""}" style="left:${annotation.x}%;top:${annotation.y}%;width:${annotation.width}%;height:${annotation.height}%" data-number="${index + 1}" aria-hidden="true"></span>`).join("");
+  const toolbar = annotations.length ? `<div class="annotation-toolbar"><span class="annotation-current" aria-live="polite">1 · ${annotations[0].label}</span><button class="annotation-toggle" type="button" aria-pressed="true">표시 숨기기</button></div>` : "";
+  const legend = annotations.length ? `<ol class="image-legend" aria-label="화면 위치와 동작 설명">${annotations.map((annotation, index) => `<li><button type="button" class="image-legend-button" data-annotation="${index + 1}" aria-pressed="${index === 0}"><span class="image-legend-number" aria-hidden="true">${index + 1}</span><span class="image-legend-copy"><strong>${annotation.label}</strong><span>${annotation.description.replace(/^\s*[—–-]\s*/, "")}</span></span></button></li>`).join("")}</ol>` : "";
+  return `<figure class="step-figure${wide ? " step-figure-wide" : ""}" id="${figureId}" data-show-annotations="true">${toolbar}${wide ? `<a class="step-image-link"${image.displayWidth ? ` style="max-width:${image.displayWidth}px"` : ""} href="${image.src}" target="_blank" rel="noopener noreferrer" aria-label="${image.alt} 원본 보기 (새 탭)"><span class="annotated-image">${imageMarkup}${markers}</span></a>` : imageMarkup}${legend}${image.caption ? `<figcaption>${image.caption}</figcaption>` : ""}</figure>`;
+}
+
+function selectImageAnnotation(figure, number) {
+  const selected = figure.querySelector(`[data-annotation="${number}"]`);
+  figure.querySelectorAll(".image-legend-button").forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
+  figure.querySelectorAll(".image-annotation").forEach((marker) => marker.classList.toggle("is-active", marker.dataset.number === number));
+  figure.querySelector(".annotation-current").textContent = `${number} · ${selected.querySelector("strong").textContent}`;
+  figure.dataset.showAnnotations = "true";
+  const toggle = figure.querySelector(".annotation-toggle");
+  toggle.setAttribute("aria-pressed", "true");
+  toggle.textContent = "표시 숨기기";
 }
 
 function renderLicenseGroup(group) {
@@ -690,7 +874,6 @@ function renderDocument(topic) {
             <div class="document-kicker"><span class="category-icon">${icon(topic.category.icon)}</span>${topic.category.title}</div>
             <h1>${topic.title}</h1>
             <p class="document-lead">${topic.summary}</p>
-            <div class="uc-list">${topic.useCases.map((useCase) => `<span class="uc-badge">${useCase}</span>`).join("")}</div>
           </header>
 
           ${topic.criticalWarning ? `<div class="callout warning document-alert"><span class="callout-icon">${icon("alert")}</span><div><strong>${topic.criticalWarningLabel || "중요 경고"}</strong><p>${topic.criticalWarning}</p></div></div>` : ""}
@@ -699,10 +882,10 @@ function renderDocument(topic) {
           ${topic.licenseComponents ? `<section class="doc-section" id="components"><h2>구성요소별 라이선스</h2><div class="license-table-wrap"><table class="license-table"><thead><tr><th>구성요소</th><th>확인 버전</th><th>출시 패키지</th><th>라이선스</th><th>배포 전 조치</th><th>상태</th></tr></thead><tbody>${topic.licenseComponents.map((component) => `<tr><td>${component.source ? `<a href="${component.source}" target="_blank" rel="noopener noreferrer">${component.name}</a>` : component.name}</td><td>${component.version}</td><td>${component.release}</td><td>${component.license}</td><td>${component.action}</td><td><span class="license-status">${component.status}</span></td></tr>`).join("")}</tbody></table></div></section>` : ""}
           ${(topic.licenseGroups || []).map(renderLicenseGroup).join("")}
           ${topic.hidePrerequisites ? "" : `<section class="doc-section" id="prepare"><h2>${topic.prepareTitle || "사전 준비"}</h2><ul class="content-list">${topic.prerequisites.map((item) => `<li>${item}</li>`).join("")}</ul></section>`}
-          <section class="doc-section" id="steps"><h2>${topic.stepsTitle || "사용 방법"}</h2><ol class="steps">${topic.steps.map((step) => {
+          <section class="doc-section" id="steps"><h2>${topic.stepsTitle || "사용 방법"}</h2>${(topic.stepGroups || [{ start: 0, end: topic.steps.length }]).map((group, groupIndex) => `<div class="step-group"${group.title ? ` id="step-group-${groupIndex + 1}"` : ""}>${group.title ? `<h3>${group.title}</h3>` : ""}<ol class="steps">${topic.steps.slice(group.start, group.end).map((step, stepIndex) => {
             const stepImages = Array.isArray(step[2]) ? step[2] : step[2] ? [step[2]] : [];
-            return `<li class="step-card"><strong>${step[0]}</strong><span>${step[1]}</span>${stepImages.length ? `<div class="step-images">${stepImages.map((image) => `<figure class="step-figure"><img class="step-image${image.compact ? " step-image-compact" : ""}" src="${image.src}" alt="${image.alt}" loading="lazy">${image.caption ? `<figcaption>${image.caption}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}</li>`;
-          }).join("")}</ol></section>
+            return `<li class="step-card" id="step-${group.start + stepIndex + 1}"><strong>${step[0]}</strong>${step[1] ? `<span>${step[1]}</span>` : ""}${renderStepDetails(step[3], topic.stepDetailLabels)}${stepImages.length ? `<div class="step-images">${stepImages.map((image, imageIndex) => renderStepImage(image, `figure-${topic.id}-${group.start + stepIndex + 1}-${imageIndex + 1}`)).join("")}</div>` : ""}</li>`;
+          }).join("")}</ol></div>`).join("")}</section>
           ${topic.hideResult ? "" : `<section class="doc-section" id="result"><h2>${topic.resultTitle || "정상 결과"}</h2><div class="callout"><span class="callout-icon">${icon("check")}</span><div><strong>${topic.resultLabel || "완료 확인"}</strong><p>${topic.result}</p></div></div></section>`}
           ${topic.packetFormatTitle ? `<section class="doc-section" id="packet-format"><h2>${topic.packetFormatTitle}</h2><div class="callout"><span class="callout-icon">${icon("check")}</span><div><strong>${topic.packetFormatTitle}</strong><p>${topic.packetFormatBody}</p></div></div></section>` : ""}
           <section class="doc-section" id="note"><h2>${topic.noteTitle || "주의사항"}</h2><div class="callout warning"><span class="callout-icon">${icon("alert")}</span><div><strong>${topic.noteLabel || "작업 전 확인"}</strong><p>${topic.note}</p></div></div></section>
@@ -714,7 +897,7 @@ function renderDocument(topic) {
         </article>
         <aside class="page-toc" aria-label="이 페이지의 목차">
           <h2>이 페이지에서</h2>
-          ${topic.hideOverview ? "" : `<a href="#overview">다룰 내용</a>`}${topic.licenseComponents ? `<a href="#components">구성요소별 라이선스</a>` : ""}${(topic.licenseGroups || []).map((group) => `<a href="#${group.id}">${group.title}</a>`).join("")}${topic.hidePrerequisites ? "" : `<a href="#prepare">${topic.prepareTitle || "사전 준비"}</a>`}<a href="#steps">${topic.stepsTitle || "사용 방법"}</a>${topic.hideResult ? "" : `<a href="#result">${topic.resultTitle || "정상 결과"}</a>`}${topic.packetFormatTitle ? `<a href="#packet-format">데이터 패킷 형식</a>` : ""}<a href="#note">${topic.noteTitle || "주의사항"}</a>
+          ${topic.hideOverview ? "" : `<a href="#overview">다룰 내용</a>`}${topic.licenseComponents ? `<a href="#components">구성요소별 라이선스</a>` : ""}${(topic.licenseGroups || []).map((group) => `<a href="#${group.id}">${group.title}</a>`).join("")}${topic.hidePrerequisites ? "" : `<a href="#prepare">${topic.prepareTitle || "사전 준비"}</a>`}<a href="#steps">${topic.stepsTitle || "사용 방법"}</a>${topic.stepGroups ? topic.stepGroups.map((group, groupIndex) => `<a class="toc-step" href="#step-group-${groupIndex + 1}">${group.title}</a>`).join("") : topic.steps.map((step, stepIndex) => `<a class="toc-step" href="#step-${stepIndex + 1}">${stepIndex + 1}. ${step[0]}</a>`).join("")}${topic.hideResult ? "" : `<a href="#result">${topic.resultTitle || "정상 결과"}</a>`}${topic.packetFormatTitle ? `<a href="#packet-format">데이터 패킷 형식</a>` : ""}<a href="#note">${topic.noteTitle || "주의사항"}</a>
         </aside>
       </div>
     </div>
@@ -761,9 +944,9 @@ function closeMenu() {
 function renderSearch(query) {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return closeSearch();
-  const matches = searchEntries.filter((entry) => entry.text.includes(normalized)).slice(0, 8).map((entry) => entry.topic);
+  const matches = searchEntries.filter((entry) => entry.text.includes(normalized)).map((entry) => entry.topic).sort((a, b) => Number(b.title.toLowerCase().includes(normalized)) - Number(a.title.toLowerCase().includes(normalized))).slice(0, 8);
   searchResults.innerHTML = matches.length
-    ? matches.map((topic) => `<a class="search-result" href="${topicHref(topic.id)}" data-page="${topic.id}"><strong>${topic.title}</strong><span>${topic.category.title} · ${topic.useCases.join(", ")}</span></a>`).join("")
+    ? matches.map((topic) => `<a class="search-result" href="${topicHref(topic.id)}" data-page="${topic.id}"><strong>${topic.title}</strong><span>${topic.category.title}</span></a>`).join("")
     : '<div class="search-empty">일치하는 가이드가 없습니다.</div>';
   searchResults.hidden = false;
 }
@@ -773,6 +956,20 @@ function closeSearch() {
 }
 
 document.addEventListener("click", (event) => {
+  const annotation = event.target.closest("[data-annotation]");
+  if (annotation) {
+    selectImageAnnotation(annotation.closest(".step-figure"), annotation.dataset.annotation);
+    return;
+  }
+  const annotationToggle = event.target.closest(".annotation-toggle");
+  if (annotationToggle) {
+    const figure = annotationToggle.closest(".step-figure");
+    const show = figure.dataset.showAnnotations !== "true";
+    figure.dataset.showAnnotations = String(show);
+    annotationToggle.setAttribute("aria-pressed", String(show));
+    annotationToggle.textContent = show ? "표시 숨기기" : "표시 보기";
+    return;
+  }
   const pageLink = event.target.closest("[data-page]");
   if (pageLink && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
