@@ -9235,6 +9235,112 @@
         "takes"
       ],
       "state_ko": "선택한 녹화 한 건과 연결 카메라 파일의 삭제 확인창"
+    },
+    {
+      "file": "guide-163-calibration-grip-ko.png",
+      "src": "assets/current/guide-163-calibration-grip-ko.png",
+      "sha256": "8a59b436991bb418153a142999b2f5ec103398d557ce19aa26f4d744e217d8ff",
+      "pixels": {
+        "width": 900,
+        "height": 720
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-calibration-glove2-20261209/900x720-ko-grip.ppm",
+      "source_image_sha256": "8df4363ec398eeb969b95b52998194c208780fd234923a90fb53c812c432128c",
+      "capture_method": "Glove2 보정 제품 UI와 손 모델을 예시 센서 상태로 네이티브 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/setup/calibration_motion_guide.cpp": "0efc7443e08273f2ef53f5c9b1bda067ede6548198feb3bd73b21d21e4c7f43b"
+      },
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 오른손 새 등록 1/5단계의 쥐었다 펴기 화면",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7"
+    },
+    {
+      "file": "guide-163-calibration-hook-ko.png",
+      "src": "assets/current/guide-163-calibration-hook-ko.png",
+      "sha256": "acb4bb35fe4f88aee7759f647c3715145546b4048ccb3fa33d1b3ece728cffad",
+      "pixels": {
+        "width": 900,
+        "height": 720
+      },
+      "language": "ko",
+      "captured_date": "2026-12-09",
+      "guide_version": "1.6.3",
+      "source": ".cache/guide-calibration-glove2-20261209/900x720-ko-hook.ppm",
+      "source_image_sha256": "6e7ef0edf45920604f2a1e9b2e0043cecc1af1b8ca41800b3e257a2e035addb7",
+      "capture_method": "Glove2 보정 제품 UI와 손 모델을 예시 센서 상태로 네이티브 렌더",
+      "source_sha256": {
+        "moti_gui/src/gui/setup/calibration_motion_guide.cpp": "0efc7443e08273f2ef53f5c9b1bda067ede6548198feb3bd73b21d21e4c7f43b"
+      },
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 오른손 새 등록 2/5단계의 손끝 구부리기 화면",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7"
+    },
+    {
+      "file": "guide-163-glove2-prepare-ko.png",
+      "src": "assets/current/guide-163-glove2-prepare-ko.png",
+      "language": "ko",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "source": ".cache/guide-163-glove2/scene0.ppm",
+      "sha256": "ee666319e5d0dd8f2950427e271b1b158ee16564f75651a0f1f180a4ad16dfbb",
+      "source_image_sha256": "d79a916b900c358c5f76f310fc5cb4a18bfc63b9962f27ec22335784ceddaf64",
+      "capture_method": "Glove2 오른손 예시 데이터로 Windows 제품 보정 화면을 Filament Vulkan에서 직접 렌더",
+      "guide_version": "1.6.3",
+      "captured_date": "2026-12-09",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "연결된 Glove2 오른손에서 저장 프로필을 선택한 장갑 준비 화면",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7"
+    },
+    {
+      "file": "guide-163-glove2-register-ko.png",
+      "src": "assets/current/guide-163-glove2-register-ko.png",
+      "language": "ko",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "source": ".cache/guide-163-glove2/scene1.ppm",
+      "sha256": "3f3c30d6c8ac52cb00913d59550da1b7f0c183155ef2e7d5baf0852f8720589d",
+      "source_image_sha256": "afee3687caa75d900a978a2f4b7dafaafcbc2a75fcda15df3870887ac8062fbe",
+      "capture_method": "Glove2 오른손 예시 데이터로 Windows 제품 보정 화면을 Filament Vulkan에서 직접 렌더",
+      "guide_version": "1.6.3",
+      "captured_date": "2026-12-09",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "연결된 Glove2 오른손에서 새 프로필을 등록하는 화면",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7"
+    },
+    {
+      "file": "guide-163-glove2-profiles-ko.png",
+      "src": "assets/current/guide-163-glove2-profiles-ko.png",
+      "language": "ko",
+      "pixels": {
+        "width": 1100,
+        "height": 900
+      },
+      "source": ".cache/guide-163-glove2/scene2.ppm",
+      "sha256": "01ff97b674c4d8490ffe0834fb48341d323a0239053cbec31b78318b59955a45",
+      "source_image_sha256": "9c79808d1ff6825e2b453f6db7211852381a8bd8ca9a1130675019473bde0e3f",
+      "capture_method": "Glove2 오른손 예시 데이터로 Windows 제품 보정 화면을 Filament Vulkan에서 직접 렌더",
+      "guide_version": "1.6.3",
+      "captured_date": "2026-12-09",
+      "guide_pages": [
+        "glove-calibration"
+      ],
+      "state_ko": "Glove2 오른손의 저장된 프로필을 연 프로필 관리 화면",
+      "reviewed_product_revision": "dcdf0164d77024cc71b76ef153ff000d015468b7"
     }
   ],
   "capture_method": "Mixed capture set. Each asset declares capture_method_id. Original native CPU UI fixtures, additional native CPU data panels, and unedited actual Windows app-window captures have separate provenance and limits below.",
