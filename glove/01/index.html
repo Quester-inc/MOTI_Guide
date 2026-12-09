@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MOTI 글러브를 착용하고 USB 동글을 연결하는 방법, 충전·보관 및 사용 전 점검 안내.">
-  <title>MOTI 글러브 제품 설명서 | Quester</title>
+  <meta name="description" content="MOTI 글러브 하드웨어 사용설명서. 제품 사양, 각 부의 명칭, 착용·연결·충전 절차와 문제 해결 방법을 안내합니다.">
+  <title>MOTI 글러브 하드웨어 사용설명서 | Quester</title>
   <link rel="icon" type="image/png" href="../../assets/quester_logo.png">
   <link rel="stylesheet" href="manual.css">
 </head>
@@ -17,92 +17,152 @@
     </div>
   </header>
   <main class="shell">
-    <section class="intro" aria-labelledby="title">
-      <div class="intro-copy">
-        <p class="product-type">하드웨어 사용설명서</p>
-        <h1 id="title">MOTI 글러브</h1>
-        <p class="lead">손과 손가락의 움직임을 감지하는 센서 글러브입니다. 처음 사용할 때는 손에 글러브를 맞춘 뒤 USB 동글을 PC에 연결하세요.</p>
-        <dl class="parts">
-          <dt>센서 모듈</dt><dd>착용 후 손을 움직일 때 손등에서 흔들리지 않는지 확인합니다.</dd>
-          <dt>손목 고정부</dt><dd>글러브가 손에서 밀리지 않도록 손목에 맞춰 고정합니다.</dd>
-        </dl>
-      </div>
-      <figure class="cover">
-        <img src="../../assets/8.%20wear_glove.png" width="1086" height="1448" alt="손등에 센서 모듈이 있고 손목 고정부를 채운 글러브 착용 예시">
-        <figcaption>착용한 글러브를 손등에서 본 그림</figcaption>
-      </figure>
-    </section>
-
+    <header class="title-block">
+      <p class="edition">검토본 · 개정일 <time datetime="2026-12-09">2026. 12. 09.</time></p>
+      <h1>MOTI 글러브<br>하드웨어 사용설명서</h1>
+      <p class="purpose">이 설명서는 MOTI 글러브와 PC용 USB 동글에 적용됩니다. 처음 착용하거나 충전하기 전에 <a href="#safety">3장의 안전 점검</a>을 확인하십시오.</p>
+    </header>
     <div class="manual-layout">
-      <nav class="contents" id="contents" aria-label="설명서 목차">
-        <h2>목차</h2>
-        <ul>
-          <li><a href="#wear">착용하고 벗기</a></li>
-          <li><a href="#connect">동글 연결하기</a></li>
-          <li><a href="#charge">충전하기</a></li>
-          <li><a href="#care">보관과 이상 점검</a></li>
-          <li><a href="#support">제품 문의</a></li>
-        </ul>
+      <nav class="contents" id="contents" aria-label="설명서 목차" tabindex="-1">
+        <details open id="chapter-index">
+          <summary>목차</summary>
+          <ol>
+            <li><a href="#specs"><span class="secno">1</span>제품 사양</a></li>
+            <li><a href="#parts"><span class="secno">2</span>각 부의 명칭과 기능</a></li>
+            <li><a href="#safety"><span class="secno">3</span>사용 전 안전 점검</a></li>
+            <li><a href="#wear"><span class="secno">4</span>착용과 탈착</a></li>
+            <li><a href="#connect"><span class="secno">5</span>PC 연결</a></li>
+            <li><a href="#charge"><span class="secno">6</span>충전과 보관</a></li>
+            <li><a href="#troubleshooting"><span class="secno">7</span>문제 해결과 문의</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="chapters">
+        <section class="chapter" id="specs" aria-labelledby="specs-title">
+          <h2 id="specs-title"><span class="secno">1</span>제품 사양</h2>
+          <table class="spec-table" aria-describedby="spec-note">
+            <caption>표 1. MOTI 글러브 및 USB 동글의 주요 사양</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">사양</th><th scope="col">단위·적용 기준</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">추적 대상</th><td>손과 손가락의 움직임</td><td>착용한 손</td></tr>
+              <tr><th scope="row">무선 통신</th><td>Bluetooth Low Energy (BLE)</td><td>글러브 → 동글</td></tr>
+              <tr><th scope="row">PC 연결</th><td>USB</td><td>동글 → PC</td></tr>
+              <tr><th scope="row">충전 단자</th><td>USB Type-C</td><td>글러브 본체</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">출하 모델명</th><td>—</td><td>제품 라벨 표기</td></tr>
+              <tr><th scope="row">무게</th><td>—</td><td>g · 글러브 한 짝, 배터리 포함</td></tr>
+              <tr><th scope="row">충전 입력</th><td>—</td><td>V / A · 제품 라벨 정격</td></tr>
+              <tr><th scope="row">배터리 용량</th><td>—</td><td>mAh · 글러브 한 짝</td></tr>
+              <tr><th scope="row">연속 사용 시간</th><td>—</td><td>시간 · 완충 후 무선 사용</td></tr>
+              <tr><th scope="row">충전 시간</th><td>—</td><td>시간 · 정격 전원 사용</td></tr>
+              <tr><th scope="row">트래킹 출력률</th><td>—</td><td>Hz · 출력 모드별</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note" id="spec-note">‘—’는 출하 모델의 사양서와 대조가 필요한 항목입니다.</p>
+        </section>
+
+        <section class="chapter" id="parts" aria-labelledby="parts-title">
+          <h2 id="parts-title"><span class="secno">2</span>각 부의 명칭과 기능</h2>
+          <div class="parts-layout">
+            <figure class="part-figure">
+              <div class="annotated-view">
+                <img src="../../assets/8.%20wear_glove.png" width="1086" height="1448" alt="글러브를 착용한 손등. 1번은 손등의 센서 모듈, 2번은 손목 옆의 고정부입니다.">
+                <span class="part-pin sensor-pin" aria-hidden="true">1</span>
+                <span class="part-pin strap-pin" aria-hidden="true">2</span>
+              </div>
+              <figcaption>그림 1. 착용한 글러브의 손등 쪽</figcaption>
+            </figure>
+            <dl class="part-key">
+              <dt>1. 센서 모듈</dt>
+              <dd>손의 움직임을 감지합니다. 착용한 뒤에는 손을 움직여 모듈이 손등에서 흔들리는지 확인합니다.</dd>
+              <dt>2. 손목 고정부</dt>
+              <dd>글러브가 손에서 밀리지 않도록 손목에 맞춰 채우는 부분입니다.</dd>
+              <dt>USB 동글 <small>(그림 2)</small></dt>
+              <dd>글러브에서 무선으로 보낸 신호를 PC에 전달하는 수신기입니다.</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="chapter" id="safety" aria-labelledby="safety-title">
+          <h2 id="safety-title"><span class="secno">3</span>사용 전 안전 점검</h2>
+          <ul>
+            <li>본체, 원단, 손목 고정부에 손상된 곳이 있는지 확인하십시오.</li>
+            <li>글러브의 충전 단자와 케이블에 물기나 이물질이 있는지 확인하십시오. 젖었거나 손상된 제품은 사용하거나 충전하지 마십시오.</li>
+            <li>주변의 물건과 케이블을 정리하여 손과 팔을 자유롭게 움직일 공간을 확보하십시오.</li>
+          </ul>
+        </section>
+
         <section class="chapter" id="wear" aria-labelledby="wear-title">
-          <h2 id="wear-title">착용하고 벗기</h2>
-          <p>착용 전 글러브 원단과 손목 고정부에 찢어지거나 손상된 곳이 있는지 살펴보세요. 손과 팔을 펼칠 수 있게 주변의 물건과 케이블을 정리하세요.</p>
+          <h2 id="wear-title"><span class="secno">4</span>착용과 탈착</h2>
+          <h3>착용할 때</h3>
           <ol>
-            <li>글러브에 손을 넣고 각 손가락에 원단이 잘 맞도록 자리를 잡으세요.</li>
-            <li>손목 고정부를 편안하게 채우세요. 손을 가볍게 움직여 글러브가 밀리거나 센서 모듈이 흔들리는지 확인하세요.</li>
-            <li>벗을 때는 손목 고정부를 먼저 풀고 손을 천천히 빼세요. 연결한 부속품을 분리할 때는 먼저 글러브 전원을 끄세요.</li>
+            <li>사용할 손에 맞는 글러브를 고르고 각 손가락을 해당 위치에 넣으십시오.</li>
+            <li>손가락 부분이 들뜨지 않게 원단을 맞춘 뒤 손목 고정부를 편안하게 채우십시오.</li>
+            <li>손을 가볍게 움직이십시오. 글러브가 밀리거나 손등의 센서 모듈이 흔들리면 고정부를 다시 맞추십시오.</li>
           </ol>
-          <p class="safety"><strong>손이 저리거나 아플 때</strong> 손이나 손가락의 피부색이 변하거나 통증·저림이 느껴지면 즉시 글러브를 벗으세요.</p>
+          <p class="safety"><strong>착용 중 통증이나 저림</strong> 손이 저리거나 아프거나 피부색이 변하면 즉시 글러브를 벗으십시오.</p>
+          <h3>벗을 때</h3>
+          <ol>
+            <li>연결한 부속품을 분리할 때는 먼저 글러브 전원을 끄십시오.</li>
+            <li>손목 고정부를 풀고 손을 천천히 빼십시오.</li>
+          </ol>
         </section>
 
         <section class="chapter" id="connect" aria-labelledby="connect-title">
-          <h2 id="connect-title">동글 연결하기</h2>
-          <p>USB 동글은 글러브의 신호를 PC에서 받는 수신기입니다.</p>
+          <h2 id="connect-title"><span class="secno">5</span>PC 연결</h2>
           <div class="connection">
             <ol>
-              <li>동글의 단자와 PC의 USB 포트 방향을 맞추세요.</li>
-              <li>동글을 포트에 곧게 꽂아 끝까지 들어갔는지 확인하세요.</li>
-              <li>사용할 글러브의 전원을 켜세요. 양손을 사용한다면 양쪽을 각각 확인하세요.</li>
+              <li>그림 2와 같이 동글 단자의 방향을 PC의 USB 포트에 맞추십시오.</li>
+              <li>동글을 포트에 곧게 꽂으십시오. 끝까지 들어갔는지 확인하십시오.</li>
+              <li>사용할 글러브의 전원을 켜십시오. 양손을 사용할 때는 양쪽 전원을 각각 확인하십시오.</li>
             </ol>
             <figure>
-              <img src="../../assets/7.%20connect_dongle.png" width="1412" height="1114" loading="lazy" alt="USB 동글의 단자를 PC의 직사각형 USB 포트 쪽으로 맞춘 모습">
-              <figcaption>동글을 PC에 꽂는 방향</figcaption>
+              <img src="../../assets/7.%20connect_dongle.png" width="1412" height="1114" alt="USB 동글의 단자를 PC의 직사각형 USB 포트에 맞춰 꽂는 방향">
+              <figcaption>그림 2. USB 동글의 연결 방향</figcaption>
             </figure>
           </div>
           <p class="handoff"><a href="https://quester-inc.github.io/MOTI_Guide/index.html?page=device-discovery">MOTI Guide에서 장갑 연결 상태 확인하기</a></p>
         </section>
 
         <section class="chapter" id="charge" aria-labelledby="charge-title">
-          <h2 id="charge-title">충전하기</h2>
+          <h2 id="charge-title"><span class="secno">6</span>충전과 보관</h2>
+          <h3>충전할 때</h3>
+          <p class="safety"><strong>충전 중 이상 발열·팽창</strong> 제품이 비정상적으로 뜨겁거나 부풀면 즉시 사용과 충전을 중단하십시오. 다시 충전하기 전에 퀘스터에 문의하십시오.</p>
           <ol>
-            <li>글러브의 충전 포트와 USB Type-C 케이블에 손상이나 물기, 이물질이 있는지 확인하세요.</li>
-            <li>제품에 표시된 정격에 맞는 전원 공급 장치와 손상되지 않은 케이블을 사용하세요. 충전 중에는 열이 빠져나갈 수 있는 곳에 두세요.</li>
-            <li>충전이 끝나면 케이블을 분리하세요.</li>
+            <li>제품 라벨의 충전 정격에 맞는 전원 공급 장치와 손상되지 않은 USB Type-C 케이블을 준비하십시오.</li>
+            <li>건조하고 열이 빠져나갈 수 있는 곳에서 케이블을 글러브의 충전 단자와 전원 공급 장치에 연결하십시오.</li>
+            <li>충전이 끝나면 케이블을 분리하십시오.</li>
           </ol>
-          <p class="safety"><strong>충전을 중단해야 할 때</strong> 글러브나 포트가 젖었거나, 제품이 비정상적으로 뜨거워지거나 부풀면 즉시 사용과 충전을 중단하세요. 다시 충전하기 전에 퀘스터에 문의하세요.</p>
+          <h3 id="care">보관할 때</h3>
+          <p>직사광선과 고온·다습한 곳을 피해 어린이나 반려동물의 손이 닿지 않는 곳에 보관하십시오. 장기간 보관할 때는 배터리가 완전히 방전되지 않도록 주기적으로 상태를 확인하십시오.</p>
+          <p><a href="https://quester-inc.github.io/MOTI_Guide/index.html?page=safety-guidelines">MOTI 제품 안전 지침 전체 보기</a></p>
         </section>
 
-        <section class="chapter" id="care" aria-labelledby="care-title">
-          <h2 id="care-title">보관과 이상 점검</h2>
-          <dl class="care-list">
-            <dt>사용을 마쳤을 때</dt>
-            <dd>직사광선과 고온·다습한 곳을 피해 어린이나 반려동물의 손이 닿지 않는 곳에 보관하세요. 오래 보관할 때는 배터리가 완전히 방전되지 않도록 주기적으로 상태를 확인하세요.</dd>
-            <dt>한쪽 글러브만 연결되지 않을 때</dt>
-            <dd>해당 글러브의 전원이 켜져 있는지 확인하세요. 양쪽 모두 연결되지 않으면 동글이 PC의 USB 포트에 끝까지 꽂혀 있는지 확인하세요.</dd>
-            <dt>제품이 손상됐거나 이상한 냄새가 날 때</dt>
-            <dd>사용과 충전을 멈추고 전원을 끄세요. 제품을 분해하거나 다시 충전하지 말고 퀘스터에 문의하세요.</dd>
-          </dl>
-          <a href="https://quester-inc.github.io/MOTI_Guide/index.html?page=safety-guidelines">MOTI 제품 안전 지침 전체 보기</a>
-        </section>
-
-        <section class="chapter support" id="support" aria-labelledby="support-title">
-          <h2 id="support-title">제품 문의</h2>
-          <p>글러브 이름과 문제가 생긴 부위, 당시 전원이나 표시등 상태를 함께 알려주시면 제품을 확인하는 데 도움이 됩니다.</p>
-          <a href="https://quester.kr/contact">퀘스터에 문의하기</a>
+        <section class="chapter" id="troubleshooting" aria-labelledby="trouble-title">
+          <h2 id="trouble-title"><span class="secno">7</span>문제 해결과 문의</h2>
+          <table class="fault-table">
+            <caption>표 2. 증상별 확인 사항</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">조치</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">한쪽 글러브만 연결되지 않음</th><td>해당 글러브의 전원이 켜져 있는지 확인하십시오.</td></tr>
+              <tr><th scope="row">양쪽 모두 연결되지 않음</th><td>동글이 PC의 USB 포트에 끝까지 꽂혀 있는지 확인한 뒤 양쪽 글러브의 전원을 확인하십시오.</td></tr>
+              <tr><th scope="row">제품 손상 또는 이상한 냄새</th><td>사용과 충전을 중단하고 전원을 끄십시오. 제품을 분해하거나 다시 충전하지 말고 퀘스터에 문의하십시오.</td></tr>
+            </tbody>
+          </table>
+          <div class="support" id="support">
+            <h3>퀘스터 제품 문의</h3>
+            <p>문의할 때는 제품 라벨의 모델명, 문제가 발생한 부위, 당시 전원과 표시등 상태를 함께 알려주십시오.</p>
+            <a href="https://quester.kr/contact">퀘스터에 문의하기</a>
+          </div>
         </section>
       </div>
     </div>
   </main>
+  <script>
+    if (window.matchMedia("(max-width: 48rem)").matches) {
+      document.getElementById("chapter-index").open = false;
+    }
+  </script>
 </body>
 </html>
