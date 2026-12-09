@@ -100,7 +100,6 @@ tbody th { background: var(--tint); font-weight: 650; }
 .spec-table thead th:first-child { width: 26%; }
 .fault-table thead th:first-child { width: 30%; }
 td + td, th + td, thead th + th { border-inline-start: 1px solid var(--line); }
-.table-note { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 
 .parts-layout, .connection { display: grid; align-items: center; gap: 1.5rem; margin-block: .85rem 1.1rem; }
 .parts-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }

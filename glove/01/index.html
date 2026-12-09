@@ -18,7 +18,7 @@
   </header>
   <main class="shell">
     <header class="title-block">
-      <p class="edition">검토본 · 개정일 <time datetime="2026-12-09">2026. 12. 09.</time></p>
+      <p class="edition">개정일 <time datetime="2026-12-09">2026. 12. 09.</time></p>
       <h1>MOTI 글러브<br>하드웨어 사용설명서</h1>
       <p class="purpose">이 설명서는 MOTI 글러브와 PC용 USB 동글에 적용됩니다. 처음 착용하거나 충전하기 전에 <a href="#safety">사용 전 안전 점검</a>을 확인하십시오.</p>
     </header>
@@ -41,7 +41,7 @@
         <section class="chapter" id="safety" aria-labelledby="safety-title">
           <h2 id="safety-title"><span class="secno">1</span>사용 전 안전 점검</h2>
           <ul>
-            <li>본체, 원단, 손목 고정부에 손상된 곳이 있는지 확인하십시오.</li>
+            <li>본체, 원단, 손목 고정부와 충전 케이블에 손상된 곳이 있는지 확인하십시오.</li>
             <li>글러브의 충전 단자와 케이블에 물기나 이물질이 있는지 확인하십시오. 젖었거나 손상된 제품은 사용하거나 충전하지 마십시오.</li>
             <li>주변의 물건과 케이블을 정리하여 손과 팔을 자유롭게 움직일 공간을 확보하십시오.</li>
           </ul>
@@ -89,8 +89,8 @@
             <figure>
               <svg class="parts-diagram" viewBox="0 0 1780 1395" role="img" aria-labelledby="housing-title housing-desc">
                 <title id="housing-title">왼손 손등 하우징의 전원 스위치와 충전 단자 위치</title>
-                <desc id="housing-desc">4번은 앞쪽 옆면에서 돌출된 전원 스위치를, 5번은 그림 왼쪽 옆면의 길쭉한 USB Type-C 충전 단자 입구를 가리킵니다.</desc>
-                <image href="left-dorsal-housing-r53.svg" x="130" y="35" width="1500" height="1325" preserveAspectRatio="xMidYMid meet"/>
+                <desc id="housing-desc">4번은 앞쪽으로 돌출된 전원 스위치, 5번은 왼쪽 옆면의 USB-C 충전 단자입니다.</desc>
+                <image href="left-dorsal-housing.svg" x="130" y="35" width="1500" height="1325" preserveAspectRatio="xMidYMid meet"/>
                 <g class="part-callout">
                   <polyline points="996,883 1225,1120 1675,1120"/>
                   <circle class="part-dot" cx="996" cy="883" r="10"/>
@@ -104,13 +104,13 @@
                   <text x="68" y="917">5</text>
                 </g>
               </svg>
-              <figcaption>그림 2. 왼손 손등 하우징(R53)의 스위치와 충전 단자</figcaption>
+              <figcaption>그림 2. 왼손 손등 하우징의 전원 스위치와 충전 단자</figcaption>
             </figure>
             <dl class="part-key">
               <dt>4. 전원 스위치</dt>
-              <dd>하우징 옆면에 돌출된 슬라이더입니다. 밀어서 글러브의 전원을 켜거나 끕니다.</dd>
-              <dt>5. USB Type-C 충전 단자</dt>
-              <dd>하우징 옆면의 길쭉한 구멍 안쪽에 있습니다. 충전할 때 USB Type-C 케이블을 이곳에 꽂습니다.</dd>
+              <dd>옆면의 스위치를 밀어 글러브 전원을 켜거나 끕니다.</dd>
+              <dt>5. USB-C 충전 단자</dt>
+              <dd>케이블의 USB-C 플러그를 여기에 꽂습니다.</dd>
             </dl>
           </div>
         </section>
@@ -153,8 +153,8 @@
           <h3>충전할 때</h3>
           <p class="safety"><strong>충전 중 이상 발열·팽창</strong> 제품이 비정상적으로 뜨겁거나 부풀면 즉시 사용과 충전을 중단하십시오. 다시 충전하기 전에 퀘스터에 문의하십시오.</p>
           <ol>
-            <li>제품 라벨의 충전 정격에 맞는 전원 공급 장치와 손상되지 않은 USB Type-C 케이블을 준비하십시오.</li>
-            <li>건조하고 열이 빠져나갈 수 있는 곳에서 케이블을 <a href="#housing-controls">그림 2의 ⑤ 충전 단자</a>와 전원 공급 장치에 연결하십시오.</li>
+            <li>제품 라벨의 충전 정격에 맞는 충전기를 준비하십시오. 케이블은 글러브 쪽이 USB-C이고 반대쪽은 충전기에 맞는 것을 사용하십시오.</li>
+            <li>건조하고 통풍이 잘되는 곳에서 USB-C 플러그를 <a href="#housing-controls">그림 2의 ⑤ 충전 단자</a>에 꽂고, 반대쪽을 충전기에 연결하십시오.</li>
             <li>충전이 끝나면 케이블을 분리하십시오.</li>
           </ol>
           <h3 id="care">보관할 때</h3>
@@ -182,26 +182,16 @@
 
         <section class="chapter" id="specs" aria-labelledby="specs-title">
           <h2 id="specs-title"><span class="secno">7</span>제품 사양</h2>
-          <table class="spec-table" aria-describedby="spec-note">
+          <table class="spec-table">
             <caption>표 2. MOTI 글러브 및 USB 동글의 주요 사양</caption>
-            <thead><tr><th scope="col">항목</th><th scope="col">사양</th><th scope="col">단위·적용 기준</th></tr></thead>
+            <thead><tr><th scope="col">항목</th><th scope="col">사양</th></tr></thead>
             <tbody>
-              <tr><th scope="row">추적 대상</th><td>손과 손가락의 움직임</td><td>착용한 손</td></tr>
-              <tr><th scope="row">무선 통신</th><td>Bluetooth Low Energy (BLE)</td><td>글러브 → 동글</td></tr>
-              <tr><th scope="row">PC 연결</th><td>USB</td><td>동글 → PC</td></tr>
-              <tr><th scope="row">충전 단자</th><td>USB Type-C</td><td>글러브 본체</td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="row">출하 모델명</th><td>—</td><td>제품 라벨 표기</td></tr>
-              <tr><th scope="row">무게</th><td>—</td><td>g · 글러브 한 짝, 배터리 포함</td></tr>
-              <tr><th scope="row">충전 입력</th><td>—</td><td>V / A · 제품 라벨 정격</td></tr>
-              <tr><th scope="row">배터리 용량</th><td>—</td><td>mAh · 글러브 한 짝</td></tr>
-              <tr><th scope="row">연속 사용 시간</th><td>—</td><td>시간 · 완충 후 무선 사용</td></tr>
-              <tr><th scope="row">충전 시간</th><td>—</td><td>시간 · 정격 전원 사용</td></tr>
-              <tr><th scope="row">트래킹 출력률</th><td>—</td><td>Hz · 출력 모드별</td></tr>
+              <tr><th scope="row">추적 대상</th><td>손과 손가락의 움직임</td></tr>
+              <tr><th scope="row">글러브와 동글 간 통신</th><td>Bluetooth Low Energy (BLE)</td></tr>
+              <tr><th scope="row">동글의 PC 연결</th><td>USB</td></tr>
+              <tr><th scope="row">글러브 충전 단자</th><td>USB-C</td></tr>
             </tbody>
           </table>
-          <p class="table-note" id="spec-note">‘—’는 출하 모델의 사양서와 대조가 필요한 항목입니다.</p>
         </section>
       </div>
     </div>
