@@ -66,18 +66,38 @@
           <h2 id="parts-title"><span class="secno">2</span>각 부의 명칭과 기능</h2>
           <div class="parts-layout">
             <figure class="part-figure">
-              <div class="annotated-view">
-                <img src="glove-back-line-art.png" width="1448" height="1086" alt="손가락을 오른쪽으로 향한 착용 모습. 1번은 손등 위의 센서 모듈, 2번은 손목을 감싸는 고정부입니다.">
-                <span class="part-pin sensor-pin" aria-hidden="true">1</span>
-                <span class="part-pin strap-pin" aria-hidden="true">2</span>
-              </div>
-              <figcaption>그림 1. 손등 센서 모듈과 손목 고정부</figcaption>
+              <svg class="parts-diagram" viewBox="0 0 1780 1240" role="img" aria-labelledby="parts-diagram-title parts-diagram-desc">
+                <title id="parts-diagram-title">착용한 글러브의 부품 위치</title>
+                <desc id="parts-diagram-desc">1번은 손등 위의 센서 모듈, 2번은 손목을 감싸는 고정부, 3번은 손끝의 핑거보드 하우징을 가리킵니다.</desc>
+                <image href="glove-back-line-art.png" x="130" y="80" width="1448" height="1086"/>
+                <g class="part-callout">
+                  <polyline points="961,228 1120,66 1430,66"/>
+                  <circle class="part-dot" cx="961" cy="228" r="10"/>
+                  <circle class="part-number" cx="1430" cy="66" r="53"/>
+                  <text x="1430" y="66">1</text>
+                </g>
+                <g class="part-callout">
+                  <polyline points="447,761 235,553 75,553"/>
+                  <circle class="part-dot" cx="447" cy="761" r="10"/>
+                  <circle class="part-number" cx="75" cy="553" r="53"/>
+                  <text x="75" y="553">2</text>
+                </g>
+                <g class="part-callout">
+                  <polyline points="1373,1002 1515,1118 1670,1118"/>
+                  <circle class="part-dot" cx="1373" cy="1002" r="10"/>
+                  <circle class="part-number" cx="1670" cy="1118" r="53"/>
+                  <text x="1670" y="1118">3</text>
+                </g>
+              </svg>
+              <figcaption>그림 1. 글러브 각 부의 위치</figcaption>
             </figure>
             <dl class="part-key">
               <dt>1. 센서 모듈</dt>
               <dd>손의 움직임을 감지합니다. 착용한 뒤에는 손을 움직여 모듈이 손등에서 흔들리는지 확인합니다.</dd>
               <dt>2. 손목 고정부</dt>
               <dd>글러브가 손에서 밀리지 않도록 손목에 맞춰 채우는 부분입니다.</dd>
+              <dt>3. 손끝 핑거보드 하우징</dt>
+              <dd>손가락 끝에 있는 회로 기판(핑거보드)을 감싸 보호하는 케이스입니다.</dd>
               <dt>USB 동글 <small>(그림 2)</small></dt>
               <dd>글러브에서 무선으로 보낸 신호를 PC에 전달하는 수신기입니다.</dd>
             </dl>
